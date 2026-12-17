@@ -1,0 +1,290 @@
+{
+ "hydrochloric acid": {
+  "cid": 313,
+  "signals": [
+   "Danger",
+   "Warning"
+  ],
+  "hazards": [
+   "H314 Causes severe skin burns and eye damage",
+   "H331 Toxic if inhaled",
+   "H280 Contains gas under pressure; may explode if heated",
+   "H290 May be corrosive to metals",
+   "H318 Causes serious eye damage",
+   "H335 May cause respiratory irritation",
+   "H400 Very toxic to aquatic life",
+   "H301 Toxic if swallowed",
+   "H330 Fatal if inhaled",
+   "H334 May cause allergy or asthma symptoms or breathing difficulties if inhaled",
+   "H370 Causes damage to organs",
+   "H372 Causes damage to organs through prolonged or repeated exposure"
+  ]
+ },
+ "sodium hydroxide": {
+  "cid": 14798,
+  "signals": [
+   "Danger"
+  ],
+  "hazards": [
+   "H314 Causes severe skin burns and eye damage",
+   "H290 May be corrosive to metals",
+   "H315 Causes skin irritation",
+   "H318 Causes serious eye damage",
+   "H319 Causes serious eye irritation",
+   "H370 Causes damage to organs",
+   "H402 Harmful to aquatic life",
+   "H335 May cause respiratory irritation"
+  ]
+ },
+ "sulfuric acid": {
+  "cid": 1118,
+  "signals": [
+   "Danger",
+   "Warning"
+  ],
+  "hazards": [
+   "H314 Causes severe skin burns and eye damage",
+   "H290 May be corrosive to metals",
+   "H318 Causes serious eye damage",
+   "H330 Fatal if inhaled",
+   "H370 Causes damage to organs",
+   "H372 Causes damage to organs through prolonged or repeated exposure",
+   "H402 Harmful to aquatic life",
+   "H410 Very toxic to aquatic life with long lasting effects",
+   "H303 May be harmful if swallowed"
+  ]
+ },
+ "copper(II) sulfate": {
+  "cid": 24462,
+  "signals": [
+   "Warning",
+   "Danger"
+  ],
+  "hazards": [
+   "H302 Harmful if swallowed",
+   "H315 Causes skin irritation",
+   "H319 Causes serious eye irritation",
+   "H400 Very toxic to aquatic life",
+   "H410 Very toxic to aquatic life with long lasting effects",
+   "H318 Causes serious eye damage",
+   "H301 Toxic if swallowed",
+   "H314 Causes severe skin burns and eye damage",
+   "H317 May cause an allergic skin reaction",
+   "H335 May cause respiratory irritation",
+   "H361 Suspected of damaging fertility or the unborn child",
+   "H370 Causes damage to organs",
+   "H372 Causes damage to organs through prolonged or repeated exposure",
+   "H373 May causes damage to organs through prolonged or repeated exposure",
+   "H341 Suspected of causing genetic defects"
+  ]
+ },
+ "sodium chloride": {
+  "cid": 5234,
+  "signals": [
+   "Danger",
+   "Warning"
+  ],
+  "hazards": [
+   "H318 Causes serious eye damage",
+   "H412 Harmful to aquatic life with long lasting effects",
+   "H319 Causes serious eye irritation"
+  ]
+ },
+ "sodium carbonate": {
+  "cid": 10340,
+  "signals": [
+   "Warning",
+   "Danger"
+  ],
+  "hazards": [
+   "H319 Causes serious eye irritation",
+   "H304 May be fatal if swallowed and enters airways",
+   "H318 Causes serious eye damage",
+   "H332 Harmful if inhaled",
+   "H370 Causes damage to organs",
+   "H335 May cause respiratory irritation",
+   "H336 May cause drowsiness or dizziness"
+  ]
+ },
+ "water": {
+  "cid": 962,
+  "signals": [],
+  "hazards": []
+ },
+ "potassium hydroxide": {
+  "cid": 14797,
+  "signals": [
+   "Danger"
+  ],
+  "hazards": [
+   "H302 Harmful if swallowed",
+   "H314 Causes severe skin burns and eye damage",
+   "H290 May be corrosive to metals",
+   "H318 Causes serious eye damage",
+   "H301 Toxic if swallowed",
+   "H304 May be fatal if swallowed and enters airways",
+   "H370 Causes damage to organs",
+   "H372 Causes damage to organs through prolonged or repeated exposure",
+   "H402 Harmful to aquatic life"
+  ]
+ },
+ "calcium chloride": {
+  "cid": 5284359,
+  "signals": [
+   "Warning",
+   "Danger"
+  ],
+  "hazards": [
+   "H319 Causes serious eye irritation",
+   "H302 Harmful if swallowed",
+   "H318 Causes serious eye damage",
+   "H335 May cause respiratory irritation",
+   "H373 May causes damage to organs through prolonged or repeated exposure"
+  ]
+ },
+ "acetic acid": {
+  "cid": 176,
+  "signals": [
+   "Danger"
+  ],
+  "hazards": [
+   "H226 Flammable liquid and vapor",
+   "H314 Causes severe skin burns and eye damage",
+   "H318 Causes serious eye damage",
+   "H312 Harmful in contact with skin",
+   "H370 Causes damage to organs",
+   "H402 Harmful to aquatic life",
+   "H303 May be harmful if swallowed",
+   "H334 May cause allergy or asthma symptoms or breathing difficulties if inhaled",
+   "H371 May cause damage to organs"
+  ]
+ },
+ "sodium bicarbonate": {
+  "cid": 516892,
+  "signals": [],
+  "hazards": []
+ },
+ "potassium chloride": {
+  "cid": 4873,
+  "signals": [],
+  "hazards": []
+ },
+ "silver nitrate": {
+  "cid": 24470,
+  "signals": [
+   "Danger"
+  ],
+  "hazards": [
+   "H272 May intensify fire; oxidizer",
+   "H314 Causes severe skin burns and eye damage",
+   "H400 Very toxic to aquatic life",
+   "H410 Very toxic to aquatic life with long lasting effects",
+   "H290 May be corrosive to metals",
+   "H318 Causes serious eye damage",
+   "H300 Fatal if swallowed",
+   "H360 May damage fertility or the unborn child",
+   "H302 Harmful if swallowed",
+   "H335 May cause respiratory irritation",
+   "H372 Causes damage to organs through prolonged or repeated exposure",
+   "H361 Suspected of damaging fertility or the unborn child",
+   "H370 Causes damage to organs"
+  ]
+ },
+ "ammonium chloride": {
+  "cid": 25517,
+  "signals": [
+   "Warning",
+   "Danger"
+  ],
+  "hazards": [
+   "H302 Harmful if swallowed",
+   "H319 Causes serious eye irritation",
+   "H402 Harmful to aquatic life",
+   "H320 Causes eye irritation",
+   "H371 May cause damage to organs",
+   "H372 Causes damage to organs through prolonged or repeated exposure",
+   "H316 Causes mild skin irritation",
+   "H335 May cause respiratory irritation",
+   "H361 Suspected of damaging fertility or the unborn child",
+   "H401 Toxic to aquatic life",
+   "H411 Toxic to aquatic life with long lasting effects"
+  ]
+ },
+ "barium chloride": {
+  "cid": 25204,
+  "signals": [
+   "Danger"
+  ],
+  "hazards": [
+   "H301 Toxic if swallowed",
+   "H332 Harmful if inhaled",
+   "H319 Causes serious eye irritation",
+   "H413 May cause long lasting harmful effects to aquatic life",
+   "H315 Causes skin irritation",
+   "H335 May cause respiratory irritation",
+   "H370 Causes damage to organs",
+   "H372 Causes damage to organs through prolonged or repeated exposure",
+   "H402 Harmful to aquatic life",
+   "H412 Harmful to aquatic life with long lasting effects",
+   "H336 May cause drowsiness or dizziness",
+   "H371 May cause damage to organs",
+   "H373 May causes damage to organs through prolonged or repeated exposure"
+  ]
+ },
+ "sodium sulfate": {
+  "cid": 24436,
+  "signals": [
+   "Danger"
+  ],
+  "hazards": [
+   "H320 Causes eye irritation",
+   "H370 Causes damage to organs"
+  ]
+ },
+ "barium sulfate": {
+  "cid": 24414,
+  "signals": [
+   "Warning",
+   "Danger"
+  ],
+  "hazards": [
+   "H302 Harmful if swallowed",
+   "H332 Harmful if inhaled",
+   "H372 Causes damage to organs through prolonged or repeated exposure",
+   "H402 Harmful to aquatic life",
+   "H412 Harmful to aquatic life with long lasting effects"
+  ]
+ },
+ "silver chloride": {
+  "cid": 24561,
+  "signals": [
+   "Warning"
+  ],
+  "hazards": [
+   "H290 May be corrosive to metals",
+   "H335 May cause respiratory irritation",
+   "H400 Very toxic to aquatic life",
+   "H410 Very toxic to aquatic life with long lasting effects"
+  ]
+ },
+ "calcium carbonate": {
+  "cid": 10112,
+  "signals": [],
+  "hazards": []
+ },
+ "copper(II) hydroxide": {
+  "cid": 164826,
+  "signals": [
+   "Danger"
+  ],
+  "hazards": [
+   "H302 Harmful if swallowed",
+   "H318 Causes serious eye damage",
+   "H330 Fatal if inhaled",
+   "H400 Very toxic to aquatic life",
+   "H410 Very toxic to aquatic life with long lasting effects",
+   "H319 Causes serious eye irritation",
+   "H411 Toxic to aquatic life with long lasting effects"
+  ]
+ }
+}

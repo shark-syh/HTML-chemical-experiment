@@ -1,0 +1,6 @@
+
+> web@0.5.0 format:check
+> prettier --check "src/domain/**/*.ts" "tests/domain.test.mjs" "tests/data.test.mjs" "scripts/verify-data.mjs" package.json .prettierrc.json
+
+Checking formatting...
+All matched files use Prettier code style!

@@ -1,14 +1,18 @@
 {
   "name": "web",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "test": "node --test tests/lab.test.mjs tests/feasibility.test.mjs",
+    "test": "node --test tests/lab.test.mjs tests/feasibility.test.mjs tests/domain.test.mjs tests/data.test.mjs",
+    "test:data": "node --test tests/domain.test.mjs tests/data.test.mjs",
+    "verify:data": "node scripts/verify-data.mjs",
     "test:feasibility": "node --test tests/feasibility.test.mjs",
     "verify:feasibility": "node scripts/verify-feasibility-browser.mjs",
+    "format": "prettier --write \"src/domain/**/*.ts\" \"tests/domain.test.mjs\" \"tests/data.test.mjs\" \"scripts/verify-data.mjs\" package.json .prettierrc.json",
+    "format:check": "prettier --check \"src/domain/**/*.ts\" \"tests/domain.test.mjs\" \"tests/data.test.mjs\" \"scripts/verify-data.mjs\" package.json .prettierrc.json",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -26,6 +30,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
     "playwright-core": "^1.49.1",
+    "prettier": "3.10.3",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   }

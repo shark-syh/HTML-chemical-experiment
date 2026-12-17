@@ -2,7 +2,7 @@
 
 中文版二维实验台，可在浏览器里自由选择试剂，或跟着实验库的步骤练习。免登录，实验记录只在本机保存。
 
-当前 v0.4.0。主实验台保留 v0.3.0 的拖动试剂瓶、杯内搅拌和六组定性反应演示：试剂库有 13 种试剂，实验库有五项引导；pH、物种浓度、沉淀量和气体量在主实验台中仍只记录测量请求。阶段 0 另提供独立的 PHREEQC WebAssembly 可行性试件，只在三组固定基准上验证内核；它没有接入主实验台，也不改变上述测量请求。结论、许可与限制见 [PHREEQC 可行性报告](docs/PHREEQC_FEASIBILITY.md)。
+当前 v0.5.0。主实验台保留 v0.3.0 的拖动试剂瓶、杯内搅拌和六组定性反应演示：试剂库有 13 种试剂，实验库有五项引导；pH、物种浓度、沉淀量和气体量在主实验台中仍只记录测量请求。阶段 1 新增了独立的化学数据层（带单位、来源、条件与验证状态的试剂、物种、常数、基准与课程引导记录）和校验/测试脚本，**尚未接入界面或任何定量计算**。阶段 0 另提供独立的 PHREEQC WebAssembly 可行性试件，只在三组固定基准上验证内核；它没有接入主实验台，也不改变上述测量请求。阶段 0 结论见 [PHREEQC 可行性报告](docs/PHREEQC_FEASIBILITY.md)；数据层见 [数据模型与验证说明](docs/DATA_MODEL.md)。
 
 ## 本地验收
 
@@ -44,10 +44,10 @@ npm.cmd run verify:feasibility
 
 原液浓度 0.08 至 0.12 mol/L，演示温度 25 °C。沉淀和气泡按 0.05 mmol 的计量上限门槛显示。用量、颜色与动画仅供虚拟练习，未标定真实反应速率或产量。未覆盖的组合不作判断。详见 [定性现象规则与来源](docs/QUALITATIVE_REACTIONS.md)。
 
-在 `web/` 中运行 `npm.cmd test`（21 项）、`npm.cmd run lint` 和 `npm.cmd run build`；阶段 0 再运行 `npm.cmd run verify:feasibility`。阶段 0 的原始证据见 [docs/evidence](docs/evidence/)，许可与来源见 [PHREEQC 第三方资产说明](web/public/third_party/phreeqc/README.md) 与 [第三方声明](web/public/THIRD_PARTY_NOTICES.txt)。
+在 `web/` 中运行 `npm.cmd test`（49 项）、`npm.cmd run lint`、`npm.cmd run format:check` 和 `npm.cmd run build`；数据层另可运行 `npm.cmd run test:data`（28 项）与 `npm.cmd run verify:data`（124 项独立核验）；阶段 0 再运行 `npm.cmd run verify:feasibility`。证据见 [docs/evidence](docs/evidence/)，数据来源与许可见 [数据来源与许可](docs/DATA_SOURCES.md)、[课程与教材梳理](docs/CURRICULUM_EXPERIMENTS.md)，PHREEQC 第三方许可见 [PHREEQC 第三方资产说明](web/public/third_party/phreeqc/README.md) 与 [第三方声明](web/public/THIRD_PARTY_NOTICES.txt)。
 
 ## 后续开发
 
-在 DeepSeek Harness 中打开项目根目录，使用 DeepSeek V4.1 Flash 1214。先读 [项目指令](AGENTS.md)、[开发计划](开发计划.md) 和 [开发状态](开发状态.md)。阶段 0 已完成可行性验证并有条件通过；当前等待本地验收，收到继续指令后从阶段 1 开始。保留已有界面、本地存档和阶段 0 证据。阶段 0 的原始任务要求见 [首轮任务](DeepSeek_Harness_首轮任务.md)；该文件写于 v0.2.0 时期，其中版本号与交付顺序已被实际版本记录覆盖，当前状态以 [开发状态](开发状态.md) 和 [VERSION](VERSION) 为准。
+在 DeepSeek Harness 中打开项目根目录，使用 DeepSeek V4.1 Flash 1214。先读 [项目指令](AGENTS.md)、[开发计划](开发计划.md) 和 [开发状态](开发状态.md)。阶段 0 已完成可行性验证并有条件通过；阶段 1 已交付化学数据层与验证，当前等待本地验收，收到继续指令后从阶段 2「反应规则与可复现计算」开始。保留已有界面、本地存档、阶段 0 证据和阶段 1 数据契约。阶段 0 的原始任务要求见 [首轮任务](DeepSeek_Harness_首轮任务.md)；该文件写于 v0.2.0 时期，其中版本号与交付顺序已被实际版本记录覆盖，当前状态以 [开发状态](开发状态.md) 和 [VERSION](VERSION) 为准。
 
 [版本号](VERSION) · [变更记录](CHANGELOG.md) · [GitHub 仓库](https://github.com/shark-syh/HTML-chemical-experiment)

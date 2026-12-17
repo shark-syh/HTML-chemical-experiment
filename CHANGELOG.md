@@ -2,6 +2,16 @@
 
 项目版本遵循 `0.MINOR.PATCH`。每完成一个开发阶段或扩展功能范围递增次版本。单阶段验收修订递增补丁版本。完成的开发阶段记录提交哈希和 Git 标签。
 
+## [0.5.0] - 2026-12-17
+
+### 阶段 1 项目骨架与化学数据层
+
+- 新增独立化学数据层 `web/src/domain/`：`contracts.ts`（元素、物种、试剂、安全信息、平衡常数、基准、课程引导、模型边界、实验记录、计算结果与守恒审计接口）、`units.ts`（带单位的量与换算）、`formula.ts`（化学式解析、摩尔质量与物料守恒）、`provenance.ts`（来源/许可/引用）、`validate.ts`（注册表、计算结果、实验记录校验）；`data/registry.ts` 统一导出 **10 个来源、13 种元素、24 个物种、13 种试剂、11 个常数、3 组基准、19 个引导、3 条模型边界**。
+- 来源与许可逐项登记（[DATA_SOURCES](docs/DATA_SOURCES.md)）：OpenStax Chemistry 2e 登记为 **CC BY-NC-SA 4.0**（非商业、相同方式共享，不误标开放许可）；ICSC、IUPAC、Weiss 1974 等保守按 `citation-only`；PubChem、NIOSH 为美国政府作品。BaSO₄ Ksp 主值取 IUPAC 1.1×10⁻¹⁰ 并把 OpenStax 的 2.3×10⁻⁸ 保留为备选披露冲突；Ka₂(H₂CO₃) 主值 4.7×10⁻¹¹ 并把同页冲突值 5.6×10⁻¹¹ 保留为备选。常数只登记、不接入计算。
+- 试剂安全摘要与注意事项覆盖全部 13 种试剂，适用条件仅 25 °C / 1 bar；分析组分满足元素、电荷、质量守恒并注明“不是平衡物种分布”；13 种试剂 id、名称、顺序与现有试剂库一致。课程梳理见 [CURRICULUM_EXPERIMENTS](docs/CURRICULUM_EXPERIMENTS.md)：5 项 `qualitative-bench`、3 项 `planned`、11 项 `outside-v1`；三条模型边界均不声称定量预测，基准只作离线对比；**未把任何定量计算或数据层接入界面，主实验台行为不变**。
+- 新增 `web/tests/domain.test.mjs`（13 项）、`web/tests/data.test.mjs`（15 项）、`web/scripts/verify-data.mjs`（124 项独立核验，含独立化学式解析、原子量/守恒复算、Weiss 与基准参考模型复算、阶段 0 证据交叉核对）；新增 `test:data`、`verify:data`、`format`、`format:check` 脚本与 Prettier 3.10.3 配置（仅覆盖新增数据层文件）。验证结果：`test:data` 28/28、`verify:data` 124/124、`npm test` 49/49、`lint` 0 error / 101 warning、`format:check` 通过、`build` 通过；证据见 `docs/evidence/stage1-*`。模型与限制说明见 [DATA_MODEL](docs/DATA_MODEL.md)。
+- 版本标签 [v0.5.0](https://github.com/shark-syh/HTML-chemical-experiment/tree/v0.5.0) 指向本次提交，上版为 [73b7de2](https://github.com/shark-syh/HTML-chemical-experiment/commit/73b7de26e995f5cb089a48d08c493b46585b80f7)。
+
 ## [0.4.0] - 2026-12-17
 
 ### 阶段 0 化学内核可行性验证
