@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { BookOpen, Check, CheckCircle2, ChevronRight, CircleHelp, ClipboardList, Droplets, Eye, FlaskConical,
   Library, NotebookPen, Plus, Search, Thermometer, X } from 'lucide-react'
 import { Bottle, Glassware } from './Glassware.tsx'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { groups, reagent, searchCatalog, vessels, type Group, type Vessel } from './catalog.ts'
 import { describe, nextStep, type Entry, type Experiment, type Guide, type State } from './lab.ts'
 
-export function Shelf({ experiment, state, onPick, onVessel, mode, setMode }: {
+export function Shelf({ experiment, state, onPick, onVessel, onGrab, mode, setMode }: {
   experiment: Experiment, state: State, onPick: (id: string) => void,
-  onVessel: (id: Vessel) => void, mode: 'chemicals' | 'equipment',
+  onVessel: (id: Vessel) => void, onGrab: (id: string, event: ReactPointerEvent<HTMLButtonElement>) => void,
+  mode: 'chemicals' | 'equipment',
   setMode: (value: 'chemicals' | 'equipment') => void,
 }) {
   const [group, setGroup] = useState<Group>('全部')
@@ -29,7 +31,8 @@ export function Shelf({ experiment, state, onPick, onVessel, mode, setMode }: {
       </div>
       <div className="shelf-list" key={query + group}>
         {results.map(item => <button key={item.id} className="resource" aria-pressed={item.id === experiment.selected}
-          onClick={() => onPick(item.id)}>
+          data-reagent-id={item.id} title={'点击选中，拖入' + vessels[state.vessel].name + '直接加液'}
+          onPointerDown={event => onGrab(item.id,event)} onClick={() => onPick(item.id)}>
           <Bottle item={item}/>
           <span><strong>{item.name}</strong><small>{item.formula}</small></span>
           {item.id === experiment.selected ? <Check className="checked"/> : <span className="category">{item.group}</span>}
@@ -37,7 +40,9 @@ export function Shelf({ experiment, state, onPick, onVessel, mode, setMode }: {
         {!results.length && <div className="empty"><p>没有匹配的试剂</p>
           <button className="link" onClick={() => {setQuery(''); setGroup('全部')}}>查看全部试剂</button></div>}
       </div>
-      <div className="shelf-foot">共 {results.length} 种试剂<span>水溶液</span></div>
+      <div className="shelf-foot"><span>共 {results.length} 种试剂</span>
+        <span className="drag-desktop">拖入{vessels[state.vessel].name}</span>
+        <span className="drag-touch">选中后在操作台拖动</span></div>
     </> : <>
       <p className="hint">选择容器，已有的加液记录将一起转移。</p>
       <div className="shelf-list">
@@ -81,6 +86,7 @@ export function History({ entries, expanded = false }: { entries: Entry[], expan
 export function Inspector({ experiment, state, onNote, onHistory, onHelp }: {
   experiment: Experiment, state: State, onNote: () => void, onHistory: () => void, onHelp: () => void
 }) {
+  const { effect, sources, message } = state.phenomena
   const added = new Map<string, number>()
   state.additions.forEach(a => added.set(a.reagentId, Number(((added.get(a.reagentId) ?? 0) + a.volumeMl).toFixed(2))))
   const lastMeasure = experiment.entries.findLast(e => e.kind === 'measure')
@@ -91,8 +97,18 @@ export function Inspector({ experiment, state, onNote, onHistory, onHelp }: {
       <div className="reading"><Droplets/>累计加入<span>{state.volumeMl} <small>mL</small></span></div>
       <div className="reading"><Thermometer/>设定温度<span>{state.targetC} <small>°C</small></span></div>
       <div className="reading"><FlaskConical/>{metric}{metric==='pH' && ' 值'}<span className="absent">—</span></div>
-      <button className="model" onClick={onHelp}><span/>反应现象与测量值暂不可用<ChevronRight/></button>
+      <button className="model" onClick={onHelp}><span/>查看演示条件与限制<ChevronRight/></button>
     </div>
+    <section className="phenomena-panel" aria-live="polite">
+      <h3>杯中现象 <small>定性示意</small></h3>
+      {effect && <div className="phenomenon">
+        <span className="effect-dot" style={{background:effect.color}}/>
+        <div><strong>{effect.cue}</strong><code>{effect.equation}</code></div>
+      </div>}
+      <p>{message}</p>
+      {sources.map(source => <a className="source-link" key={source.url} href={source.url}
+        target="_blank" rel="noreferrer">{source.title} ↗</a>)}
+    </section>
     <section className="contents">
       <h3>已加试剂 <small>{added.size}</small></h3>
       <div className="added">

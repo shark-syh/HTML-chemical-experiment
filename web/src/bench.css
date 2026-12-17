@@ -16,6 +16,57 @@ main { display: flex; flex-direction: column; min-width: 0; min-height: 0; paddi
   border-radius: 12px; background: #eff6f9; isolation: isolate;
 }
 .scene-art,.scenery,.drawing,.glassware,.instruments { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.glassware { touch-action: none; user-select: none; }
+.vessel-target { fill: transparent; stroke: transparent; pointer-events: fill; stroke-linejoin: round; }
+.vessel-target[data-filled=true] { cursor: grab; }
+.vessel-target[data-filled=true]:active { cursor: grabbing; }
+.vessel-target[data-drag] { stroke: var(--teal); stroke-width: 3; stroke-dasharray: 9 6; }
+.vessel-target[data-drag=over],.vessel-target[data-drag=invalid] {
+  fill: #41c1ab1a; stroke-width: 4; stroke-dasharray: none;
+}
+.vessel-target[data-drag=invalid] { fill: #bf582014; stroke: #c56530; }
+.drop-message {
+  position: absolute; left: 14px; top: 14px; z-index: 2;
+  padding: 6px 14px; border-radius: 8px; border: 1px solid #81bfb2;
+  background: white; color: #17695f; font-size: 13px; font-weight: 600;
+  text-align: center; width: max-content; max-width: 94%; pointer-events: none;
+}
+.canvas:has(.drop-message) .conditions,.canvas:has(.drop-message) .expand { visibility: hidden; }
+.drop-message small { display: block; color: #485c68; font-weight: 400; }
+.drop-message[data-invalid=true] { color: #a03a21; border-color: #c96d50; }
+.bench-bottle {
+  position: absolute; flex-direction: column; gap: 4px; bottom: 12%; left: 11%;
+  touch-action: none; user-select: none; -webkit-touch-callout: none; cursor: grab;
+  color: #27525b; font-size: 12px; padding: 5px 4px;
+}
+.bench-bottle > * { pointer-events: none; }
+.bench-bottle .bottle { width: clamp(64px, 6.2vw, 105px); height: auto; filter: drop-shadow(0 4px 3px #376b8133); }
+.bench-bottle span,.replay {
+  display: inline-flex; align-items: center; gap: 4px; background: #ffffffed; border: 1px solid #c8dce4;
+  border-radius: 7px; padding: 4px 7px;
+}
+.bench-bottle svg.lucide,.replay svg.lucide { width: 14px; height: 14px; }
+.bench-bottle:hover:not(:disabled) { background: transparent; }
+.bench-bottle:hover span { border-color: #5caea5; color: var(--teal); }
+.bench-bottle[data-lifted=true] .bottle { opacity: .15; }
+.bench-bottle[data-lifted=true] { cursor: grabbing; }
+.replay { position: absolute; right: 16px; top: 60px; font-size: 13px; padding: 6px 9px; color: #13675f; }
+.suspension { animation: cloud 3.25s linear both; }
+.settling { animation: settling 3.15s ease-out both; }
+.floc,.gas-bubble { animation: disperse ease-in-out both; transform-origin: 0 0; }
+.gas-bubble { animation-name: bubble-rise; animation-timing-function: ease-in; }
+@keyframes cloud { 0%,100% { opacity: 0; } 18%,45% { opacity: 1; } }
+@keyframes settling { 0%,30% { opacity: .08; } 100% { opacity: 1; } }
+@keyframes disperse {
+  0%,100% { transform: translate(0,0); opacity: 0; }
+  24%,42% { transform: translate(var(--drift),var(--rise)); opacity: 1; }
+  85% { opacity: .88; }
+}
+@keyframes bubble-rise {
+  0% { transform: scale(.56); opacity: 0; }
+  16%,83% { opacity: .96; }
+  100% { transform: translate(var(--drift),var(--rise)) scale(1); opacity: 0; }
+}
 .drawing { max-width: 1120px; margin: auto; bottom: 24px; height: calc(100% - 24px); }
 .conditions,.expand,.container-picker,.schema { position: absolute; font-size: 13px; color: #3d5764; }
 .conditions,.expand,.container-picker { border: 1px solid #d8e5eb; border-radius: 7px; background: #ffffffeb; height: 34px; }
@@ -58,8 +109,10 @@ main { display: flex; flex-direction: column; min-width: 0; min-height: 0; paddi
 .focus-mode .workspace { grid-template-columns: 1fr; padding-left: 12px; }
 .focus-mode .sheet { grid-template-columns: 1fr; }
 .focus-mode .controls { margin-inline: auto; width: min(940px,100%); }
-.stream { opacity: 0; transform-origin: 374px 117px; animation: pour .62s ease-in both; }
-@keyframes pour { 0% { opacity: .85; transform: scaleY(0); } 60% { transform: scaleY(1); opacity: .8; } 100% { opacity: 0; } }
+.pouring-bottle { animation: put-away 1.08s ease-in both; transform-origin: 374px 114px; }
+@keyframes put-away { 0%,72% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { transform: translate(14px,-15px) rotate(36deg); opacity: 0; } }
+.stream { opacity: 0; transform-origin: 374px 114px; animation: pour .76s ease-in both; }
+@keyframes pour { 0% { opacity: .85; transform: scaleY(0); } 40%,83% { transform: scaleY(1); opacity: .85; } 100% { opacity: 0; transform: scaleY(1); } }
 .dropping { animation: fall .55s cubic-bezier(.45,.05,.84,.57) both; }
 .dosing { animation: squeeze .65s ease-out both; }
 .stirring { transform-origin: 370px 215px; animation: stir .48s ease-in-out 3; }
@@ -72,4 +125,7 @@ main { display: flex; flex-direction: column; min-width: 0; min-height: 0; paddi
 @keyframes pulse { 50% { opacity:.3 } }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition: none !important; animation: none !important; }
+  .gas-bubble { opacity: .86; transform: translateY(calc(var(--rise) * .5)); }
+  .pouring-bottle,.suspension { display: none; }
+  .bench-bottle[data-lifted=true] .bottle { opacity: 1; }
 }

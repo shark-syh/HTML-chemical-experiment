@@ -1,6 +1,6 @@
 import { Beaker, ChevronDown, CircleAlert, Droplet, Flame, Minus, Pipette, Plus, ScanLine, Tornado } from 'lucide-react'
 import { measures, reagent, tools, vessels, type Measure, type Tool } from './catalog.ts'
-import { issue, type Params, type Action, type Experiment, type State } from './lab.ts'
+import { addition, issue, type Params, type Action, type Experiment, type State } from './lab.ts'
 
 const icons = { pour: Beaker, drop: Pipette, stir: Tornado, heat: Flame, measure: ScanLine }
 const labels = { pour: '加入试剂', drop: '滴加一滴', stir: '开始搅拌', heat: '设定温度', measure: '记录请求' }
@@ -33,7 +33,7 @@ export function Controls({ experiment, state, params, setParams, onTool, onChoos
   const drop = tool === 'drop'
   const adding = tool === 'pour' || drop
   const action: Action = adding
-    ? { kind: tool, reagentId: selected, volumeMl: Number(params[tool]), molPerL: water ? null : Number(params.concentration) }
+    ? addition(tool, selected, params)
     : tool === 'heat' ? { kind: 'heat', targetC: Number(params.heat) }
     : tool === 'measure' ? { kind: 'measure', metric: params.measure }
     : { kind: 'stir' }
@@ -72,7 +72,7 @@ export function Controls({ experiment, state, params, setParams, onTool, onChoos
           </label>
           <div className="explain">本次仅记录测量请求，暂不提供读数。</div>
         </>}
-        {tool==='stir' && <div className="explain"><strong>{vessels[state.vessel].name} · {state.volumeMl} mL</strong>搅拌容器中的试剂并记录操作。</div>}
+        {tool==='stir' && <div className="explain"><strong>{vessels[state.vessel].name} · {state.volumeMl} mL</strong>在容器中划动，或点击按钮搅拌。</div>}
         <button className="primary run" disabled={!!error}><RunIcon/>{labels[tool]}</button>
       </div>
       {error && <p role="alert" className="error"><CircleAlert/>{error}</p>}

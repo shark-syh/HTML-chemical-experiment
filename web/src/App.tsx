@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, ClipboardList, FlaskConical, FolderOpen,
-  History as HistoryIcon, Info, Library, Maximize2, Minimize2, Redo2, RotateCcw, Save, Undo2, X,
+  BookOpen, Check, CircleAlert, ChevronDown, ChevronRight, CircleHelp, ClipboardList, FlaskConical, FolderOpen,
+  History as HistoryIcon, Info, Library, Move, RotateCw, Maximize2, Minimize2, Redo2, RotateCcw, Save, Undo2, X,
 } from 'lucide-react'
-import { reagents, vessels, type Vessel } from './catalog.ts'
+import { reagent, reagents, vessels, type Vessel } from './catalog.ts'
 import { describe, fresh, resumeParams, defaults, type Params, guides, issue, nextStep, stateOf, type Action, type Entry, type Experiment, type Guide } from './lab.ts'
 import { listSnapshots, loadDraft, saveDraft, saveSnapshot, type Snapshot } from './storage.ts'
-import { Bottle, Glassware, Scene } from './Glassware.tsx'
+import { newEffect } from './phenomena.ts'
+import { useBenchGestures } from './useBenchGestures.ts'
+import { Bottle, Glassware, Scene, type Motion } from './Glassware.tsx'
 import { GuideBar, History, Inspector, Shelf } from './Panels.tsx'
 import { Controls } from './Controls.tsx'
 import './App.css'
@@ -18,7 +20,6 @@ const titles = {
 }
 type View = keyof typeof titles
 type Pane = 'bench' | 'shelf' | 'inspector'
-
 function Dialog({ view, close, children }: { view: View, close: () => void, children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -57,29 +58,58 @@ function App() {
   const [pane, setPane] = useState<Pane>('bench')
   const [view, setView] = useState<View | null>(null)
   const [focus, setFocus] = useState(false)
-  const [movement, setMovement] = useState({ kind: '', key: 0 })
+  const [motion, setMotion] = useState<Motion>({ key: 0 })
   const [notice, setNotice] = useState('')
+  const [warning, setWarning] = useState(false)
   const [formText, setFormText] = useState('')
   const [saveError, setSaveError] = useState(false)
   const [pending, setPending] = useState<Snapshot | Guide | null>(null)
   const [saved, setSaved] = useState<Snapshot[] | null>([])
   const timer = useRef<number | undefined>(undefined)
-  const state = stateOf(exp)
+  const toolTimer = useRef<number | undefined>(undefined)
+  const motionTimer = useRef<number | undefined>(undefined)
+  const state = useMemo(() => stateOf(exp), [exp])
+  const { target, grab, stir, drag, swing, handlers } = useBenchGestures(state, exp.tool, params, run, message => toast(message, true))
+  const item = reagent(exp.selected)
+  const effect = state.phenomena.effect
+  const canReplay = effect?.kind === 'gas' || effect?.kind === 'precipitate'
   const vessel = vessels[state.vessel]
   const guide = guides.find(g => g.id === exp.guideId)
   function setExp(next: Experiment) {
     updateExperiment(next)
     if (initial.readable) setPersisted(saveDraft(next))
   }
-  useEffect(() => () => window.clearTimeout(timer.current), [])
+  useEffect(() => () => {
+    window.clearTimeout(timer.current)
+    window.clearTimeout(toolTimer.current)
+    window.clearTimeout(motionTimer.current)
+  }, [])
+
+  function animate(kind?: Action['kind'], visual?: Motion['visual'], reagentId?: string) {
+    if (kind === 'measure' || kind === 'note') return
+    window.clearTimeout(motionTimer.current)
+    window.clearTimeout(toolTimer.current)
+    const before = reagentId ? { volumeMl: state.volumeMl, phenomena: state.phenomena } : undefined
+    setMotion(previous => ({ kind, key: previous.key + 1, visual, reagentId, before }))
+    if (kind) toolTimer.current = window.setTimeout(() =>
+      setMotion(({ key, visual }) => ({ key, visual })), kind === 'pour' ? 1080 : kind === 'drop' ? 650 : 1800)
+    if (visual) motionTimer.current = window.setTimeout(() => setMotion(previous => ({ key: previous.key })), 3600)
+  }
+  function animateAction(action: Action, next: Experiment) {
+    const adding = action.kind === 'pour' || action.kind === 'drop'
+    const visual = adding ? newEffect(state.phenomena, stateOf(next).phenomena)
+      : action.kind === 'stir' && effect?.kind === 'precipitate' ? 'precipitate' : undefined
+    animate(action.kind, visual, adding ? action.reagentId : undefined)
+  }
   useEffect(() => {
     if (!focus || view) return
-    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') setFocus(false) }
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) setFocus(false) }
     window.addEventListener('keydown', escape)
     return () => window.removeEventListener('keydown', escape)
   }, [focus, view])
 
-  function toast(message: string) {
+  function toast(message: string, isWarning = false) {
+    setWarning(isWarning)
     window.clearTimeout(timer.current)
     setNotice(message)
     timer.current = window.setTimeout(() => setNotice(''), 2200)
@@ -96,16 +126,18 @@ function App() {
     setNotice('')
     setExp({...exp, selected: id, tool: exp.tool === 'drop' ? 'drop' : 'pour'})
     setPane('bench')
-    setMovement({kind:'', key:0})
     close()
   }
   function run(action: Action) {
     const problem = issue(action, state)
-    if (problem) { toast(problem); return }
+    if (problem) { toast(problem, true); return }
     const entry = {...action, at: Date.now()}
-    setExp({...exp, entries: [...exp.entries, entry]})
+    const next = {...exp, entries: [...exp.entries, entry],
+      ...(action.kind === 'pour' || action.kind === 'drop'
+        ? {selected: action.reagentId, tool: action.kind} : {})}
+    setExp(next)
     setUndone([])
-    setMovement(prev => ({kind: action.kind, key: prev.key+1}))
+    animateAction(action, next)
     toast(action.kind === 'note' ? '已添加笔记' : describe(entry))
     close()
   }
@@ -119,21 +151,23 @@ function App() {
     if (!last) return
     setUndone([...undone, last])
     setExp({...exp, entries: exp.entries.slice(0,-1)})
-    setMovement({kind: '', key: 0})
+    animate()
     toast('已撤销上一步')
   }
   function redo() {
     const last = undone.at(-1)
     if (!last) return
     setUndone(undone.slice(0,-1))
-    setExp({...exp, entries: [...exp.entries, last]})
+    const next = {...exp, entries:[...exp.entries,last]}
+    setExp(next)
+    animateAction(last, next)
     toast('已重做上一步')
   }
   function replace(next: Experiment, p: Params = resumeParams(next)) {
     setExp(next)
     setUndone([])
     setParams(p)
-    setMovement({kind:'', key:0})
+    animate()
     setPane('bench')
     setMode('chemicals')
     setNotice('')
@@ -145,7 +179,6 @@ function App() {
     const step = g.steps[nextStep(g, target.entries)]
     if (!step) return
     const [next, p] = prepare(step.action, target, start ? defaults : params)
-    setMovement({kind:'',key:0})
     if (start) replace(next, p)
     else {setExp(next); setParams(p); toast('已填入本步参数，请执行操作')}
   }
@@ -168,7 +201,8 @@ function App() {
       }}>{label}</button></div>
   </>
 
-  return <div className={'app' + (focus ? ' focus-mode' : '')} data-pane={pane}>
+  return <div className={'app' + (focus ? ' focus-mode' : '')} data-pane={pane}
+    {...handlers}>
     <header className="top">
       <div className="brand"><img src="/flask.svg" alt=""/>化学实验室</div>
       <nav aria-label="主导航">
@@ -186,7 +220,8 @@ function App() {
     </nav>
     {!persisted && <div role="alert" className="storage-warning">无法自动保存草稿，请检查浏览器本地存储。</div>}
     <div className="workspace">
-      <Shelf experiment={exp} state={state} onPick={pick} onVessel={chooseVessel} mode={mode} setMode={setMode}/>
+      <Shelf experiment={exp} state={state} onPick={pick} onGrab={grab}
+        onVessel={chooseVessel} mode={mode} setMode={setMode}/>
       <div className="sheet">
         <main>
           <div className="bench-header">
@@ -200,7 +235,17 @@ function App() {
           </div>
           {guide && <GuideBar guide={guide} experiment={exp} onApply={() => fillStep(guide)} onEnd={() => setExp({...exp, guideId:null, title:'自由实验'})}/>}
           <section className="canvas" aria-label="实验台">
-            <Scene vessel={state.vessel} volumeMl={state.volumeMl} tool={exp.tool} movement={movement}/>
+            <Scene vessel={state.vessel} volumeMl={state.volumeMl} tool={exp.tool} motion={motion}
+              phenomena={state.phenomena} drag={drag} target={target} onStir={stir} swing={swing}/>
+            {(exp.tool === 'pour' || exp.tool === 'drop') && <button className="bench-bottle"
+              data-lifted={drag?.action.reagentId === item.id || (motion.kind === 'pour' && motion.reagentId === item.id)} title="拖向容器，点击换试剂"
+              aria-label={'拖动' + item.name + '或点击更换试剂'} onClick={() => open('choose')}
+              onPointerDown={event => grab(item.id, event)}>
+              <Bottle item={item} labeled/>
+              <span><Move/>{exp.tool === 'drop' ? '拖动滴加' : '拖动加入'}</span>
+            </button>}
+            {canReplay && !drag && <button className="replay" onClick={() => animate(undefined, effect?.kind === 'gas' ? 'gas' : 'precipitate')}
+              aria-label="重播现象" title="重播现象，不改变用量"><RotateCw/>{effect.kind === 'gas' ? '气泡' : '沉淀'}</button>}
             <div className="conditions"><span>{state.targetC} °C</span><i/>{exp.pressureBar} bar</div>
             <button className="icon expand" title={focus ? '退出专注' : '专注模式'} aria-label={focus ? '退出专注' : '专注模式'} onClick={() => {setPane('bench');setFocus(!focus)}}>
               {focus ? <Minimize2/> : <Maximize2/>}
@@ -208,15 +253,20 @@ function App() {
             <button className="container-picker" onClick={() => open('vessel')} aria-label="更换容器">
               {vessel.name}<span><span className="mobile-amount">{state.volumeMl} / </span>{vessel.capacityMl} mL</span><ChevronDown/>
             </button>
-            <button className="schema" onClick={() => open('help')}><Info/>液位示意</button>
+            <button className="schema" aria-label="液位与现象说明" onClick={() => open('help')}><Info/>液位示意</button>
           </section>
           <Controls experiment={exp} state={state} params={params} setParams={setParams}
-            onTool={tool => {setNotice('');setExp({...exp, tool});setMovement({kind:'',key:0})}} onChoose={() => open('choose')} onRun={run}/>
+            onTool={tool => {setNotice('');setExp({...exp, tool})}} onChoose={() => open('choose')} onRun={run}/>
         </main>
         <Inspector experiment={exp} state={state} onNote={() => open('note')} onHistory={() => open('log')} onHelp={() => open('help')}/>
       </div>
     </div>
-    <div role="status" className={'toast' + (notice ? ' shown' : '')}><Check/>{notice}</div>
+    {drag && !drag.over && <div className="reagent-ghost" aria-hidden="true"
+      style={{ left: Math.min(window.innerWidth - 87, Math.max(87, drag.x)), top: Math.max(115, drag.y) }}>
+      <Bottle item={reagent(drag.action.reagentId)} labeled/>
+      <span>{reagent(drag.action.reagentId).name} · {drag.action.volumeMl} mL</span>
+    </div>}
+    <div role="status" className={'toast' + (notice ? ' shown' : '') + (warning ? ' warning' : '')}>{warning ? <CircleAlert/> : <Check/>}{notice}</div>
     {view && <Dialog view={view} key={view} close={close}>
       {(view === 'save' || view === 'note') && <form onSubmit={e => {e.preventDefault();submitText()}}>
         {view === 'save' ? <>
@@ -244,7 +294,7 @@ function App() {
         <h3>引导实验</h3>
         {guides.map(g => <button key={g.id} className="choice" onClick={() => {setPending(g);open('guide')}}>
           <BookOpen/><span><strong>{g.title}</strong><small>{g.steps.length} 步 · {g.purpose}</small></span><ChevronRight/></button>)}
-        <p className="hint">仅供虚拟操作练习。反应现象与测量值暂不可用。</p>
+        <p className="hint">杯中现象为定性示意。测量工具暂时只记录请求。</p>
       </>}
       {view === 'guide' && pending && 'steps' in pending && <>
         <h3>{pending.title}</h3><p>{pending.purpose}</p>
@@ -267,11 +317,14 @@ function App() {
         <Bottle item={r}/><span><strong>{r.name}</strong><small>{r.formula}</small></span>{exp.selected===r.id && <Check/>}
       </button>)}</div>}
       {view === 'help' && <div className="help-copy">
-        <h3>从哪里开始</h3><p>首次打开预置 100 mL 蒸馏水。选择试剂，调整浓度和体积，点击「加入试剂」。每次「滴加一滴」会按设定体积加入一滴。想从空杯开始，可点「重置」。</p>
-        <h3>如何看数据</h3><p>液位按加入体积之和绘制，蓝色只用于标出液面。温度为目标设定，压力固定为 1 bar。试剂瓶盖按类别着色。</p>
-        <p>化学计算尚未接入。pH、物种浓度、沉淀和气体量均无读数，操作记录不会判断反应结果。动画只表示操作。</p>
+        <h3>拖动加液</h3><p>把左侧试剂瓶或操作台上的瓶子拖到容器上，看到高亮再松手。按「加入」或「滴加」栏里的用量与浓度执行一次。松在容器外或按 Esc 即可取消。也可以点瓶子换试剂，再用下方按钮操作。</p>
+        <h3>动手观察</h3><p>在有液体的容器中按住划动即可搅拌。点击画面中的回转箭头可重播气泡或沉淀，重播不消耗试剂。首次进入预置 100 mL 蒸馏水，点「重置」可从空杯开始。</p>
+        <h3>杯中现象</h3><p>现阶段仅在 25 °C、0.08 至 0.12 mol/L 的水溶液范围内展示少量已列明规则的定性现象，包括氯化银、氢氧化铜、碳酸钙沉淀，盐酸与碳酸盐或碳酸氢盐产生二氧化碳，以及盐酸与氢氧化钠中和。每条匹配结果显示净离子方程式和依据。</p>
+        <p>沉淀数量、颜色深浅、气体体积和反应速率没有按实验数据定标。重叠的反应路径、过热、过稀或未收录的组合会说明超出范围，不画猜测结果。气泡仅在产气或重播时短暂出现。沉淀和产气的演示门槛为计量上限 0.05 mmol，未达到时可继续累计。</p>
+        <h3>记录用量</h3><p>「滴加一滴」沿用当前试剂，用量为 0.01 至 0.1 mL。加热只记录目标温度，pH、物种浓度、沉淀量和气体量只记录测量请求。</p>
+        <h3>如何看数据</h3><p>液位按加入体积之和绘制，浅青色标记液位，蓝色示意铜离子溶液或氢氧化铜沉淀。温度为目标设定，压力固定为 1 bar。试剂瓶盖按类别着色。</p>
         <h3>实验记录</h3><p>当前草稿在本浏览器自动保存。点击「保存实验」可另存一份记录，在「我的实验」中恢复。清除网站数据会移除本机记录。</p>
-        <h3>虚拟实验安全</h3><p>所列试剂和操作仅用于界面练习，未做实际配伍与风险审核。请勿据此在现实中混合或加热试剂。</p>
+        <h3>虚拟实验安全</h3><p>所列试剂和操作仅供屏幕中的模拟与规则验收，未对现实中的配伍和风险作完整审核。请勿按模拟操作在现实中混合或加热试剂。</p>
       </div>}
     </Dialog>}
   </div>

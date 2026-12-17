@@ -23,6 +23,7 @@ export const reagents: Reagent[] = [
   { id: 'hac', name: '乙酸', formula: 'CH₃COOH', group: '酸', cap: '#cf514d' },
   { id: 'nahco3', name: '碳酸氢钠', formula: 'NaHCO₃', group: '盐', cap: '#188c80' },
   { id: 'kcl', name: '氯化钾', formula: 'KCl', group: '盐', cap: '#168e81' },
+  { id: 'agno3', name: '硝酸银', formula: 'AgNO₃', group: '盐', cap: '#a5aeb4' },
 ]
 
 export function reagent(id: string) {

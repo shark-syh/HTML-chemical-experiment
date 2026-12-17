@@ -1,4 +1,5 @@
 import { measures, reagent, reagents, tools, vessels, type Measure, type Tool, type Vessel } from './catalog.ts'
+import { observe, type Phenomena } from './phenomena.ts'
 
 export type Addition = {
   kind: 'pour' | 'drop'
@@ -6,6 +7,11 @@ export type Addition = {
   volumeMl: number
   molPerL: number | null
 }
+export function addition(kind: Addition['kind'], reagentId: string, params: Params): Addition {
+  return { kind, reagentId, volumeMl: Number(params[kind]),
+    molPerL: reagentId === 'h2o' ? null : Number(params.concentration) }
+}
+
 export type Action = Addition
   | { kind: 'heat', targetC: number }
   | { kind: 'stir' }
@@ -29,6 +35,7 @@ export type State = {
   volumeMl: number
   targetC: number
   additions: Addition[]
+  phenomena: Phenomena
 }
 
 // All UI volumes are multiples of 0.01 mL. Keep the sum in integer units.
@@ -45,7 +52,8 @@ export function stateOf(experiment: Experiment): State {
       additions.push(entry)
     }
   }
-  return { vessel, volumeMl: hundredths / 100, targetC, additions }
+  return { vessel, volumeMl: hundredths / 100, targetC, additions,
+    phenomena: observe(experiment.entries) }
 }
 
 export function fresh(prefill = false): Experiment {
@@ -111,7 +119,7 @@ export const guides: Guide[] = [
       { label: '搅拌溶液', action: { kind: 'stir' } },
       { label: '请求测量物质的量浓度', action: { kind: 'measure', metric: '物质的量浓度' } },
     ] },
-  { id: 'acid-base', title: '酸碱中和', purpose: '练习控制滴加量，记录两次 pH 测量请求。',
+  { id: 'acid-base', title: '酸碱中和', purpose: '逐滴加碱，观察中和反应的净离子式，记录两次 pH 测量请求。',
     steps: [
       { label: '加入 10 mL 盐酸（0.1 mol/L）', action: { kind: 'pour', reagentId: 'hcl', volumeMl: 10, molPerL: 0.1 } },
       { label: '请求测量初始 pH', action: { kind: 'measure', metric: 'pH' } },
@@ -119,12 +127,25 @@ export const guides: Guide[] = [
       { label: '搅拌溶液', action: { kind: 'stir' } },
       { label: '再次请求测量 pH', action: { kind: 'measure', metric: 'pH' } },
     ] },
-  { id: 'precipitation', title: '沉淀反应', purpose: '练习混合两种盐溶液，了解如何记录沉淀量测量请求。',
+  { id: 'precipitation', title: '沉淀反应', purpose: '混合两种盐溶液，观察白色沉淀和搅拌后的变化。',
     steps: [
       { label: '加入 20 mL 氯化钙溶液（0.1 mol/L）', action: { kind: 'pour', reagentId: 'cacl2', volumeMl: 20, molPerL: 0.1 } },
       { label: '加入 10 mL 碳酸钠溶液（0.1 mol/L）', action: { kind: 'pour', reagentId: 'na2co3', volumeMl: 10, molPerL: 0.1 } },
       { label: '搅拌溶液', action: { kind: 'stir' } },
       { label: '请求测量沉淀量', action: { kind: 'measure', metric: '沉淀量' } },
+    ] },
+  { id: 'copper', title: '蓝色沉淀', purpose: '观察硫酸铜溶液的颜色，加入碱后搅动杯中的沉淀。',
+    steps: [
+      { label: '加入 30 mL 硫酸铜溶液（0.1 mol/L）', action: { kind: 'pour', reagentId: 'cuso4', volumeMl: 30, molPerL: 0.1 } },
+      { label: '加入 60 mL 氢氧化钠溶液（0.1 mol/L）', action: { kind: 'pour', reagentId: 'naoh', volumeMl: 60, molPerL: 0.1 } },
+      { label: '在烧杯中划动搅拌，观察沉淀', action: { kind: 'stir' } },
+    ] },
+  { id: 'gas', title: '碳酸氢钠与酸', purpose: '观察杯中的二氧化碳气泡，查看净离子方程式。',
+    steps: [
+      { label: '加入 10 mL 盐酸溶液（0.1 mol/L）', action: {kind:'pour', reagentId:'hcl', volumeMl:10, molPerL:0.1} },
+      { label: '加入 10 mL 碳酸氢钠溶液（0.1 mol/L）', action: {kind:'pour', reagentId:'nahco3', volumeMl:10, molPerL:0.1} },
+      { label: '搅拌溶液', action: {kind:'stir'} },
+      { label: '记录二氧化碳生成量测量请求', action: {kind:'measure', metric:'气体量'} },
     ] },
 ]
 
