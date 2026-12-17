@@ -1,0 +1,33 @@
+
+> web@0.4.0 test
+> node --test tests/lab.test.mjs tests/feasibility.test.mjs
+
+✔ vendor: binaries, database and licences match recorded SHA-256 and version (37.3089ms)
+✔ reference models: independently computed values are reproducible (0.7376ms)
+✔ benchmark definitions: three cases with explicit conditions, sources and tolerances (1.2396ms)
+✔ kernel: all three benchmarks pass against independent reference models and satisfy balances (244.8174ms)
+✔ kernel: repeated runs return identical numbers (deterministic) (146.5749ms)
+✔ errors: probes map to stable codes, invalid database is rejected, worker session recovers (187.7097ms)
+✔ 按名称、下标和普通数字检索，分类在搜索时保持有效 (6.4073ms)
+✔ 累计 400 滴恰好达到 20 mL，拒绝溢出及换入太小的容器 (5.6889ms)
+✔ 拒绝空值、异常数值与超出界面精度的数据，蒸馏水不携带溶质浓度 (0.4053ms)
+✔ 温度设定与测量请求不会改变物料记录或产生读数 (0.3293ms)
+✔ 所有引导都可以逐步完成，撤销后恢复到前一步，错误用量不会推进 (1.9494ms)
+✔ 无法识别的模型、试剂、容器和损坏的历史记录不会被恢复 (0.618ms)
+✔ 恢复最后一次执行的用量、浓度和测量选项，预置水量不会覆盖默认输入 (0.4062ms)
+✔ 不同试剂组合匹配对应的现象和净离子方程式 (0.5166ms)
+✔ 量少、过浓、过热及相互竞争的路径不绘制确定现象 (0.3791ms)
+✔ 撤销或回放操作时可从历史记录重现或移除烧杯中的现象 (0.3932ms)
+✔ 逐个加总所有净离子式两侧的原子和电荷，包含碳酸根第一次质子化 (1.3185ms)
+✔ 每个反应物分别限量，原液用量可换算到同一个计量基准 (0.4654ms)
+✔ 碳酸钠逐步加酸按两阶段分配，反向加料按酸余量处理 (0.3782ms)
+✔ 一滴一滴累计到演示门槛，过量试剂、加水与记录不重复触发气泡 (0.233ms)
+✔ 加入未覆盖的第三种溶质、温度回调或浓度平均后也不能保留错误的沉淀 (0.2027ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1176.4453

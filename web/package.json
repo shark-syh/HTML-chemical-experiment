@@ -1,12 +1,14 @@
 {
   "name": "web",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "test": "node --test tests/lab.test.mjs",
+    "test": "node --test tests/lab.test.mjs tests/feasibility.test.mjs",
+    "test:feasibility": "node --test tests/feasibility.test.mjs",
+    "verify:feasibility": "node scripts/verify-feasibility-browser.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -23,6 +25,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "playwright-core": "^1.49.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   }

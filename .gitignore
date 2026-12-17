@@ -1,3 +1,4 @@
 .taste-skill/
 *.local
 *.log
+!docs/evidence/*.log

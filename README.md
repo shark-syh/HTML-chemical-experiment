@@ -2,7 +2,7 @@
 
 中文版二维实验台，可在浏览器里自由选择试剂，或跟着实验库的步骤练习。免登录，实验记录只在本机保存。
 
-当前 v0.3.0 支持拖动试剂瓶、杯内搅拌和六组定性反应演示。试剂库有 13 种试剂，实验库有五项引导。pH、物种浓度、沉淀量和气体量只记录测量请求。
+当前 v0.4.0。主实验台保留 v0.3.0 的拖动试剂瓶、杯内搅拌和六组定性反应演示：试剂库有 13 种试剂，实验库有五项引导；pH、物种浓度、沉淀量和气体量在主实验台中仍只记录测量请求。阶段 0 另提供独立的 PHREEQC WebAssembly 可行性试件，只在三组固定基准上验证内核；它没有接入主实验台，也不改变上述测量请求。结论、许可与限制见 [PHREEQC 可行性报告](docs/PHREEQC_FEASIBILITY.md)。
 
 ## 本地验收
 
@@ -17,6 +17,17 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
 首次进入预置 100 mL 蒸馏水，点击「重置」可以清空。想快速看到现象，打开「实验库」选择「蓝色沉淀」或「碳酸氢钠与酸」。第一步参数已填好，后续各步点「填入参数」，把操作台上的瓶子拖到高亮的烧杯里松手。
+
+阶段 0 的独立试件入口是 `web/feasibility.html`，与主实验台分开验收：
+
+```powershell
+Set-Location web
+npm.cmd ci
+npm.cmd run build
+npm.cmd run verify:feasibility
+```
+
+`verify:feasibility` 使用本机 Chrome 或 Edge 驱动的无头浏览器，自动完成 88 项检查并把原始证据写入 `docs/evidence/`；也可以 `npm.cmd run dev` 后手工打开 `http://127.0.0.1:5173/feasibility.html`。该试件只验证可行性，不是已核验的学生用定量计算功能。
 
 1. 电脑可直接从左栏拖瓶，手机可点操作台上的试剂瓶换试剂，再拖向容器。液体按下方设定体积和浓度加入一次。选择「滴加」时，每次拖入只加一滴。拖出容器、按 Esc 或切出窗口可取消。也可以使用操作栏按钮。
 2. 选「加入」，保持 25 °C、0.1 mol/L。各组实验之间点「重置」。在烧杯中按住划动可搅拌，右上方的回转箭头可重播现象。重播不改变用量和记录。
@@ -33,10 +44,10 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 原液浓度 0.08 至 0.12 mol/L，演示温度 25 °C。沉淀和气泡按 0.05 mmol 的计量上限门槛显示。用量、颜色与动画仅供虚拟练习，未标定真实反应速率或产量。未覆盖的组合不作判断。详见 [定性现象规则与来源](docs/QUALITATIVE_REACTIONS.md)。
 
-在 `web/` 中运行 `npm.cmd test`、`npm.cmd run lint` 和 `npm.cmd run build`。运行时依赖与字体的许可见 [第三方声明](web/public/THIRD_PARTY_NOTICES.txt)。
+在 `web/` 中运行 `npm.cmd test`（21 项）、`npm.cmd run lint` 和 `npm.cmd run build`；阶段 0 再运行 `npm.cmd run verify:feasibility`。阶段 0 的原始证据见 [docs/evidence](docs/evidence/)，许可与来源见 [PHREEQC 第三方资产说明](web/public/third_party/phreeqc/README.md) 与 [第三方声明](web/public/THIRD_PARTY_NOTICES.txt)。
 
 ## 后续开发
 
-在 DeepSeek Harness 中打开项目根目录，使用 DeepSeek V4.1 Flash 1214。先读 [项目指令](AGENTS.md)、[开发计划](开发计划.md) 和 [开发状态](开发状态.md)。界面验收通过并收到继续指令后，按 [首轮任务](DeepSeek_Harness_首轮任务.md) 开始阶段 0。保留已有界面和本地存档。
+在 DeepSeek Harness 中打开项目根目录，使用 DeepSeek V4.1 Flash 1214。先读 [项目指令](AGENTS.md)、[开发计划](开发计划.md) 和 [开发状态](开发状态.md)。阶段 0 已完成可行性验证并有条件通过；当前等待本地验收，收到继续指令后从阶段 1 开始。保留已有界面、本地存档和阶段 0 证据。阶段 0 的原始任务要求见 [首轮任务](DeepSeek_Harness_首轮任务.md)；该文件写于 v0.2.0 时期，其中版本号与交付顺序已被实际版本记录覆盖，当前状态以 [开发状态](开发状态.md) 和 [VERSION](VERSION) 为准。
 
 [版本号](VERSION) · [变更记录](CHANGELOG.md) · [GitHub 仓库](https://github.com/shark-syh/HTML-chemical-experiment)

@@ -207,6 +207,47 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
+----------------------------------------------------------------------
+PHREEQC 3 / IPhreeqc — stage-0 feasibility trial only
+----------------------------------------------------------------------
+
+The feasibility page loads the following unmodified third-party files from
+/third_party/phreeqc/ on this site. They are not part of the main workbench
+calculations.
+
+  phreeqc.js, phreeqc.wasm   npm phreeqc@0.1.0-alpha.1 (ES module build)
+                             Package license: MIT, Copyright (c) 2025 Haohan Yang.
+                             The WASM binary is a third-party prebuilt Emscripten
+                             artifact, not a USGS-published WebAssembly build.
+                             Runtime version string: IPhreeqc 3.8.6-17100.
+                             Full MIT text: /third_party/phreeqc/LICENSE.npm-phreeqc.txt
+
+  phreeqc.dat                PHREEQC 3.8.6-17100 official source distribution
+                             (phreeqc-dev/iphreeqc tag v3.8.6, database/phreeqc.dat).
+                             USGS public domain, subject to the User Rights Notice.
+                             The database is a compilation with its own references;
+                             third-party data rights have not been cleared item by item.
+
+  NOTICE.txt                 USGS User Rights Notice (identical to the official
+                             phreeqc3-doc/NOTICE.TXT and the npm package NOTICE).
+                             Full text: /third_party/phreeqc/NOTICE.txt
+
+  LICENSE.note               CVODE/SUNDIALS BSD-style notice covering listed
+                             source files in PHREEQC. Full text:
+                             /third_party/phreeqc/LICENSE.note
+
+  README.IPhreeqc.TXT        Official IPhreeqc build/use notes:
+                             /third_party/phreeqc/README.IPhreeqc.TXT
+
+Source URLs, access date, SHA-256 digests, package tarball details and the
+limits of verification are recorded in:
+  /third_party/phreeqc/README.md
+  docs/PHREEQC_FEASIBILITY.md
+
+PHREEQC authors and the U.S. Geological Survey are acknowledged. PHREEQC is
+provided "as is" without warranty or support; its name is not used to imply
+USGS endorsement of this project.
+
 @fontsource/ibm-plex-mono 5.3.2
 Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.
 

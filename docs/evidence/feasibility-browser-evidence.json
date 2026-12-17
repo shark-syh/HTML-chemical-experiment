@@ -1,0 +1,780 @@
+{
+  "schema": "phreeqc-feasibility-evidence@1",
+  "exportedAt": "2026-12-17T11:21:01.771Z",
+  "stage": "stage-0-chemical-kernel-feasibility",
+  "browser": {
+    "language": "zh-CN",
+    "timeZone": "Asia/Shanghai",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "pageUrl": "http://127.0.0.1:4173/feasibility.html",
+    "origin": "http://127.0.0.1:4173",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "accessDate": "2026-12-17",
+  "kernel": {
+    "engineVersion": "3.8.6-17100",
+    "detectedVersion": "3.8.6-17100",
+    "npmPackage": "phreeqc",
+    "npmVersion": "0.1.0-alpha.1",
+    "database": "phreeqc.dat（USGS 3.8.6-17100 官方源码包；按内核自报版本选取）",
+    "databaseSha256": "59373961D648DFBF68A40744060C1D64F57ECBEC98F4F5FB89F3A1B4213CCD10",
+    "wasmSha256": "F942966FAFBB8DCDD73D65995CA2062D1D0E4A2436E187E859FCDA8C5CC3EC0B",
+    "wasmBytes": 1757887,
+    "databaseBytes": 53211,
+    "databaseChars": 53211,
+    "resourceFetchMs": 117.3,
+    "wasmInitMs": 33.1,
+    "worker": true,
+    "sourceDisclosure": "WebAssembly 二进制来自 npm phreeqc@0.1.0-alpha.1 的预编译 Emscripten 构建（包许可 MIT；运行时自报 IPhreeqc 3.8.6-17100）。它不是 USGS 官方发布的 WebAssembly 构建；本轮未独立重编，也未核验该预编译产物与官方源码的逐字节对应关系。热力学数据库取自 USGS 官方 phreeqc-3.8.6-17100 源码包。完整来源、许可与限制见 docs/PHREEQC_FEASIBILITY.md。"
+  },
+  "workerWallMs": 230.3,
+  "benchmarks": [
+    {
+      "id": "acid-base",
+      "totals": {
+        "N(-3)": 0.01000000000000001,
+        "Cl": 0.010000000000000009
+      },
+      "molalities": {
+        "NH4+": 0.009997636335986987,
+        "NH3": 0.0000023636640130239695,
+        "H+": 0.000002362245153177312,
+        "OH-": 5.21055193130726e-9
+      },
+      "saturationIndices": {},
+      "equilibriumPhases": {},
+      "targets": {
+        "ph": {
+          "measured": 5.666039682804664,
+          "reference": 5.625957372912866,
+          "absoluteError": 0.04008231,
+          "tolerance": 0.1,
+          "pass": true
+        }
+      },
+      "pass": true,
+      "ok": true,
+      "ph": 5.666039682804664,
+      "pe": 4,
+      "waterKg": 1,
+      "selectedOutput": {
+        "columns": [
+          "sim",
+          "state",
+          "soln",
+          "dist_x",
+          "time",
+          "step",
+          "pH",
+          "pe",
+          "mass_H2O",
+          "N(-3)(mol/kgw)",
+          "Cl(mol/kgw)",
+          "m_NH4+(mol/kgw)",
+          "m_NH3(mol/kgw)",
+          "m_H+(mol/kgw)",
+          "m_OH-(mol/kgw)"
+        ],
+        "rows": [
+          {
+            "sim": 1,
+            "state": "i_soln",
+            "soln": 1,
+            "dist_x": -99,
+            "time": -99,
+            "step": -99,
+            "pH": 5.666039682804664,
+            "pe": 4,
+            "mass_H2O": 1,
+            "N(-3)(mol/kgw)": 0.01000000000000001,
+            "Cl(mol/kgw)": 0.010000000000000009,
+            "m_NH4+(mol/kgw)": 0.009997636335986987,
+            "m_NH3(mol/kgw)": 0.0000023636640130239695,
+            "m_H+(mol/kgw)": 0.000002362245153177312,
+            "m_OH-(mol/kgw)": 5.21055193130726e-9
+          }
+        ]
+      },
+      "timing": {
+        "databaseLoadMs": 89.2,
+        "runMs": 4.1,
+        "parseMs": 1.4,
+        "totalMs": 104.7
+      },
+      "diagnostics": {
+        "componentCount": 2,
+        "selectedRowCount": 2,
+        "selectedColumnCount": 15,
+        "databaseReturnCode": 0,
+        "runReturnCode": 0,
+        "logs": []
+      },
+      "primary": {
+        "label": "pH",
+        "value": 5.666039682804664,
+        "unit": ""
+      }
+    },
+    {
+      "id": "precipitation",
+      "totals": {
+        "Ba": 0.000019045645783105703,
+        "S(6)": 0.00001904564578250202,
+        "Na": 0.009999999997425877,
+        "Cl": 0.009999999997425846
+      },
+      "molalities": {
+        "Ba+2": 0.000018974002809870756,
+        "SO4-2": 0.00001712068961460999,
+        "BaSO4": 7.163861546456181e-8,
+        "H+": 1.1825326713563022e-7,
+        "OH-": 1.0414845576874849e-7
+      },
+      "saturationIndices": {
+        "Barite": 0
+      },
+      "equilibriumPhases": {
+        "Barite": 0.00498095435421363
+      },
+      "targets": {
+        "ph": {
+          "measured": 6.966661048121973,
+          "reference": 7,
+          "absoluteError": -0.033338952,
+          "tolerance": 0.1,
+          "pass": true
+        },
+        "amount": {
+          "label": "Barite 沉淀量",
+          "measured": 0.00498095435421363,
+          "reference": 0.004989511911518299,
+          "unit": "mol",
+          "relativeErrorPct": -0.171511,
+          "tolerancePct": 5,
+          "pass": true
+        }
+      },
+      "pass": true,
+      "ok": true,
+      "ph": 6.966661048121973,
+      "pe": 10.923753876014231,
+      "waterKg": 1.0000000002574116,
+      "selectedOutput": {
+        "columns": [
+          "sim",
+          "state",
+          "soln",
+          "dist_x",
+          "time",
+          "step",
+          "pH",
+          "pe",
+          "mass_H2O",
+          "Ba(mol/kgw)",
+          "S(6)(mol/kgw)",
+          "Na(mol/kgw)",
+          "Cl(mol/kgw)",
+          "m_Ba+2(mol/kgw)",
+          "m_SO4-2(mol/kgw)",
+          "m_BaSO4(mol/kgw)",
+          "m_H+(mol/kgw)",
+          "m_OH-(mol/kgw)",
+          "Barite",
+          "d_Barite",
+          "si_Barite"
+        ],
+        "rows": [
+          {
+            "sim": 1,
+            "state": "i_soln",
+            "soln": 1,
+            "dist_x": -99,
+            "time": -99,
+            "step": -99,
+            "pH": 7,
+            "pe": 4,
+            "mass_H2O": 1,
+            "Ba(mol/kgw)": 0.005000000000001633,
+            "S(6)(mol/kgw)": 0.005000000000001033,
+            "Na(mol/kgw)": 0.009999999999999995,
+            "Cl(mol/kgw)": 0.00999999999999996,
+            "m_Ba+2(mol/kgw)": 0.0033673826060394278,
+            "m_SO4-2(mol/kgw)": 0.003092069997321102,
+            "m_BaSO4(mol/kgw)": 0.001632616661439762,
+            "m_H+(mol/kgw)": 1.1306794759179107e-7,
+            "m_OH-(mol/kgw)": 1.177082418259073e-7,
+            "Barite": 0,
+            "d_Barite": 0,
+            "si_Barite": 4.35902171353804
+          },
+          {
+            "sim": 1,
+            "state": "react",
+            "soln": 1,
+            "dist_x": -99,
+            "time": 0,
+            "step": 1,
+            "pH": 6.966661048121973,
+            "pe": 10.923753876014231,
+            "mass_H2O": 1.0000000002574116,
+            "Ba(mol/kgw)": 0.000019045645783105703,
+            "S(6)(mol/kgw)": 0.00001904564578250202,
+            "Na(mol/kgw)": 0.009999999997425877,
+            "Cl(mol/kgw)": 0.009999999997425846,
+            "m_Ba+2(mol/kgw)": 0.000018974002809870756,
+            "m_SO4-2(mol/kgw)": 0.00001712068961460999,
+            "m_BaSO4(mol/kgw)": 7.163861546456181e-8,
+            "m_H+(mol/kgw)": 1.1825326713563022e-7,
+            "m_OH-(mol/kgw)": 1.0414845576874849e-7,
+            "Barite": 0.00498095435421363,
+            "d_Barite": 0.00498095435421363,
+            "si_Barite": 0
+          }
+        ]
+      },
+      "timing": {
+        "databaseLoadMs": 21.1,
+        "runMs": 13.8,
+        "parseMs": 0.2,
+        "totalMs": 35.4
+      },
+      "diagnostics": {
+        "componentCount": 4,
+        "selectedRowCount": 3,
+        "selectedColumnCount": 21,
+        "databaseReturnCode": 0,
+        "runReturnCode": 0,
+        "logs": []
+      },
+      "primary": {
+        "label": "Barite 沉淀量",
+        "value": 0.00498095435421363,
+        "unit": "mol"
+      }
+    },
+    {
+      "id": "gas",
+      "totals": {
+        "C(4)": 0.044814018913876257,
+        "Na": 0.09999983873791572,
+        "Cl": 0.09999983873775257
+      },
+      "molalities": {
+        "CO2": 0.044558811511677586,
+        "HCO3-": 0.00017288464026090361,
+        "CO3-2": 1.126027703986553e-10,
+        "H+": 0.00017825751420562805,
+        "OH-": 9.000405217312421e-11
+      },
+      "saturationIndices": {
+        "CO2(g)": 0.12391890218222201
+      },
+      "equilibriumPhases": {},
+      "targets": {
+        "ph": {
+          "measured": 3.8323423715990566,
+          "reference": 3.8547830108734598,
+          "absoluteError": -0.022440639,
+          "tolerance": 0.1,
+          "pass": true
+        },
+        "amount": {
+          "label": "顶空 CO2 气体量",
+          "measured": 0.055185909739518785,
+          "reference": 0.05446973527613802,
+          "unit": "mol",
+          "relativeErrorPct": 1.314812,
+          "tolerancePct": 5,
+          "pass": true
+        }
+      },
+      "pass": true,
+      "ok": true,
+      "ph": 3.8323423715990566,
+      "pe": 1.621789045903676,
+      "waterKg": 1.0000016125501825,
+      "selectedOutput": {
+        "columns": [
+          "sim",
+          "state",
+          "soln",
+          "dist_x",
+          "time",
+          "step",
+          "pH",
+          "pe",
+          "mass_H2O",
+          "C(4)(mol/kgw)",
+          "Na(mol/kgw)",
+          "Cl(mol/kgw)",
+          "m_CO2(mol/kgw)",
+          "m_HCO3-(mol/kgw)",
+          "m_CO3-2(mol/kgw)",
+          "m_H+(mol/kgw)",
+          "m_OH-(mol/kgw)",
+          "si_CO2(g)",
+          "pressure",
+          "total mol",
+          "volume",
+          "g_CO2(g)"
+        ],
+        "rows": [
+          {
+            "sim": 1,
+            "state": "i_soln",
+            "soln": 1,
+            "dist_x": -99,
+            "time": -99,
+            "step": -99,
+            "pH": 3.658474725379366,
+            "pe": 4,
+            "mass_H2O": 1,
+            "C(4)(mol/kgw)": 0.10000000000017625,
+            "Na(mol/kgw)": 0.10000000000000002,
+            "Cl(mol/kgw)": 0.1,
+            "m_CO2(mol/kgw)": 0.09936358030456578,
+            "m_HCO3-(mol/kgw)": 0.00025801315821250963,
+            "m_CO3-2(mol/kgw)": 1.1258682413769836e-10,
+            "m_H+(mol/kgw)": 0.00026603258341029287,
+            "m_OH-(mol/kgw)": 6.024098787269811e-11,
+            "si_CO2(g)": 0.47201016277933405,
+            "pressure": 0,
+            "total mol": 0,
+            "volume": 0,
+            "g_CO2(g)": 0
+          },
+          {
+            "sim": 1,
+            "state": "react",
+            "soln": 1,
+            "dist_x": -99,
+            "time": 0,
+            "step": 1,
+            "pH": 3.8323423715990566,
+            "pe": 1.621789045903676,
+            "mass_H2O": 1.0000016125501825,
+            "C(4)(mol/kgw)": 0.044814018913876257,
+            "Na(mol/kgw)": 0.09999983873791572,
+            "Cl(mol/kgw)": 0.09999983873775257,
+            "m_CO2(mol/kgw)": 0.044558811511677586,
+            "m_HCO3-(mol/kgw)": 0.00017288464026090361,
+            "m_CO3-2(mol/kgw)": 1.126027703986553e-10,
+            "m_H+(mol/kgw)": 0.00017825751420562805,
+            "m_OH-(mol/kgw)": 9.000405217312421e-11,
+            "si_CO2(g)": 0.12391890218222201,
+            "pressure": 1.3401270248517982,
+            "total mol": 0.055185909739518785,
+            "volume": 1,
+            "g_CO2(g)": 0.055185909739518785
+          }
+        ]
+      },
+      "timing": {
+        "databaseLoadMs": 21.2,
+        "runMs": 4.3,
+        "parseMs": 0.3,
+        "totalMs": 26
+      },
+      "diagnostics": {
+        "componentCount": 3,
+        "selectedRowCount": 3,
+        "selectedColumnCount": 22,
+        "databaseReturnCode": 0,
+        "runReturnCode": 0,
+        "logs": []
+      },
+      "primary": {
+        "label": "顶空 CO2 气体量",
+        "value": 0.055185909739518785,
+        "unit": "mol"
+      },
+      "gas": {
+        "co2Mol": 0.055185909739518785,
+        "pressureAtm": 1.3401270248517982,
+        "volumeL": 1
+      }
+    }
+  ],
+  "benchmarkDefinitions": [
+    {
+      "id": "acid-base",
+      "code": "A",
+      "title": "弱酸铵盐的水解平衡",
+      "tag": "酸碱平衡",
+      "summary": "0.010 mol/kgw NH4Cl 在 25 °C 下的平衡 pH；以一元弱酸 NH4+ 的电离常数独立估算。",
+      "conditions": [
+        "25 °C",
+        "1 kg 水（mass_H2O = 1）",
+        "N(-3) = 0.010 mol/kgw",
+        "Cl = 0.010 mol/kgw",
+        "初始 pH 7，电荷平衡；固定 pH 模式不适用"
+      ],
+      "input": "SOLUTION 1\n    temp 25\n    pH 7 charge\n    units mol/kgw\n    N(-3) 0.010\n    Cl 0.010\nSELECTED_OUTPUT 1\n    -file selected.out\n    -simulation true\n    -state true\n    -pH true\n    -pe true\n    -water true\n    -totals N(-3) Cl\n    -molalities NH4+ NH3 H+ OH-\nEND\n",
+      "inputNotes": "pH 7 charge 让 PHREEQC 通过电荷平衡求平衡 pH，而不是把 pH 固定为 7。未加 charge 的试算保持 pH=7，仅作反例，不用于基准。",
+      "species": [
+        {
+          "label": "NH4+",
+          "column": "m_NH4+(mol/kgw)",
+          "note": "主要阳离子；总 N(-3) ≈ 0.010"
+        },
+        {
+          "label": "NH3",
+          "column": "m_NH3(mol/kgw)",
+          "note": "水解生成的游离氨"
+        },
+        {
+          "label": "H+",
+          "column": "m_H+(mol/kgw)",
+          "note": "决定 pH"
+        },
+        {
+          "label": "OH−",
+          "column": "m_OH-(mol/kgw)",
+          "note": "水的自电离"
+        }
+      ],
+      "focus": "ph",
+      "reference": {
+        "ph": {
+          "value": 5.625957372912866,
+          "basis": "25 °C，0.010 mol/kgw NH4Cl，理想稀溶液；忽略活度系数、NH3 挥发与水的自电离",
+          "derivation": "Ka(NH4+) = 5.6×10⁻¹⁰；设 x = [H+] = [NH3]，x²/(0.010 − x) = Ka；pH_ref = −log10(x)",
+          "source": {
+            "label": "OpenStax, Chemistry 2e, Appendix H（弱酸电离常数）及 §14.3",
+            "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+            "sectionUrl": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+            "accessed": "2026-12-17"
+          }
+        },
+        "amount": null
+      },
+      "tolerance": {
+        "phAbs": 0.1,
+        "amountRelative": 0.05
+      },
+      "interpretation": "实测 pH 高于理想近似约 0.04，方向与 NH4+/H+ 的活度系数修正一致（活度系数小于 1 时，用浓度代替活度会使理想近似给出略低的 pH）。该基准验证酸碱平衡与电荷平衡；不是实验标定。"
+    },
+    {
+      "id": "precipitation",
+      "code": "B",
+      "title": "重晶石（BaSO4）沉淀",
+      "tag": "沉淀平衡",
+      "summary": "等摩尔 Ba²⁺ 与 SO4²⁻ 混合后，Barite 的平衡沉淀量与残余离子；用 Ksp 独立估算沉淀量。",
+      "conditions": [
+        "25 °C",
+        "1 kg 水（mass_H2O = 1）",
+        "Ba = 0.005 mol/kgw",
+        "S(6) = 0.005 mol/kgw",
+        "Na = 0.010 mol/kgw、Cl = 0.010 mol/kgw（背景电解质）",
+        "初始 pH 7；EQUILIBRIUM_PHASES 中 Barite 初始 0 mol，可沉淀"
+      ],
+      "input": "SOLUTION 1\n    temp 25\n    pH 7\n    units mol/kgw\n    Ba 0.005\n    S(6) 0.005\n    Na 0.010\n    Cl 0.010\nEQUILIBRIUM_PHASES 1\n    Barite 0 0\nSELECTED_OUTPUT 1\n    -file selected.out\n    -simulation true\n    -state true\n    -pH true\n    -pe true\n    -water true\n    -totals Ba S(6) Na Cl\n    -molalities Ba+2 SO4-2 BaSO4 H+ OH-\n    -saturation_indices Barite\n    -equilibrium_phases Barite\nEND\n",
+      "inputNotes": "Barite 0 0 表示初始 0 mol 固相、目标饱和指数 0；PHREEQC 只允许其沉淀，不会凭空溶解。未加酸/碱，因此 pH 仅作记录。",
+      "species": [
+        {
+          "label": "Ba²⁺",
+          "column": "m_Ba+2(mol/kgw)",
+          "note": "残余游离钡离子"
+        },
+        {
+          "label": "SO4²⁻",
+          "column": "m_SO4-2(mol/kgw)",
+          "note": "残余游离硫酸根"
+        },
+        {
+          "label": "BaSO4(aq)",
+          "column": "m_BaSO4(mol/kgw)",
+          "note": "水溶中性离子对"
+        },
+        {
+          "label": "H+",
+          "column": "m_H+(mol/kgw)",
+          "note": "近中性；仅作记录"
+        },
+        {
+          "label": "OH−",
+          "column": "m_OH-(mol/kgw)",
+          "note": "近中性；仅作记录"
+        }
+      ],
+      "focus": "precipitate",
+      "reference": {
+        "ph": {
+          "value": 7,
+          "basis": "25 °C 纯水自电离（Kw = 1.0×10⁻¹⁴）的中性参考；忽略 Ba/SO4 水解与活度",
+          "derivation": "[H+] = sqrt(Kw) = 1.0×10⁻⁷ mol/kgw；pH_ref = 7.000",
+          "source": {
+            "label": "OpenStax, Chemistry 2e, §14.1（水的自电离，25 °C 时 Kw = 1.0×10⁻¹⁴）",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases",
+            "accessed": "2026-12-17"
+          }
+        },
+        "amount": {
+          "label": "Barite 沉淀量",
+          "unit": "mol",
+          "value": 0.004989511911518299,
+          "basis": "25 °C，1 kg 水，Ba 与 S(6) 各 0.005 mol；理想近似，忽略离子对、活度与固相体积",
+          "derivation": "Ksp(BaSO4) = 1.1×10⁻¹⁰；等摩尔残余 s = sqrt(Ksp) = 1.0488×10⁻⁵ mol/kgw；n_ref = 0.005 − s = 4.9895×10⁻³ mol",
+          "source": {
+            "label": "IUPAC DIDAC E16, Heterogeneous equilibria: solubility products of poorly soluble ionic compounds（BaSO₄ 1.1×10⁻¹⁰，室温）",
+            "url": "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+            "accessed": "2026-12-17"
+          }
+        }
+      },
+      "tolerance": {
+        "phAbs": 0.1,
+        "amountRelative": 0.05
+      },
+      "interpretation": "沉淀量相对误差约 −0.17%，远小于 5% 目标。残余总 Ba 高于理想值，因为活度系数使游离 Ba²⁺、SO4²⁻ 的活度低于浓度；沉淀量由化学计量主导，因此对活度修正不敏感。pH 6.967 与 7.000 的 0.033 差异来自活度与少量水解，远小于 0.1。"
+    },
+    {
+      "id": "gas",
+      "code": "C",
+      "title": "碳酸氢钠酸化与 CO2 逸出",
+      "tag": "气液平衡",
+      "summary": "0.10 mol/kgw NaHCO3 与 0.10 mol/kgw HCl 在 1.000 L 定容顶空中平衡；计算 CO2 气体量与 pH。",
+      "conditions": [
+        "25 °C",
+        "1 kg 水（mass_H2O = 1）",
+        "Na = 0.10 mol/kgw",
+        "C(4) = 0.10 mol/kgw",
+        "Cl = 0.10 mol/kgw",
+        "GAS_PHASE 定容 1.000 L；初始 CO2(g) 分压 0 atm"
+      ],
+      "input": "SOLUTION 1\n    temp 25\n    pH 7 charge\n    units mol/kgw\n    Na 0.10\n    C(4) 0.10\n    Cl 0.10\nGAS_PHASE 1\n    -fixed_volume\n    -volume 1.0\n    -temperature 25\n    CO2(g) 0.0\nSELECTED_OUTPUT 1\n    -file selected.out\n    -simulation true\n    -state true\n    -pH true\n    -pe true\n    -water true\n    -totals C(4) Na Cl\n    -molalities CO2 HCO3- CO3-2 H+ OH-\n    -saturation_indices CO2(g)\n    -gases CO2(g)\nEND\n",
+      "inputNotes": "固定体积 1.000 L、初始 CO2(g) 为 0 atm；生成的 CO2 进入顶空并参与气液平衡。Na 与 Cl 各 0.10 mol/kgw 相当于 NaHCO3 与 HCl 等量混合，未额外加入水，故不模拟混合体积变化。",
+      "species": [
+        {
+          "label": "CO2(aq)",
+          "column": "m_CO2(mol/kgw)",
+          "note": "溶解的 CO2/H2CO3*"
+        },
+        {
+          "label": "HCO3−",
+          "column": "m_HCO3-(mol/kgw)",
+          "note": "少量未逸出的碳酸氢根"
+        },
+        {
+          "label": "CO3²⁻",
+          "column": "m_CO3-2(mol/kgw)",
+          "note": "极少量碳酸根"
+        },
+        {
+          "label": "H+",
+          "column": "m_H+(mol/kgw)",
+          "note": "决定 pH"
+        },
+        {
+          "label": "OH−",
+          "column": "m_OH-(mol/kgw)",
+          "note": "水的自电离"
+        }
+      ],
+      "focus": "gas",
+      "reference": {
+        "ph": {
+          "value": 3.8547830108734598,
+          "basis": "25 °C，1 kg 水 + 1.000 L 顶空，总无机碳 0.100 mol；忽略活度、CO3²⁻ 与 OH⁻，仅计 H2CO3* 的 Ka1",
+          "derivation": "c = [CO2(aq)]；β = V/(K0·R·T) = 1.2000；c(1+β) + sqrt(Ka1·c) = 0.100；[H+] ≈ [HCO3−] = sqrt(Ka1·c)；pH_ref = −log10([H+])",
+          "source": {
+            "label": "OpenStax, Chemistry 2e, Appendix H（弱酸电离常数）及 §14.3",
+            "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+            "sectionUrl": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+            "accessed": "2026-12-17"
+          }
+        },
+        "amount": {
+          "label": "顶空 CO2 气体量",
+          "unit": "mol",
+          "value": 0.05446973527613802,
+          "basis": "25 °C，V_gas = 1.000 L，1 kg 水，总碳 0.100 mol；K0 使用 Weiss (1974) 淡水公式；理想气体；忽略活度与非理想逸度",
+          "derivation": "K0 = exp(−60.2409 + 93.4517·(100/T) + 23.3585·ln(T/100)) = 0.034061 mol·kgw⁻¹·atm⁻¹（T = 298.15 K）；P = c/K0；n_gas = P·V/(R·T) = c·β = 0.054470 mol",
+          "source": {
+            "label": "Weiss, R. F. (1974), Carbon dioxide in water and seawater: the solubility of a non-ideal gas, Marine Chemistry 2(3), 203–215",
+            "url": "https://doi.org/10.1016/0304-4203(74)90015-2",
+            "accessed": "2026-12-17"
+          }
+        }
+      },
+      "tolerance": {
+        "phAbs": 0.1,
+        "amountRelative": 0.05
+      },
+      "interpretation": "气体量相对误差约 +1.31%，pH 差 −0.022，均在目标内。参考模型刻意简化（理想、无 CO3²⁻/OH⁻）；PHREEQC 使用活度、CO2(g) 逸度系数和完整碳酸盐物种，故预期略有差异。质量守恒检查：g_CO2(g) + 总溶解 C ≈ 0.100 mol/kgw。"
+    }
+  ],
+  "referenceSources": {
+    "openStaxAcids": {
+      "label": "OpenStax, Chemistry 2e, Appendix H（弱酸电离常数）及 §14.3",
+      "url": "https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids",
+      "sectionUrl": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+      "accessed": "2026-12-17"
+    },
+    "openStaxWater": {
+      "label": "OpenStax, Chemistry 2e, §14.1（水的自电离，25 °C 时 Kw = 1.0×10⁻¹⁴）",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases",
+      "accessed": "2026-12-17"
+    },
+    "iupacKsp": {
+      "label": "IUPAC DIDAC E16, Heterogeneous equilibria: solubility products of poorly soluble ionic compounds（BaSO₄ 1.1×10⁻¹⁰，室温）",
+      "url": "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+      "accessed": "2026-12-17"
+    },
+    "weiss": {
+      "label": "Weiss, R. F. (1974), Carbon dioxide in water and seawater: the solubility of a non-ideal gas, Marine Chemistry 2(3), 203–215",
+      "url": "https://doi.org/10.1016/0304-4203(74)90015-2",
+      "accessed": "2026-12-17"
+    },
+    "weissCompilation": {
+      "label": "Dickson & Goyet (1991), Handbook of Methods for the Analysis of the Various Parameters of the Carbon Dioxide System in Sea Water（Weiss 1974 淡水 K₀ 参数化，p. 100）",
+      "url": "https://inis.iaea.org/records/wbdjd-3x417/files/51095941.pdf",
+      "accessed": "2026-12-17"
+    },
+    "codataR": {
+      "label": "NIST CODATA, molar gas constant R = 8.314462618 J·mol⁻¹·K⁻¹（换算为 0.082057366 L·atm·mol⁻¹·K⁻¹）",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?r",
+      "accessed": "2026-12-17"
+    }
+  },
+  "referenceConstants": {
+    "temperatureK": 298.15,
+    "kgWater": 1,
+    "gasVolumeL": 1,
+    "kaNH4": 5.6e-10,
+    "kspBaSO4": 1.1e-10,
+    "ka1Carbonic": 4.3e-7,
+    "kw": 1e-14,
+    "gasConstant": 0.082057366,
+    "ammoniumChlorideMol": 0.01,
+    "bariumMol": 0.005,
+    "sulfateMol": 0.005,
+    "sodiumMol": 0.1,
+    "chlorideMol": 0.1,
+    "totalInorganicCarbonMol": 0.1
+  },
+  "referenceModels": {
+    "acidBase": {
+      "ph": 5.625957372912866,
+      "method": "一元弱酸 NH4+ 理想近似：x²/(0.010−x)=Ka，取正根；忽略活度与水的自电离。"
+    },
+    "barite": {
+      "residualMol": 0.000010488088481701516,
+      "precipitateMol": 0.004989511911518299,
+      "method": "等摩尔 Ba²⁺/SO4²⁻ 理想近似：s=sqrt(Ksp)，沉淀量=0.005−s；忽略活度与离子对。"
+    },
+    "carbonateGas": {
+      "ph": 3.8547830108734598,
+      "gasMol": 0.05446973527613802,
+      "co2MolPerKg": 0.045390558102744075,
+      "hco3MolPerKg": 0.00013970662111789818,
+      "pressureAtm": 1.3326240614867177,
+      "henryK0": 0.034061037478270446,
+      "beta": 1.2000234752091552,
+      "method": "封闭 1.000 L 顶空 + 1.000 kg 水，总碳 0.100 mol：β=V/(K0RT)，c(1+β)+sqrt(Ka1·c)=0.100 二分求解；忽略活度、CO3²⁻、OH⁻ 与气体非理想性。"
+    }
+  },
+  "errorSuite": {
+    "probes": [
+      {
+        "id": "empty-input",
+        "title": "空输入",
+        "description": "应用层在送入内核前拒绝空白输入，返回 EMPTY_INPUT。",
+        "expectedCode": "EMPTY_INPUT",
+        "outcome": "rejected",
+        "passed": true,
+        "error": {
+          "code": "EMPTY_INPUT",
+          "message": "输入为空；应用层在调用内核前拒绝。"
+        },
+        "elapsedMs": 0.1
+      },
+      {
+        "id": "unknown-element",
+        "title": "未知元素 Unobtainium",
+        "description": "内核返回码为 0，但组分计数为 0；SELECTED_OUTPUT 仍报告 2 行 × 8 列残留表，应用层据组分计数判为 INPUT_REJECTED，不采信残留表。",
+        "expectedCode": "INPUT_REJECTED",
+        "outcome": "rejected",
+        "passed": true,
+        "error": {
+          "code": "INPUT_REJECTED",
+          "message": "内核返回 0 个组分；输入可能包含未知元素或关键字，残留的 SELECTED_OUTPUT 表不可信。",
+          "detail": "components=0, selectedRows=2, selectedColumns=8, runString=0。该预编译内核不会为非致命解析问题返回非零错误码，也不提供可读诊断文本。"
+        },
+        "elapsedMs": 26.1
+      },
+      {
+        "id": "unknown-phase",
+        "title": "不存在的平衡相 NotAPhase",
+        "description": "内核抛出数值型 embind 异常（无错误文本）；Worker 捕获并映射为 ENGINE_EXCEPTION，不终止 Worker。",
+        "expectedCode": "ENGINE_EXCEPTION",
+        "outcome": "rejected",
+        "passed": true,
+        "error": {
+          "code": "ENGINE_EXCEPTION",
+          "message": "PHREEQC 内核在计算时抛出异常。",
+          "detail": "PHREEQC/embind 抛出数值异常码 3593736（预编译版本没有附带可读错误文本）"
+        },
+        "elapsedMs": 18.7
+      },
+      {
+        "id": "invalid-database",
+        "title": "无效数据库",
+        "description": "新建内核实例后加载 \"not a database\"，loadDatabaseString 抛出数值异常；映射为 DATABASE_REJECTED。",
+        "expectedCode": "DATABASE_REJECTED",
+        "outcome": "rejected",
+        "passed": true,
+        "error": {
+          "code": "DATABASE_REJECTED",
+          "message": "loadDatabaseString 拒绝了无效数据库文本。",
+          "detail": "PHREEQC/embind 抛出数值异常码 3612184（预编译版本没有附带可读错误文本）"
+        },
+        "elapsedMs": 0.2
+      }
+    ],
+    "recovery": {
+      "ok": true,
+      "ph": 7,
+      "passed": true,
+      "message": "在全部错误探针之后，新的 PHREEQC 实例仍能返回正常的 NaCl 溶液结果；Worker 未终止。",
+      "elapsedMs": 17.6
+    },
+    "passed": true
+  },
+  "errorProbeDefinitions": {
+    "inputProbes": [
+      {
+        "id": "empty-input",
+        "title": "空输入",
+        "description": "应用层在送入内核前拒绝空白输入，返回 EMPTY_INPUT。",
+        "input": "   \n\n",
+        "expectedCode": "EMPTY_INPUT"
+      },
+      {
+        "id": "unknown-element",
+        "title": "未知元素 Unobtainium",
+        "description": "内核返回码为 0，但组分计数为 0；SELECTED_OUTPUT 仍报告 2 行 × 8 列残留表，应用层据组分计数判为 INPUT_REJECTED，不采信残留表。",
+        "input": "SOLUTION 1\n    temp 25\n    pH 7\n    units mol/kgw\n    Unobtainium 0.010\nSELECTED_OUTPUT 1\n    -file selected.out\n    -state true\n    -pH true\nEND\n",
+        "expectedCode": "INPUT_REJECTED"
+      },
+      {
+        "id": "unknown-phase",
+        "title": "不存在的平衡相 NotAPhase",
+        "description": "内核抛出数值型 embind 异常（无错误文本）；Worker 捕获并映射为 ENGINE_EXCEPTION，不终止 Worker。",
+        "input": "SOLUTION 1\n    temp 25\n    pH 7\n    units mol/kgw\n    Ca 0.010\n    Cl 0.020\nEQUILIBRIUM_PHASES 1\n    NotAPhase 0 0\nEND\n",
+        "expectedCode": "ENGINE_EXCEPTION"
+      }
+    ],
+    "invalidDatabase": {
+      "id": "invalid-database",
+      "title": "无效数据库",
+      "description": "新建内核实例后加载 \"not a database\"，loadDatabaseString 抛出数值异常；映射为 DATABASE_REJECTED。",
+      "databaseText": "not a database",
+      "expectedCode": "DATABASE_REJECTED"
+    },
+    "recoveryInput": "SOLUTION 1\n    temp 25\n    pH 7\n    units mol/kgw\n    Na 0.010\n    Cl 0.010\nSELECTED_OUTPUT 1\n    -file selected.out\n    -state true\n    -pH true\n    -pe true\n    -water true\n    -totals Na Cl\n    -molalities Na+ Cl-\nEND\n"
+  }
+}

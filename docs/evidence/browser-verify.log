@@ -1,0 +1,110 @@
+
+> web@0.4.0 verify:feasibility
+> node scripts/verify-feasibility-browser.mjs
+
+浏览器：C:\Program Files\Google\Chrome\Application\chrome.exe
+节点：v26.7.0；平台：win32 x64
+Vite 预览就绪：http://127.0.0.1:4173/feasibility.html
+
+[桌面 1440×1000] 打开试件并等待真实计算…
+  页面就绪耗时（含导航与字体等待前）：约 873 ms
+  [ok] 桌面页面状态为 done（真实 Worker 已完成全部计算，而非静态预填）
+  [ok] 页面显示 3 / 3 组定量基准通过
+  [ok] 三个基准卡片均标记通过
+  [ok] 页面显示 4 / 4 个错误探针被拦截
+  [ok] 错误探针结果区已渲染
+  [ok] 异常后同一个 Worker 恢复计算通过
+  [ok] 完成后“导出证据 JSON”按钮可用
+  [ok] 主页面无 console.error
+  [ok] 主页面无未捕获异常（pageerror）
+  [ok] 主页面无失败的资源请求
+  [ok] 导出后页面给出本地生成提示
+
+[导出证据回读] 校验输入、参考、误差、哈希与错误探针…
+  [ok] 导出 JSON schema 为 phreeqc-feasibility-evidence@1
+  [ok] 导出 JSON 带有效 exportedAt 时间戳
+  [ok] 导出 JSON 标记为阶段 0 证据
+  [ok] 内核信息声明运行在 worker: true（Worker 上下文回报）
+  [ok] 内核自报版本为 3.8.6 系列
+  [ok] 内核日志检测版本为 3.8.6 系列
+  [ok] 记录预编译 npm 包来源与版本
+  [ok] 页面回报的 WASM SHA-256 与本地 vendor 文件一致
+  [ok] 页面回报的数据库 SHA-256 与本地 vendor 文件一致
+  [ok] 页面回报的 WASM 字节数与本地 vendor 文件一致
+  [ok] 页面回报的数据库字节数与本地 vendor 文件一致
+  [ok] 导出记录本次 Worker 基准墙钟耗时（> 0）
+  [ok] 导出记录 WebAssembly 初始化耗时（> 0）
+  [ok] 导出记录 Worker 本地资源获取耗时
+  [ok] 导出仅包含三组基准结果
+  [ok] 基准 acid-base 真实运行且判定通过
+  [ok] 基准 acid-base 导出完整 PHREEQC 输入（含 SOLUTION、SELECTED_OUTPUT 与 END）
+  [ok] 基准 acid-base 导出参考 pH 的值、依据与推导
+  [ok] 基准 acid-base 导出物种质量摩尔浓度
+  [ok] 基准 acid-base 导出非空原始 SELECTED_OUTPUT 表
+  [ok] 基准 acid-base 原始表保留数值（非仅格式化文本）
+  [ok] 基准 acid-base 记录内核运行耗时
+  [ok] 基准 acid-base 带有诊断与内核日志
+  [ok] 基准 precipitation 真实运行且判定通过
+  [ok] 基准 precipitation 导出完整 PHREEQC 输入（含 SOLUTION、SELECTED_OUTPUT 与 END）
+  [ok] 基准 precipitation 导出参考 pH 的值、依据与推导
+  [ok] 基准 precipitation 导出物种质量摩尔浓度
+  [ok] 基准 precipitation 导出非空原始 SELECTED_OUTPUT 表
+  [ok] 基准 precipitation 原始表保留数值（非仅格式化文本）
+  [ok] 基准 precipitation 记录内核运行耗时
+  [ok] 基准 precipitation 带有诊断与内核日志
+  [ok] 基准 gas 真实运行且判定通过
+  [ok] 基准 gas 导出完整 PHREEQC 输入（含 SOLUTION、SELECTED_OUTPUT 与 END）
+  [ok] 基准 gas 导出参考 pH 的值、依据与推导
+  [ok] 基准 gas 导出物种质量摩尔浓度
+  [ok] 基准 gas 导出非空原始 SELECTED_OUTPUT 表
+  [ok] 基准 gas 原始表保留数值（非仅格式化文本）
+  [ok] 基准 gas 记录内核运行耗时
+  [ok] 基准 gas 带有诊断与内核日志
+  [ok] NH4Cl 基准的 pH 目标误差在 ±0.1 内
+  [ok] BaSO4 基准的沉淀量相对误差在 ±5% 内
+  [ok] 碳酸盐产气基准的 pH 与 CO2(g) 物质的量均在容差内
+  [ok] BaSO4 基准中 Barite 平衡相原始报告约 0.005 mol 且与主结果一致
+  [ok] 碳酸盐产气基准报告了 CO2(g) 气相量
+  [ok] 导出错误套件整体 passed=true
+  [ok] 四个错误探针均按预期错误类别被拦截
+  [ok] 导出记录异常后恢复计算通过
+  [ok] 坏数据库输入映射为 DATABASE_REJECTED
+  [ok] 未知元素输入映射为 INPUT_REJECTED
+  [ok] 空输入映射为 EMPTY_INPUT
+  [ok] 未知相输入映射为 ENGINE_EXCEPTION
+  [ok] 导出记录本次本地页面 origin 与 URL
+  [ok] 导出记录实际桌面视口 1440×1000
+  [ok] 导出附带三组基准的完整原始定义与参考数据
+  [ok] 导出附带错误探针定义（含坏数据库文本）
+  [ok] 主页面运行期间没有任何外部网络请求（仅本地 origin）
+  [ok] 浏览器确实从本地 origin 获取了 phreeqc.wasm
+  [ok] Worker 确实从本地 origin 获取了 phreeqc.dat
+  [ok] 浏览器加载了独立的 Worker 构建产物
+  [ok] 点击可展开输入与原始输出（details 真实打开）
+  [ok] 展开后界面展示真实 PHREEQC 输入文本
+
+[移动端 390×844] 检查响应式与再次真实运行…
+  [ok] 移动端视口下独立重跑三组基准仍全部通过
+  [ok] 移动端页面无未捕获异常
+  [ok] 390 px 视口下页面无横向溢出
+
+[错误态] 新上下文拦截 phreeqc.wasm，检查失败如实呈现…
+  [ok] 测试确实拦截了浏览器对 phreeqc.wasm 的请求
+  [ok] WASM 资源失败后页面进入 error 状态
+  [ok] 错误区展示 RESOURCE_FAILED 与“不展示可采信结果”的说明
+  [ok] 错误态下导出按钮禁用
+  [ok] 错误态下没有渲染任何基准结果或通过标记
+  [ok] 错误态下不展示错误探针通过结果
+  [ok] 错误态下没有预填/估算的“实测”数值
+  [ok] 错误态页面无未捕获异常（错误被 UI 捕获并呈现）
+
+[实验台回归] 打开 / 确认阶段 0 之前的实验台仍可用…
+  [ok] 原有实验台 / 入口标题正确
+  [ok] 原有实验台品牌、标题与实验台区域已渲染
+  [ok] 原有实验台主导航三项齐全
+  [ok] 原有实验台打开期间无 pageerror 或 console.error
+  [ok] 原有实验台打开期间没有任何外部网络请求
+
+全部 88 项浏览器检查通过。
+已保存：C:\Users\hw\Desktop\化学\docs\evidence\feasibility-browser-verification.json
+已保存：C:\Users\hw\Desktop\化学\docs\evidence\feasibility-browser-evidence.json（29608 bytes）
