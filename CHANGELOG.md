@@ -2,6 +2,15 @@
 
 项目版本遵循 `0.MINOR.PATCH`。每完成一个开发阶段递增次版本。每次用户验收后的修订递增补丁版本。完成的开发阶段记录提交哈希和 Git 标签。
 
+## [0.2.0] - 2026-12-17
+
+### 新增
+
+- 提前交付阶段 3 的二维实验台界面。支持 12 个试剂示例、三种容器、加液与滴加、搅拌、温度设定和测量请求。
+- 支持自由实验、三项引导练习、本地草稿、命名存档、操作记录、笔记、撤销与重做。
+- 新增 Windows 启动脚本、界面状态测试和 Harness 交接说明。化学计算与真实反应现象仍待阶段 0 至 2 和后续集成。
+- 版本标签 [v0.2.0](https://github.com/shark-syh/HTML-chemical-experiment/tree/v0.2.0) 指向本次提交，上个版本提交为 [dcda3f3](https://github.com/shark-syh/HTML-chemical-experiment/commit/dcda3f39e4bcc1f0042653d19089cd6ddcfb8aa9)。
+
 ## [0.1.0] - 2026-12-17
 
 ### 新增
