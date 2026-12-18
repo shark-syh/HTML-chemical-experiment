@@ -143,3 +143,14 @@ data/registry.ts                        汇总为 DomainRegistry
 
 - 主实验台不显示 pH、物种浓度、沉淀量或气体量，也不把 PHREEQC 试件接入试剂操作；不计算温度依赖、任意浓度/压力、反应速率或真实实验标定。
 - 未把浏览器 WASM 替换成官方源码重建模块；未完成 `phreeqc.dat` 第三方汇编权逐项清权；未获教师/专业人员复核；IUPAC E16 一手原文与 OpenStax errata 仍待复核。全部开放项列在 `开发状态.md` 与界面“边界与未决”。
+
+## 8. v0.7.0 阶段 2：计算层与数据层的接口
+
+本节记录 2026-12-18 的 **阶段 2「反应规则与可复现计算」**。详细模型、规则、状态语义、守恒审计与验证结果见 [计算模型说明](CALCULATION_MODEL.md)；第 1–7 节记录的数据层契约、基数（12 元素、13 试剂、11 来源、24 物种、11 常数、19 引导、3 边界）与主实验台行为保持有效，未被本轮改动。
+
+- **新增独立领域服务** `web/src/chemistry/`：`types.ts`、`stage2Data.ts`、`rules.ts`、`kernelInput.ts`、`calculate.ts`、`index.ts`；Node 侧内核适配器 `web/tests/helpers/phreeqc-kernel.mjs`、测试 `web/tests/chemistry.test.mjs`、核验脚本 `web/scripts/verify-chemistry.mjs`。**没有修改** `src/domain/` 契约/数据、`src/App.tsx` 等界面代码、阶段 0 试件或 `localStorage`。
+- **阶段 2 组合注册表** `stage2Registry` = 阶段 1 `registry` + 追加项：来源 `usgs-phreeqc-3`（1 条，共 12 条）；试剂 `nh4cl` 与 `bacl2`（2 种，共 15 种；均带安全摘要、分析组成、范围与引用，并已通过 `validateRegistry`）；模型边界 `v1-equilibrium-0.7.0`（1 条，共 4 条；`quantitativePrediction: true`，`supportedGuides: []`）。物种 24、常数 11、引导 19 不变。新增试剂**只在** `stage2Registry` 中，**未**加入阶段 1 `registry`，界面「数据与来源」仍展示阶段 1 的 13 种试剂/11 条来源/16 条边界；`verify:data` 的库存断言（123 项）仍针对阶段 1 注册表并通过。
+- **结果契约**使用阶段 1 `contracts.ts` 已有的 `CalculationResult`、`ResultQuantity`、`ModelContext`、`ConservationAudit` 等类型；`validateCalculationResult` 的规则（verified 需守恒通过 + computed 量 + pH 容差；estimated 需假设/限制/可信度 + estimated 量 + 非定量不确定度；no-reaction 无数值；outside-model/invalid-input 全部 null 且 evidence unavailable）是阶段 2 状态标注的闸门；`calculate()` 输出逐条通过该契约，且守恒审计未通过时抛 `ConservationAuditError`、不返回结果。
+- **模型边界**：25 °C / 1 bar、水 0.01–5 kg、溶质 ≤ 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水、非沉淀规则分析离子强度 ≤ 0.5 mol/kg 水、沉淀反应物 ≤ 0.1 mol/kg 水、顶空 1.000 L（CO₂）。超出这些条件、未登记组合以及数据库不含的体系（AgCl、Cu(OH)₂、乙酸盐、Fe、Na₂SO₄ 等）返回 `outside-model`，不调用内核，也不能被读成“不反应”。完整清单与 9 条规则见 [CALCULATION_MODEL](CALCULATION_MODEL.md)。
+- **验证**（均在本轮最终代码上）：`test:chemistry` 9/9、`npm test` 58/58、`verify:chemistry` 118/118、`verify:data` 123/123、`tsc -b` 通过、`build` 通过、`lint` 0 error / 102 warning、`format:check` 通过；证据在 `docs/evidence/stage2-*`。本轮未跑 `verify:data-ui` 与 `verify:feasibility`（界面、试件与第三方资产未改），不声称已重新验证界面。
+- **仍未接入界面**：主实验台不显示 pH、物种浓度、沉淀量或气体量，`v1-equilibrium-0.7.0` 的 `supportedGuides` 为空；把计算接入实验台、引导、操作记录与存档属于阶段 3，本轮未开始。

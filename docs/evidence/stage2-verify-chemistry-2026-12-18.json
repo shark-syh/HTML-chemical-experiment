@@ -1,0 +1,2042 @@
+{
+  "schema": "stage2-chemistry-verification@1",
+  "generatedAt": "2026-12-18T06:01:45.265Z",
+  "node": "v26.7.0",
+  "command": "node scripts/verify-chemistry.mjs",
+  "dataVersion": "0.7.0",
+  "boundaryId": "v1-equilibrium-0.7.0",
+  "kernel": {
+    "engine": "phreeqc-wasm",
+    "engineVersion": "3.8.6-17100"
+  },
+  "stage0Evidence": {
+    "file": "docs/evidence/feasibility-browser-evidence.json"
+  },
+  "summary": {
+    "total": 118,
+    "passed": 118,
+    "failed": 0,
+    "pass": true
+  },
+  "results": [
+    {
+      "ruleId": "neutralization-hcl-naoh",
+      "status": "verified",
+      "confidence": "high",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "Na",
+            "before": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": 5.62986194206e-15,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 1.39261438273048,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "tolerance",
+            "tolerance": {
+              "value": 0.1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "excess-strong-acid",
+          "value": 0.05,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "excess-strong-base",
+          "value": 0,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "h-plus-aq",
+          "value": 0.049037988607313066,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "oh-minus-aq",
+          "value": 3.2677785052461554e-13,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "neutralization-hcl-koh",
+      "status": "verified",
+      "confidence": "high",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "K",
+            "before": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": 1.36100565751e-16,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 6.989175071142759,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "tolerance",
+            "tolerance": {
+              "value": 0.1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "excess-strong-acid",
+          "value": 0,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "excess-strong-base",
+          "value": 0,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "h-plus-aq",
+          "value": 1.2008323749974583e-7,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "oh-minus-aq",
+          "value": 1.2145253104185628e-7,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "neutralization-nh4cl-naoh",
+      "status": "verified",
+      "confidence": "high",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "N",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.100000000529,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Na",
+            "before": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.05,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": -1.87612925683e-13,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 9.381719398684005,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "tolerance",
+            "tolerance": {
+              "value": 0.1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "ammonium-aq",
+          "value": 0.050031871706078826,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "ammonia-aq",
+          "value": 0.04996812882340966,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydroxide-aq",
+          "value": 0.00003187221929429934,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydrogen-aq",
+          "value": 5.03086541169888e-10,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "ammonium-consumed",
+          "value": 0.04996812829392118,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "gas-hcl-na2co3",
+      "status": "verified",
+      "confidence": "high",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "C",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.1000000009037,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Na",
+            "before": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.199999999982,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.199999999982,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": 1.85561465007e-12,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 3.8222767798507653,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "tolerance",
+            "tolerance": {
+              "value": 0.1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "co2-gas",
+          "value": 0.05555612919305479,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "co2-aq",
+          "value": 0.04417628059892471,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "bicarbonate-aq",
+          "value": 0.00017902231837087627,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "carbonate-aq",
+          "value": 1.343250164972117e-10,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydrogen-aq",
+          "value": 0.00018878358350612123,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydroxide-aq",
+          "value": 9.441526875509238e-11,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "gas-hcl-nahco3",
+      "status": "verified",
+      "confidence": "high",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "C",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.1000000009131,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Na",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.0999999999927,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.0999999999926,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": 1.35965191615e-12,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 3.8323423716377634,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "tolerance",
+            "tolerance": {
+              "value": 0.1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "co2-gas",
+          "value": 0.055185909742238325,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "co2-aq",
+          "value": 0.044558883357164625,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "bicarbonate-aq",
+          "value": 0.00017288491903730388,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "carbonate-aq",
+          "value": 1.1260295198455888e-10,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydrogen-aq",
+          "value": 0.00017825780163897747,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydroxide-aq",
+          "value": 9.000419731980265e-11,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "precipitation-bacl2-h2so4",
+      "status": "verified",
+      "confidence": "high",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "S",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.100000000000202,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Ba",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.100000000000793,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": 1.14902584111e-12,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 0.8102968146379944,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "tolerance",
+            "tolerance": {
+              "value": 0.1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "barium-sulfate-solid",
+          "value": 0.0998919175025042,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "barium-aq",
+          "value": 0.00010808249829303388,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "sulfate-aq",
+          "value": 0.000015541383430402218,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "bisulfate-aq",
+          "value": 0.00009247244805695974,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydrogen-aq",
+          "value": 0.19377350974189764,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydroxide-aq",
+          "value": 9.157591912839997e-14,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "hydrolysis-nh4cl",
+      "status": "verified",
+      "confidence": "high",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "N",
+            "before": {
+              "value": 0.01,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.01,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.01,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.01,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": 2.01151126111e-17,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 5.666039710411841,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "tolerance",
+            "tolerance": {
+              "value": 0.1,
+              "unit": "1"
+            }
+          }
+        },
+        {
+          "id": "ammonium-aq",
+          "value": 0.009997636336001646,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "ammonia-aq",
+          "value": 0.000002363663998375262,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydrogen-aq",
+          "value": 0.0000023622451400794376,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydroxide-aq",
+          "value": 5.210552615077987e-9,
+          "unit": "mol",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        },
+        {
+          "id": "hydrolyzed-fraction",
+          "value": 0.00023636639983752619,
+          "unit": "1",
+          "evidence": "computed",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "precipitation-cacl2-na2co3",
+      "status": "estimated",
+      "confidence": "medium",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "C",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.09999999997178301,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Na",
+            "before": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Cl",
+            "before": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Ca",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.100000000036781,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": 1.45751908386e-10,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 9.968777950625748,
+          "unit": "1",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "calcium-carbonate-solid",
+          "value": 0.09973408278363735,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "calcium-aq",
+          "value": 0.0002659172531808402,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "carbonate-aq",
+          "value": 0.0001280420966740176,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "bicarbonate-aq",
+          "value": 0.00012172582319383374,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "co2-aq",
+          "value": 2.1420480491658147e-8,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "hydroxide-aq",
+          "value": 0.0001324130172052433,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "hydrogen-aq",
+          "value": 1.3475767265571484e-10,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        }
+      ]
+    },
+    {
+      "ruleId": "hydrolysis-na2co3",
+      "status": "estimated",
+      "confidence": "medium",
+      "model": {
+        "boundaryId": "v1-equilibrium-0.7.0",
+        "boundaryVersion": "1.0.0",
+        "engine": "phreeqc-wasm",
+        "engineVersion": "3.8.6-17100",
+        "dataVersion": "0.7.0"
+      },
+      "conservation": {
+        "elements": [
+          {
+            "element": "C",
+            "before": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.1,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          },
+          {
+            "element": "Na",
+            "before": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "after": {
+              "value": 0.2,
+              "unit": "mol"
+            },
+            "tolerance": {
+              "value": 1e-7,
+              "unit": "mol"
+            },
+            "passes": true
+          }
+        ],
+        "charge": {
+          "before": {
+            "value": 0,
+            "unit": "mol"
+          },
+          "after": {
+            "value": -1.9288216857e-13,
+            "unit": "mol"
+          },
+          "tolerance": {
+            "value": 1e-7,
+            "unit": "mol"
+          },
+          "passes": true,
+          "note": "以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷"
+        },
+        "passes": true,
+        "note": "原子与电荷守恒审计通过（绝对容差 1e-7 mol）"
+      },
+      "quantities": [
+        {
+          "id": "ph",
+          "value": 11.374631713396976,
+          "unit": "1",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "carbonate-aq",
+          "value": 0.09646512669785581,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "bicarbonate-aq",
+          "value": 0.0032726297222346965,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "co2-aq",
+          "value": 2.1557218647934365e-8,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "hydroxide-aq",
+          "value": 0.0035348948648356946,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "hydrogen-aq",
+          "value": 5.392131073145265e-12,
+          "unit": "mol",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        },
+        {
+          "id": "hydrolyzed-fraction",
+          "value": 0.03272651279453344,
+          "unit": "1",
+          "evidence": "estimated",
+          "uncertainty": {
+            "kind": "not-quantified",
+            "note": "估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。"
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "1.1.01",
+      "label": "validateRegistry(stage2Registry) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "1.1.02",
+      "label": "注册表规模：15 试剂 / 12 来源 / 24 物种 / 11 常数 / 19 引导 / 4 边界",
+      "pass": true,
+      "detail": "{\"reagents\":15,\"sources\":12,\"species\":24,\"constants\":11,\"guides\":19,\"boundaries\":4}"
+    },
+    {
+      "id": "1.1.03",
+      "label": "规则表 9 条，且 id 唯一",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "1.1.04",
+      "label": "状态分类固定：7 条 verified + 2 条 estimated（估算不冒充已核验）",
+      "pass": true,
+      "detail": "verified=7, estimated=precipitation-cacl2-na2co3/hydrolysis-na2co3"
+    },
+    {
+      "id": "1.1.05",
+      "label": "所有规则反应物均已在注册表登记、非 h2o、且无重复试剂组合",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "1.1.06",
+      "label": "平衡边界存在、quantitativePrediction=true、版本/引擎/数据版本与常量一致",
+      "pass": true,
+      "detail": "v1-equilibrium-0.7.0@1.0.0"
+    },
+    {
+      "id": "1.1.07",
+      "label": "9 条规则的 family 全部落在平衡边界 supportedReactionFamilies 内（4 个族）",
+      "pass": true,
+      "detail": "acid-base/carbonate-gas/precipitation/salt-hydrolysis"
+    },
+    {
+      "id": "1.1.08",
+      "label": "平衡边界不宣称任何引导实验可由定量预测（supportedGuides 为空；界面仍未接入计算）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "1.1.09",
+      "label": "v1-qualitative-bench 仍只支持 5 条已交付定性引导，未把阶段 2 规则接入引导",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "1.1.10",
+      "label": "规则引用的来源 id 均已登记，且规则带 assumptions/limitations/citations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "1.1.11",
+      "label": "no-reaction 显式登记：10 个单一溶质 + 12 个惰性组合，且不与定量规则重叠",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "1.1.12",
+      "label": "outside-model 显式登记 9 个组合，且不与定量规则重叠",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "1.1.13",
+      "label": "基准记录仍为 stage0-kernel-passed，边界未把基准当成引导实验",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "verified/high"
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:quantities",
+      "label": "结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "Cl:0.100000→0.100000 Na:0.0500000→0.0500000"
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "强酸过量 = 投料 HCl − 投料 NaOH: 0.050000000 vs 0.050000000"
+    },
+    {
+      "id": "2.neutralization-hcl-naoh:anchors",
+      "label": "回归锚点（3 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.neutralization-hcl-koh:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "verified/high"
+    },
+    {
+      "id": "2.neutralization-hcl-koh:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.neutralization-hcl-koh:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.neutralization-hcl-koh:quantities",
+      "label": "结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.neutralization-hcl-koh:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.neutralization-hcl-koh:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "Cl:0.0500000→0.0500000 K:0.0500000→0.0500000"
+    },
+    {
+      "id": "2.neutralization-hcl-koh:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.neutralization-hcl-koh:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "等当点剩余强酸 = 0: 0.0000000 vs 0.0000000；等当点剩余强碱 = 0: 0.0000000 vs 0.0000000"
+    },
+    {
+      "id": "2.neutralization-hcl-koh:anchors",
+      "label": "回归锚点（3 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "verified/high"
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:quantities",
+      "label": "结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "Cl:0.100000→0.100000 N:0.100000→0.100000 Na:0.0500000→0.0500000"
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "N 闭合：n(NH₄⁺) + n(NH₃) = 0.10: 0.10000000 vs 0.10000000；消耗的 NH₄⁺ = 初投 0.10 − 剩余 NH₄⁺: 0.049968128 vs 0.049968128"
+    },
+    {
+      "id": "2.neutralization-nh4cl-naoh:anchors",
+      "label": "回归锚点（4 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.gas-hcl-na2co3:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "verified/high"
+    },
+    {
+      "id": "2.gas-hcl-na2co3:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.gas-hcl-na2co3:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.gas-hcl-na2co3:quantities",
+      "label": "结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.gas-hcl-na2co3:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.gas-hcl-na2co3:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "C:0.100000→0.100000 Cl:0.200000→0.200000 Na:0.200000→0.200000"
+    },
+    {
+      "id": "2.gas-hcl-na2co3:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.gas-hcl-na2co3:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "C 闭合：气相 CO₂ + 溶解 CO₂ + HCO₃⁻ + CO₃²⁻ = 0.10: 0.099911432 vs 0.10000000"
+    },
+    {
+      "id": "2.gas-hcl-na2co3:anchors",
+      "label": "回归锚点（4 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.gas-hcl-nahco3:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "verified/high"
+    },
+    {
+      "id": "2.gas-hcl-nahco3:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.gas-hcl-nahco3:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.gas-hcl-nahco3:quantities",
+      "label": "结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.gas-hcl-nahco3:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.gas-hcl-nahco3:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "C:0.100000→0.100000 Cl:0.100000→0.100000 Na:0.100000→0.100000"
+    },
+    {
+      "id": "2.gas-hcl-nahco3:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.gas-hcl-nahco3:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "C 闭合：气相 CO₂ + 溶解 CO₂ + HCO₃⁻ + CO₃²⁻ = 0.10: 0.099917678 vs 0.10000000；气相占 CO₂ 总量（气+溶）分数 ≈ 0.553（顶空 1.000 L）: 0.55327108 vs 0.55300000"
+    },
+    {
+      "id": "2.gas-hcl-nahco3:anchors",
+      "label": "回归锚点（4 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "verified/high"
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:quantities",
+      "label": "结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "Ba:0.100000→0.100000 Cl:0.200000→0.200000 S:0.100000→0.100000"
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "Ba 闭合：n(BaSO₄(s)) + 水相总 Ba = 0.10: 0.10000000 vs 0.10000000；S 闭合：n(BaSO₄(s)) + n(SO₄²⁻) + n(HSO₄⁻) = 0.10: 0.099999931 vs 0.10000000；H 账：强酸第二步电离使 n(H⁺) 接近 2×0.10: 0.19377351 vs 0.20000000"
+    },
+    {
+      "id": "2.precipitation-bacl2-h2so4:anchors",
+      "label": "回归锚点（5 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "verified/high"
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:quantities",
+      "label": "结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "Cl:0.0100000→0.0100000 N:0.0100000→0.0100000"
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "N 闭合：n(NH₄⁺) + n(NH₃) = 0.01: 0.010000000 vs 0.010000000；水解分数 = n(NH₃)/0.01: 0.00023636640 vs 0.00023636640；生成的 H⁺ ≈ NH₃（水的自电离可忽略）: 0.0000023622451 vs 0.0000023636640"
+    },
+    {
+      "id": "2.hydrolysis-nh4cl:anchors",
+      "label": "回归锚点（5 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "estimated/medium"
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:quantities",
+      "label": "结果量证据类型=estimated、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "C:0.100000→0.100000 Ca:0.100000→0.100000 Cl:0.200000→0.200000 Na:0.200000→0.200000"
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "Ca 闭合：n(CaCO₃(s)) + 水相总 Ca = 0.10: 0.10000000 vs 0.10000000；C 闭合：n(CaCO₃(s)) + 溶解无机碳 = 0.10: 0.099983872 vs 0.10000000"
+    },
+    {
+      "id": "2.precipitation-cacl2-na2co3:anchors",
+      "label": "回归锚点（3 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.hydrolysis-na2co3:status",
+      "label": "status / confidence 与规则一致",
+      "pass": true,
+      "detail": "estimated/medium"
+    },
+    {
+      "id": "2.hydrolysis-na2co3:model",
+      "label": "model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0",
+      "pass": true,
+      "detail": "{\"boundaryId\":\"v1-equilibrium-0.7.0\",\"boundaryVersion\":\"1.0.0\",\"engine\":\"phreeqc-wasm\",\"engineVersion\":\"3.8.6-17100\",\"dataVersion\":\"0.7.0\"}"
+    },
+    {
+      "id": "2.hydrolysis-na2co3:conditions",
+      "label": "条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量",
+      "pass": true,
+      "detail": "T=298.15 K, P=1 bar"
+    },
+    {
+      "id": "2.hydrolysis-na2co3:quantities",
+      "label": "结果量证据类型=estimated、单位一致、依据/来源齐备、pH 不确定度标注正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.hydrolysis-na2co3:contract",
+      "label": "validateCalculationResult(result) 0 问题",
+      "pass": true,
+      "detail": "0 项"
+    },
+    {
+      "id": "2.hydrolysis-na2co3:element-audit",
+      "label": "元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol",
+      "pass": true,
+      "detail": "C:0.100000→0.100000 Na:0.200000→0.200000"
+    },
+    {
+      "id": "2.hydrolysis-na2co3:charge-audit",
+      "label": "电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "2.hydrolysis-na2co3:closure",
+      "label": "物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%）",
+      "pass": true,
+      "detail": "C 闭合：n(CO₃²⁻) + n(HCO₃⁻) + n(CO₂(aq)) = 0.10: 0.099737778 vs 0.10000000；已质子化分数 = (n(HCO₃⁻)+n(CO₂(aq)))/0.10: 0.032726513 vs 0.032726513"
+    },
+    {
+      "id": "2.hydrolysis-na2co3:anchors",
+      "label": "回归锚点（5 项）在 1e-6 内复现",
+      "pass": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "2.2.99",
+      "label": "9 条规则均可由 calculate() 端到端返回，且覆盖全部定量规则（无漏测）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "3.3.01",
+      "label": "基准 A：规则输入与基准一致（0.010 mol NH₄Cl / 1 kg 水 / 25 °C / 1 bar）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "3.3.02",
+      "label": "基准 A：pH 与阶段 0 参考模型之差 ≤ 0.10（参考为独立理想近似，不是内核反推）",
+      "pass": true,
+      "detail": "|ΔpH|=0.0400823 (ref 5.62595737, 规则 5.66603971)"
+    },
+    {
+      "id": "3.3.03",
+      "label": "基准 A：pH 与阶段 0 浏览器内证实测之差 ≤ 1e-5 pH",
+      "pass": true,
+      "detail": "|ΔpH|=2.76072e-8 (实测 5.66603968)"
+    },
+    {
+      "id": "3.3.04",
+      "label": "基准 A：NH₄⁺、NH₃、H⁺ 与参考模型及阶段 0 实测的相对差均 ≤ 5%",
+      "pass": true,
+      "detail": "ammonium-aq: ref 0.0000249% / measured 1.47e-10%；ammonia-aq: ref 0.105% / measured 6.20e-7%；hydrogen-aq: ref 0.165% / measured 5.54e-7%"
+    },
+    {
+      "id": "3.3.05",
+      "label": "基准 C：pH 与阶段 0 参考模型之差 ≤ 0.10",
+      "pass": true,
+      "detail": "|ΔpH|=0.0224406 (ref 3.85478301, 规则 3.83234237)"
+    },
+    {
+      "id": "3.3.06",
+      "label": "基准 C：pH 与阶段 0 浏览器内证实测之差 ≤ 1e-5 pH",
+      "pass": true,
+      "detail": "|ΔpH|=3.87068e-11 (实测 3.83234237)"
+    },
+    {
+      "id": "3.3.07",
+      "label": "基准 C：CO₂(g) 与 CO₂(aq) 对参考模型及阶段 0 实测的相对差均 ≤ 5%",
+      "pass": true,
+      "detail": "co2-gas: ref 1.31% / measured 4.93e-9%；co2-aq: ref 1.83% / measured 0.000161%"
+    },
+    {
+      "id": "3.3.08",
+      "label": "Na₂CO₃ 路线终态与 NaHCO₃ 路线同族：pH 差 ≤ 0.10、CO₂(g) 相对差 ≤ 5%",
+      "pass": true,
+      "detail": "ΔpH=0.0100656"
+    },
+    {
+      "id": "3.3.09",
+      "label": "阶段 0 证据 JSON 存在",
+      "pass": true,
+      "detail": "C:\\Users\\hw\\Desktop\\化学\\docs\\evidence\\feasibility-browser-evidence.json"
+    },
+    {
+      "id": "3.3.10",
+      "label": "证据 JSON 含 3 条 stage0 基准记录；pH 与可核对的目标量/摩尔浓度与 registry.benchmarks 实测值一致（≤ 1e-12）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "3.3.11",
+      "label": "基准 B（BaSO₄ 溶解度，含 NaCl 介质）明确不在规则层复现范围：na2so4 未登记，无规则以其为反应物",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "4.4.precipitation-cacl2-na2co3.estimated",
+      "label": "估算结果标为 estimated/medium，带假设、限制、估算声明，且不给定量不确定度",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "4.4.hydrolysis-na2co3.estimated",
+      "label": "估算结果标为 estimated/medium，带假设、限制、估算声明，且不给定量不确定度",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "4.4.01",
+      "label": "7 条已核验规则全部标为 verified/high、量值证据 computed、pH 有容差；无一条混入估算证据",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "4.4.02",
+      "label": "no-reaction：3 个单一溶质 + 4 个惰性组合，均不调用内核、不给数值，契约通过",
+      "pass": true,
+      "detail": "nacl:no-reaction kcl:no-reaction hcl:no-reaction nacl+kcl:no-reaction nacl+hcl:no-reaction naoh+bacl2:no-reaction hcl+bacl2:no-reaction"
+    },
+    {
+      "id": "4.4.03",
+      "label": "outside-model：AgCl、Cu(OH)₂、乙酸盐、H₂SO₄+NaOH 等 4 类均不给数值、不调用内核、不断言“不反应”",
+      "pass": true,
+      "detail": "agno3+naoh:outside-model cuso4+naoh:outside-model hac+naoh:outside-model h2so4+naoh:outside-model"
+    },
+    {
+      "id": "4.4.04",
+      "label": "invalid-input：未登记试剂 / 错单位 / 零或负投料 / h2o 作溶质均结构化拒绝、不调用内核、不给数值",
+      "pass": true,
+      "detail": "未登记试剂 hno3:invalid-input 单位 mL:invalid-input 零加入量:invalid-input 负加入量:invalid-input h2o 作溶质:invalid-input"
+    },
+    {
+      "id": "4.4.05",
+      "label": "超出定量边界（hcl 0.4 + naoh 0.4 → 总质量摩尔浓度 0.8 > 上限 0.5 mol/kg 水）返回 outside-model、不调用内核、不给数值",
+      "pass": true,
+      "detail": "status=outside-model"
+    },
+    {
+      "id": "5.5.01",
+      "label": "内核报错（ok=false）→ calculate() 抛出 KernelCalculationError，不产出部分结果",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "5.5.02",
+      "label": "内核抛出异常 → 包装为 KernelCalculationError 抛出，不产出结果",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "6.6.01",
+      "label": "相同输入重复计算：除诊断计时文本外结果逐字段一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "6.6.02",
+      "label": "加料顺序调换：条件总计（conditions.totals）规范排序，pH 与过量酸结果一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "6.6.03",
+      "label": "同一内核实例连续 12 次运行仍成功（生命周期：适配器每 10 次重建，避免 Emscripten OOM）",
+      "pass": true,
+      "detail": "verified,verified,verified,verified,verified,verified,verified,verified,verified,verified,verified,verified"
+    }
+  ]
+}

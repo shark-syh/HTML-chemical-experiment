@@ -2,6 +2,19 @@
 
 项目版本遵循 `0.MINOR.PATCH`。每完成一个开发阶段或扩展功能范围递增次版本。单阶段验收修订递增补丁版本。完成的开发阶段记录提交哈希和 Git 标签。
 
+## [0.7.0] - 2026-12-18
+
+### 阶段 2 反应规则与可复现计算
+
+- 新增独立计算领域服务 `web/src/chemistry/`（`types.ts`、`stage2Data.ts`、`rules.ts`、`kernelInput.ts`、`calculate.ts`、`index.ts`）：在 25 °C、1 bar、水量 0.01–5 kg、溶质 ≤ 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水等模型边界内，用已登记数据与 PHREEQC WebAssembly 内核（IPhreeqc 3.8.6-17100、`phreeqc.dat`）计算 **9 条审核反应规则**：**7 条 `verified`**（HCl+NaOH、HCl+KOH、NH₄Cl+NaOH、HCl+Na₂CO₃、HCl+NaHCO₃、BaCl₂+H₂SO₄、NH₄Cl 水解）与 **2 条 `estimated/medium`**（CaCl₂+Na₂CO₃ 沉淀、Na₂CO₃ 水解，均给出假设、限制与 `not-quantified` 不确定度）；另有 10 个单一溶质与 12 对惰性混合的 `no-reaction` 判定、9 个显式排除组合与未登记/超边界输入的 `outside-model`、非法输入的 `invalid-input`。每条成功结果带条件、模型边界、依据、假设、限制、`diagnostics` 与元素/电荷守恒审计；pH 带 0.10 容差。**未接入界面或引导**：主实验台、六组定性现象、存档与 localStorage 与 v0.6.0 相同（`v1-equilibrium-0.7.0` 的 `supportedGuides` 为空），构建产物大小与 v0.6.0 相同。
+- 阶段 2 数据追加在 `stage2Registry` = 阶段 1 `registry` + 来源 `usgs-phreeqc-3`（共 12 条）+ 试剂 `nh4cl`、`bacl2`（共 15 种，带安全摘要、范围与引用）+ 模型边界 `v1-equilibrium-0.7.0`（共 4 条；25 °C/1 bar、固定 1.000 L 顶空、Barite/Calcite 平衡相）。阶段 1 注册表与既有常数/物种/引导/边界未改，界面「数据与来源」仍展示 13 种试剂/11 条来源/16 条边界；`verify:data` 123/123 回归通过。
+- 守恒审计：除 H、O 外的骨架元素账（before 为试剂化学式计量；after 为内核水相总量 × 水质量 + 固相 + 气相 CO₂）与电荷账（内核 `charge(eq)` 残差，以 mol 电荷计），绝对容差 1e-7 mol；未通过时 `calculate()` 抛 `ConservationAuditError` 不返回数值，内核失败抛 `KernelCalculationError`。`verify:chemistry` 另做独立复算（不复用域层守恒函数）：游离物种加和对碳的闭合残差因未单列络合物为 1.6×10⁻⁵–2.6×10⁻⁴ mol（允许 ≤0.5% 并注明），其余元素闭合与电荷残差在容差内。
+- 基准对照：规则 `hydrolysis-nh4cl` 复现阶段 0 基准 A（pH 5.666040，对参考模型 5.625957 的 |Δ|=0.0401 ≤ 0.10，对实测差 2.8×10⁻⁸；NH₄⁺/NH₃/H⁺ 相对差 ≤0.17%）；`gas-hcl-nahco3` 复现基准 C（pH 3.832342，|Δ|=0.0224；CO₂(g) 0.055186、CO₂(aq) 0.044559，对参考模型相对差 1.31%/1.83% ≤5%，对实测差 <1.6×10⁻⁴%）；Na₂CO₃+HCl 与基准 C 终态同族（pH 差 0.0101、CO₂(g) 差 0.67%）。基准 B（含 Na₂SO₄ 介质）不在规则层复现，其 Barite 常数与 B 同源；基准记录保持 `stage0-kernel-passed`。
+- 内核生命周期：同一 PHREEQC WASM 实例连续约 20 次运行后 OOM；Node 适配器 `web/tests/helpers/phreeqc-kernel.mjs` 每 10 次运行重建实例（`MAX_RUNS_PER_INSTANCE = 10`），并对内核失败、输入越界、守恒失败做显式处理。阶段 3 接入浏览器 Worker 时须沿用该生命周期管理。
+- 新增测试与核验：`web/tests/chemistry.test.mjs`（9 项）、`web/tests/helpers/phreeqc-kernel.mjs`、`web/scripts/verify-chemistry.mjs`（118 项独立核验：注册表/规则/边界、9 条规则端到端与守恒复算、基准 A/C 与证据交叉、估算/无反应/超边界/非法输入、内核失败路径、可复现性与生命周期）；`package.json` 新增 `test:chemistry`、`verify:chemistry` 并纳入 `test`。最终验证：`test:chemistry` 9/9、`npm test` 58/58、`verify:chemistry` 118/118、`verify:data` 123/123、`tsc -b` 通过、`build` 通过（Vite 1.31 s）、`lint` 0 error / 102 warning、`format:check` 通过；证据见 `docs/evidence/stage2-*`。`verify:data-ui` 与 `verify:feasibility` 本轮未重跑（界面、试件与第三方资产未改）。
+- 新增 [计算模型说明](docs/CALCULATION_MODEL.md)（模型边界、9 条规则、状态语义、守恒审计、基准对照、估算边界、失败路径与未决项）；更新 [数据模型说明](docs/DATA_MODEL.md) §8、[README](README.md)。用户于 2026-12-18 对话中确认：浏览器包重建、数据库汇编权、专业复核三项风险在其它对话处理，同意在风险存续下按计划继续阶段 2；这些风险未被本轮关闭。
+- 版本标签 [v0.7.0](https://github.com/shark-syh/HTML-chemical-experiment/tree/v0.7.0) 指向本次提交，上版为 [4793743](https://github.com/shark-syh/HTML-chemical-experiment/commit/479374337d7d26833a2dd88f705475331d0f6b60)。
+
 ## [0.6.0] - 2026-12-18
 
 ### 阶段 1 验收修订：数据与来源界面、来源/安全复核与官方内核重建证据

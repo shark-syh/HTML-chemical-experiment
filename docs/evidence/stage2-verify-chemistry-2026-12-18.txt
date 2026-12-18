@@ -1,0 +1,157 @@
+
+> web@0.7.0 verify:chemistry
+> node scripts/verify-chemistry.mjs --json ..\docs\evidence\stage2-verify-chemistry-2026-12-18.json
+
+
+== 1. 注册表、规则表与模型边界（不调用内核） ==
+[PASS] validateRegistry(stage2Registry) 0 问题 — 0 项
+[PASS] 注册表规模：15 试剂 / 12 来源 / 24 物种 / 11 常数 / 19 引导 / 4 边界 — {"reagents":15,"sources":12,"species":24,"constants":11,"guides":19,"boundaries":4}
+[PASS] 规则表 9 条，且 id 唯一
+[PASS] 状态分类固定：7 条 verified + 2 条 estimated（估算不冒充已核验） — verified=7, estimated=precipitation-cacl2-na2co3/hydrolysis-na2co3
+[PASS] 所有规则反应物均已在注册表登记、非 h2o、且无重复试剂组合
+[PASS] 平衡边界存在、quantitativePrediction=true、版本/引擎/数据版本与常量一致 — v1-equilibrium-0.7.0@1.0.0
+[PASS] 9 条规则的 family 全部落在平衡边界 supportedReactionFamilies 内（4 个族） — acid-base/carbonate-gas/precipitation/salt-hydrolysis
+[PASS] 平衡边界不宣称任何引导实验可由定量预测（supportedGuides 为空；界面仍未接入计算）
+[PASS] v1-qualitative-bench 仍只支持 5 条已交付定性引导，未把阶段 2 规则接入引导
+[PASS] 规则引用的来源 id 均已登记，且规则带 assumptions/limitations/citations
+[PASS] no-reaction 显式登记：10 个单一溶质 + 12 个惰性组合，且不与定量规则重叠
+[PASS] outside-model 显式登记 9 个组合，且不与定量规则重叠
+[PASS] 基准记录仍为 stage0-kernel-passed，边界未把基准当成引导实验
+
+== 2. 9 条定量规则：真实内核端到端、状态、守恒复算与回归锚点 ==
+
+-- neutralization-hcl-naoh [verified] --
+[PASS] status / confidence 与规则一致 — verified/high
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — Cl:0.100000→0.100000 Na:0.0500000→0.0500000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — 强酸过量 = 投料 HCl − 投料 NaOH: 0.050000000 vs 0.050000000
+[PASS] 回归锚点（3 项）在 1e-6 内复现 — 全部一致
+
+-- neutralization-hcl-koh [verified] --
+[PASS] status / confidence 与规则一致 — verified/high
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — Cl:0.0500000→0.0500000 K:0.0500000→0.0500000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — 等当点剩余强酸 = 0: 0.0000000 vs 0.0000000；等当点剩余强碱 = 0: 0.0000000 vs 0.0000000
+[PASS] 回归锚点（3 项）在 1e-6 内复现 — 全部一致
+
+-- neutralization-nh4cl-naoh [verified] --
+[PASS] status / confidence 与规则一致 — verified/high
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — Cl:0.100000→0.100000 N:0.100000→0.100000 Na:0.0500000→0.0500000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — N 闭合：n(NH₄⁺) + n(NH₃) = 0.10: 0.10000000 vs 0.10000000；消耗的 NH₄⁺ = 初投 0.10 − 剩余 NH₄⁺: 0.049968128 vs 0.049968128
+[PASS] 回归锚点（4 项）在 1e-6 内复现 — 全部一致
+
+-- gas-hcl-na2co3 [verified] --
+[PASS] status / confidence 与规则一致 — verified/high
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — C:0.100000→0.100000 Cl:0.200000→0.200000 Na:0.200000→0.200000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — C 闭合：气相 CO₂ + 溶解 CO₂ + HCO₃⁻ + CO₃²⁻ = 0.10: 0.099911432 vs 0.10000000
+[PASS] 回归锚点（4 项）在 1e-6 内复现 — 全部一致
+
+-- gas-hcl-nahco3 [verified] --
+[PASS] status / confidence 与规则一致 — verified/high
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — C:0.100000→0.100000 Cl:0.100000→0.100000 Na:0.100000→0.100000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — C 闭合：气相 CO₂ + 溶解 CO₂ + HCO₃⁻ + CO₃²⁻ = 0.10: 0.099917678 vs 0.10000000；气相占 CO₂ 总量（气+溶）分数 ≈ 0.553（顶空 1.000 L）: 0.55327108 vs 0.55300000
+[PASS] 回归锚点（4 项）在 1e-6 内复现 — 全部一致
+
+-- precipitation-bacl2-h2so4 [verified] --
+[PASS] status / confidence 与规则一致 — verified/high
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — Ba:0.100000→0.100000 Cl:0.200000→0.200000 S:0.100000→0.100000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — Ba 闭合：n(BaSO₄(s)) + 水相总 Ba = 0.10: 0.10000000 vs 0.10000000；S 闭合：n(BaSO₄(s)) + n(SO₄²⁻) + n(HSO₄⁻) = 0.10: 0.099999931 vs 0.10000000；H 账：强酸第二步电离使 n(H⁺) 接近 2×0.10: 0.19377351 vs 0.20000000
+[PASS] 回归锚点（5 项）在 1e-6 内复现 — 全部一致
+
+-- hydrolysis-nh4cl [verified] --
+[PASS] status / confidence 与规则一致 — verified/high
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=computed、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — Cl:0.0100000→0.0100000 N:0.0100000→0.0100000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — N 闭合：n(NH₄⁺) + n(NH₃) = 0.01: 0.010000000 vs 0.010000000；水解分数 = n(NH₃)/0.01: 0.00023636640 vs 0.00023636640；生成的 H⁺ ≈ NH₃（水的自电离可忽略）: 0.0000023622451 vs 0.0000023636640
+[PASS] 回归锚点（5 项）在 1e-6 内复现 — 全部一致
+
+-- precipitation-cacl2-na2co3 [estimated] --
+[PASS] status / confidence 与规则一致 — estimated/medium
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=estimated、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — C:0.100000→0.100000 Ca:0.100000→0.100000 Cl:0.200000→0.200000 Na:0.200000→0.200000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — Ca 闭合：n(CaCO₃(s)) + 水相总 Ca = 0.10: 0.10000000 vs 0.10000000；C 闭合：n(CaCO₃(s)) + 溶解无机碳 = 0.10: 0.099983872 vs 0.10000000
+[PASS] 回归锚点（3 项）在 1e-6 内复现 — 全部一致
+
+-- hydrolysis-na2co3 [estimated] --
+[PASS] status / confidence 与规则一致 — estimated/medium
+[PASS] model 上下文 = 平衡边界 + 真实内核版本 + 数据版本 0.7.0 — {"boundaryId":"v1-equilibrium-0.7.0","boundaryVersion":"1.0.0","engine":"phreeqc-wasm","engineVersion":"3.8.6-17100","dataVersion":"0.7.0"}
+[PASS] 条件记录完整：298.15 K、1 bar、1 kg 水；conditions.totals = 各试剂化学式计量 × 投料量 — T=298.15 K, P=1 bar
+[PASS] 结果量证据类型=estimated、单位一致、依据/来源齐备、pH 不确定度标注正确
+[PASS] validateCalculationResult(result) 0 问题 — 0 项
+[PASS] 元素账独立复算：加料前总量 = 化学式计量 × 投料量；加料后与加料前之差 ≤ 1e-7 mol — C:0.100000→0.100000 Na:0.200000→0.200000
+[PASS] 电荷账：所有登记试剂净电荷为 0，平衡后 |Σ n·z| ≤ 1e-7 mol
+[PASS] 物种量独立加和闭合（按规则报告的各物种重新加和；络合物残差 ≤ 0.5%） — C 闭合：n(CO₃²⁻) + n(HCO₃⁻) + n(CO₂(aq)) = 0.10: 0.099737778 vs 0.10000000；已质子化分数 = (n(HCO₃⁻)+n(CO₂(aq)))/0.10: 0.032726513 vs 0.032726513
+[PASS] 回归锚点（5 项）在 1e-6 内复现 — 全部一致
+[PASS] 9 条规则均可由 calculate() 端到端返回，且覆盖全部定量规则（无漏测）
+
+== 3. 基准 A / C 对照（阶段 0 参考模型与浏览器内证实测；pH ≤ 0.10，物质的量相对 ≤ 5%） ==
+[PASS] 基准 A：规则输入与基准一致（0.010 mol NH₄Cl / 1 kg 水 / 25 °C / 1 bar）
+[PASS] 基准 A：pH 与阶段 0 参考模型之差 ≤ 0.10（参考为独立理想近似，不是内核反推） — |ΔpH|=0.0400823 (ref 5.62595737, 规则 5.66603971)
+[PASS] 基准 A：pH 与阶段 0 浏览器内证实测之差 ≤ 1e-5 pH — |ΔpH|=2.76072e-8 (实测 5.66603968)
+[PASS] 基准 A：NH₄⁺、NH₃、H⁺ 与参考模型及阶段 0 实测的相对差均 ≤ 5% — ammonium-aq: ref 0.0000249% / measured 1.47e-10%；ammonia-aq: ref 0.105% / measured 6.20e-7%；hydrogen-aq: ref 0.165% / measured 5.54e-7%
+[PASS] 基准 C：pH 与阶段 0 参考模型之差 ≤ 0.10 — |ΔpH|=0.0224406 (ref 3.85478301, 规则 3.83234237)
+[PASS] 基准 C：pH 与阶段 0 浏览器内证实测之差 ≤ 1e-5 pH — |ΔpH|=3.87068e-11 (实测 3.83234237)
+[PASS] 基准 C：CO₂(g) 与 CO₂(aq) 对参考模型及阶段 0 实测的相对差均 ≤ 5% — co2-gas: ref 1.31% / measured 4.93e-9%；co2-aq: ref 1.83% / measured 0.000161%
+[PASS] Na₂CO₃ 路线终态与 NaHCO₃ 路线同族：pH 差 ≤ 0.10、CO₂(g) 相对差 ≤ 5% — ΔpH=0.0100656
+[PASS] 阶段 0 证据 JSON 存在 — C:\Users\hw\Desktop\化学\docs\evidence\feasibility-browser-evidence.json
+[PASS] 证据 JSON 含 3 条 stage0 基准记录；pH 与可核对的目标量/摩尔浓度与 registry.benchmarks 实测值一致（≤ 1e-12）
+[PASS] 基准 B（BaSO₄ 溶解度，含 NaCl 介质）明确不在规则层复现范围：na2so4 未登记，无规则以其为反应物
+
+== 4. 估算、no-reaction、outside-model 与 invalid-input 的状态标注和“不调用内核” ==
+[PASS] 估算结果标为 estimated/medium，带假设、限制、估算声明，且不给定量不确定度
+[PASS] 估算结果标为 estimated/medium，带假设、限制、估算声明，且不给定量不确定度
+[PASS] 7 条已核验规则全部标为 verified/high、量值证据 computed、pH 有容差；无一条混入估算证据
+[PASS] no-reaction：3 个单一溶质 + 4 个惰性组合，均不调用内核、不给数值，契约通过 — nacl:no-reaction kcl:no-reaction hcl:no-reaction nacl+kcl:no-reaction nacl+hcl:no-reaction naoh+bacl2:no-reaction hcl+bacl2:no-reaction
+[PASS] outside-model：AgCl、Cu(OH)₂、乙酸盐、H₂SO₄+NaOH 等 4 类均不给数值、不调用内核、不断言“不反应” — agno3+naoh:outside-model cuso4+naoh:outside-model hac+naoh:outside-model h2so4+naoh:outside-model
+[PASS] invalid-input：未登记试剂 / 错单位 / 零或负投料 / h2o 作溶质均结构化拒绝、不调用内核、不给数值 — 未登记试剂 hno3:invalid-input 单位 mL:invalid-input 零加入量:invalid-input 负加入量:invalid-input h2o 作溶质:invalid-input
+[PASS] 超出定量边界（hcl 0.4 + naoh 0.4 → 总质量摩尔浓度 0.8 > 上限 0.5 mol/kg 水）返回 outside-model、不调用内核、不给数值 — status=outside-model
+
+== 5. 失败路径：内核报错/异常时抛出错误，绝不返回伪造数值 ==
+[PASS] 内核报错（ok=false）→ calculate() 抛出 KernelCalculationError，不产出部分结果
+[PASS] 内核抛出异常 → 包装为 KernelCalculationError 抛出，不产出结果
+
+== 6. 可复现性：相同输入重复计算一致（除诊断计时行外），加料顺序不改变条件总计 ==
+[PASS] 相同输入重复计算：除诊断计时文本外结果逐字段一致
+[PASS] 加料顺序调换：条件总计（conditions.totals）规范排序，pH 与过量酸结果一致
+[PASS] 同一内核实例连续 12 次运行仍成功（生命周期：适配器每 10 次重建，避免 Emscripten OOM） — verified,verified,verified,verified,verified,verified,verified,verified,verified,verified,verified,verified
+
+== 汇总 ==
+检查项：118；通过：118；失败：0
+耗时：1.34 s
+JSON 报告已写入 ..\docs\evidence\stage2-verify-chemistry-2026-12-18.json
