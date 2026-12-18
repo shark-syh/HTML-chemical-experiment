@@ -21,7 +21,7 @@ import type { Quantity, QuantityRange, Unit } from './units.ts'
 // ---------------------------------------------------------------------------
 
 /** 本数据层已登记原子量的元素；公式里出现其他元素将被校验器拒绝。 */
-export type ElementSymbol = 'H' | 'C' | 'N' | 'O' | 'Na' | 'Cl' | 'K' | 'Ca' | 'Cu' | 'Ag' | 'S' | 'Ba' | 'Fe'
+export type ElementSymbol = 'H' | 'C' | 'N' | 'O' | 'Na' | 'Cl' | 'K' | 'Ca' | 'Cu' | 'Ag' | 'S' | 'Ba'
 
 export type Phase = 'aq' | 'l' | 's' | 'g'
 
@@ -91,6 +91,10 @@ export interface SafetyInfo {
   readonly summary: string
   readonly precautions: readonly string[]
   readonly citations: readonly Citation[]
+  /** 直接核对安全原始/官方材料的复核日期；不是教师或机构审核。 */
+  readonly reviewedOn: string
+  /** 本次直接核对覆盖的来源、物质形态与其局限；须与安全摘要一起展示。 */
+  readonly reviewScope: string
 }
 
 /** 分析组分：试剂按化学式完全电离/分散时对应的物种与系数（不是平衡物种分布）。 */

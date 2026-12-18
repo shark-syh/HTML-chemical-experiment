@@ -1,7 +1,7 @@
 // UI fixtures for choosing and recording inputs. No thermodynamic properties or
 // predictions are encoded here. Cap colours identify categories, never products.
 export const groups = ['全部', '酸', '碱', '盐', '其他'] as const
-export type Group = typeof groups[number]
+export type Group = (typeof groups)[number]
 export type Reagent = {
   id: string
   name: string
@@ -23,7 +23,7 @@ export const reagents: Reagent[] = [
   { id: 'hac', name: '乙酸', formula: 'CH₃COOH', group: '酸', cap: '#cf514d' },
   { id: 'nahco3', name: '碳酸氢钠', formula: 'NaHCO₃', group: '盐', cap: '#188c80' },
   { id: 'kcl', name: '氯化钾', formula: 'KCl', group: '盐', cap: '#168e81' },
-  { id: 'agno3', name: '硝酸银', formula: 'AgNO₃', group: '盐', cap: '#a5aeb4' },
+  { id: 'agno3', name: '硝酸银', formula: 'AgNO₃', group: '盐', cap: '#a5aeb4' }
 ]
 
 export function reagent(id: string) {
@@ -34,20 +34,27 @@ export function reagent(id: string) {
 
 export function searchCatalog(group: Group, query: string) {
   const key = query.normalize('NFKC').replace(/\s/g, '').toLowerCase()
-  return reagents.filter(r => (group === '全部' || r.group === group)
-    && (r.name + r.formula.normalize('NFKC') + r.id).toLowerCase().includes(key))
+  return reagents.filter(
+    r =>
+      (group === '全部' || r.group === group) &&
+      (r.name + r.formula.normalize('NFKC') + r.id).toLowerCase().includes(key)
+  )
 }
 
 export const vessels = {
   beaker: { name: '烧杯', capacityMl: 250 },
   flask: { name: '锥形瓶', capacityMl: 100 },
-  tube: { name: '试管', capacityMl: 20 },
+  tube: { name: '试管', capacityMl: 20 }
 }
 export type Vessel = keyof typeof vessels
 
 export const tools = {
-  pour: '加入', drop: '滴加', stir: '搅拌', heat: '加热', measure: '测量',
+  pour: '加入',
+  drop: '滴加',
+  stir: '搅拌',
+  heat: '加热',
+  measure: '测量'
 }
 export type Tool = keyof typeof tools
 export const measures = ['pH', '物质的量浓度', '沉淀量', '气体量'] as const
-export type Measure = typeof measures[number]
+export type Measure = (typeof measures)[number]

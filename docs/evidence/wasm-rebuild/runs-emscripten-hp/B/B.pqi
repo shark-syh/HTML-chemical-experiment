@@ -1,0 +1,23 @@
+SOLUTION 1
+    temp 25
+    pH 7
+    units mol/kgw
+    Ba 0.005
+    S(6) 0.005
+    Na 0.010
+    Cl 0.010
+EQUILIBRIUM_PHASES 1
+    Barite 0 0
+SELECTED_OUTPUT 1
+    -high_precision true
+    -file selected.out
+    -simulation true
+    -state true
+    -pH true
+    -pe true
+    -water true
+    -totals Ba S(6) Na Cl
+    -molalities Ba+2 SO4-2 BaSO4 H+ OH-
+    -saturation_indices Barite
+    -equilibrium_phases Barite
+END

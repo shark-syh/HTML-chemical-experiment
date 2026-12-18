@@ -1,9 +1,9 @@
-# 阶段 1 数据来源、许可与推荐取值（核查日期：2026-12-17）
+# 阶段 1 数据来源、许可与推荐取值（v0.6.0；主核查日期 2026-12-17，2026-12-18 修订见 §8）
 
 > 范围：阶段 1「项目骨架与化学数据层」所需原子量、25 °C 平衡常数、安全信息与来源登记。
 > 本文件是**核查记录与数据层建议**，不是新的实验数据；所有数值均来自下列公开来源并注明定位。无法核实的内容明确标为“未核实/待复核”。
-> 抓取与比对证据见 [`docs/evidence/source-audit-2026-12-17.md`](evidence/source-audit-2026-12-17.md)、[`docs/evidence/ghs-summary-2026-12-17.json`](evidence/ghs-summary-2026-12-17.json)、[`docs/evidence/icsc-cards-2026-12-17.tsv`](evidence/icsc-cards-2026-12-17.tsv)。
-> 所有 URL 的最后访问日期均为 **2026-12-17**（Asia/Hong_Kong，由本机抓取）。本环境对部分站点直连受限（403/超时），受限项在「核查方式」中写明，未把搜索摘要当作实验数据。
+> 抓取与比对证据见 [`docs/evidence/source-audit-2026-12-17.md`](evidence/source-audit-2026-12-17.md)、[`docs/evidence/ghs-summary-2026-12-17.json`](evidence/ghs-summary-2026-12-17.json)、[`docs/evidence/icsc-cards-2026-12-17.tsv`](evidence/icsc-cards-2026-12-17.tsv)；2026-12-18 的独立来源审计与安全直读见 [`source-audit-2026-12-18.md`](evidence/source-audit-2026-12-18.md) 与 [`safety-direct-audit-2026-12-18.md`](evidence/safety-direct-audit-2026-12-18.md)。
+> 第 1–7 节的 URL 最后访问日期均为 **2026-12-17**（Asia/Hong_Kong，由本机抓取）；§8 新增/复核来源访问日期为 **2026-12-18**，并明确覆盖前文已过时表述。本环境对部分站点直连受限（403/超时），受限项在「核查方式」中写明，未把搜索摘要当作实验数据。
 > **核查日期不变：2026-12-17。** 收尾补充（同日、未新增网页访问）：§1/§5.1 增补 `moe-chemistry-curriculum-2020`（教育部课标，仅作 19 个引导实验的课程依据，不属化学数据依据），并把 ICSC 的“保守 `citation-only`”口径与理由写完整。
 
 ## 0. 本次核查的关键结论（先读）
@@ -57,7 +57,7 @@
 - **字段建议**：`element.atomicWeight = { value: <abridged 2024>, uncertainty?, unit: "u", sourceId: "ciaaw-atomic-weights", locator }`；若需高精度可存 `fullValue`（区间或带括号不确定度）。**摩尔质量不硬编码为独立事实**，由原子量按化学式求和并在显示层四舍五入（以下表 3 位小数为计算结果，仅供参考）。
 - **访问日期**：2026-12-17；许可：`citation-only`（见 §1）。
 
-### 2.2 13 种元素（覆盖 13 种界面试剂 + 基准物质）
+### 2.2 元素（12 种登记元素；Fe 行仅保留为已移除的历史参考）
 
 | 元素 | Z | CIAAW 2024 全值（Standard Atomic Weights） | CIAAW 2024 简略值（Abridged，推荐采用） | 简略值不确定度 | OpenStax Chemistry 2e §2.5 周期表（交叉核对） |
 |---|---|---|---|---|---|
@@ -73,9 +73,9 @@
 | Ag | 47 | 107.8682(2) g | **107.87** | ±0.01 | 107.9 |
 | S | 16 | [32.059, 32.076] | **32.06** | ±0.02 | 32.06 |
 | Ba | 56 | 137.327(7) | **137.33** | ±0.01 | 137.3 |
-| Fe | 26 | 55.845(2) | **55.845** | ±0.002 | 55.85 |
+| Fe（已移除） | 26 | 55.845(2) | 55.845 | ±0.002 | 55.85 |
 
-标注（CIAAW 原文）：`m` 表示原子量区间来自同位素组成正常变化；`g` 表示仅适用地球正常材料；`r` 表示范围来自正常陆地材料同位素组成变化；括号内为末位不确定度。参考：https://ciaaw.org/atomic-weights.htm 、https://ciaaw.org/abridged-atomic-weights.htm 。
+标注（CIAAW 原文）：`m` 表示原子量区间来自同位素组成正常变化；`g` 表示仅适用地球正常材料；`r` 表示范围来自正常陆地材料同位素组成变化；括号内为末位不确定度。参考：https://ciaaw.org/atomic-weights.htm 、https://ciaaw.org/abridged-atomic-weights.htm 。2026-12-18 验收修订后数据层只登记 12 种元素，Fe 不再进入元素表/允许元素集合；本表 Fe 行仅作历史来源对照，见 §8.6。
 
 - OpenStax 值来源：Chemistry 2e §2.5 The Periodic Table（https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table ），周期表为图片 `CNX_Chem_02_05_PerTable1`，其 `data-alt` 逐格列出原子量；上表取自该 alt 文本。OpenStax 许可 CC BY-NC-SA 4.0；仅作核对，数据层采用 CIAAW。
 - 未使用：PubChem 的分子量（仅作附带对照，如 HCl 36.46、NaOH 39.997、H₂SO₄ 98.08、CuSO₄ 159.61、AgNO₃ 169.873），因其口径/舍入与 CIAAW 简略值略有差异。建议不将其写入原子量字段。
@@ -215,7 +215,7 @@
 
 建议 provenance 分类取值：`openstax-chemistry-2e` → `noncommercial-sharealike`；`ciaaw-atomic-weights` / `iupac-didac-e16` / `weiss-1974` / `dickson-goyet-1991` / `moe-chemistry-curriculum-2020` → `citation-only`；`nist-codata-2022` / `pubchem` / `niosh-pocket-guide` → `public-domain`；`icsc` → **`citation-only`（保守）**——PubChem 的 ICSC `LicenseNote` 写明 CC BY 4.0，但 ILO 条款页本次 403 未能独立核实，故不按开放许可整卡再分发，只引用改写后的要点并署名；若日后人工打开 ILO 版权页确认 CC BY 4.0，可升级为 `open-license`。**ICSC 保守的理由再明确一次**：CC BY 4.0 仅有 PubChem 转引的二手记载，ILO 官方条款页与卡片正文本次均未取得（403），且本表未逐字核对卡片，只改写 GHS 危害要点并注明卡号；做不到“许可原文 + 卡片原文”双重确认，就不能标 CC BY 4.0 或整卡转载。
 
-> 与实现的对照（2026-12-17 核查时）：`web/src/domain/data/sources.ts` 已登记的 sourceId 为 `ciaaw-atomic-weights`、`openstax-chemistry-2e`、`nist-codata-2022`、`iupac-didac-e16`、`weiss-1974`、`dickson-goyet-1991`、`pubchem`、`niosh-pocket-guide`、`icsc`、`moe-chemistry-curriculum-2020`（后加，课程依据），与本清单一致；其中 `icsc` 与 `moe-chemistry-curriculum-2020` 均为保守的 `citation-only`。`elements.ts` 采用 CIAAW 2024 简略值；`constants.ts` 的键名与本表数值的对应：`kw`、`ka-nh4`、`ka-hac`、`ka1-h2co3`、`ka2-h2co3`、`ksp-baso4`、`ksp-agcl`、`ksp-caco3`、`ksp-cuoh2`、`henry-co2`、`gas-constant-r`。安全字段的落地形式由负责编码的成员决定（本文件只给数据与来源）。
+> 与实现的对照（2026-12-18 更新）：`web/src/domain/data/sources.ts` 登记的 11 个 sourceId 为 `ciaaw-atomic-weights`、`openstax-chemistry-2e`、`nist-codata-2022`、`iupac-didac-e16`、`weiss-1974`、`dickson-goyet-1991`、`pubchem`、`niosh-pocket-guide`、`icsc`、`moe-chemistry-curriculum-2020` 与新增的 `echa-clp-inventory`；其中 `icsc`、`moe-chemistry-curriculum-2020` 为保守的 `citation-only`。`elements.ts` 采用 CIAAW 2024 简略值，共 **12 种元素**（Fe 占位已于 v0.6.0 移除）。`constants.ts` 的键名与本表数值的对应：`kw`、`ka-nh4`、`ka-hac`、`ka1-h2co3`、`ka2-h2co3`、`ksp-baso4`、`ksp-agcl`、`ksp-caco3`、`ksp-cuoh2`、`henry-co2`、`gas-constant-r`；v0.6.0 未更换主值。安全字段及 `reviewScope`/`reviewedOn`/`niosh`/`echa` 以 §8.4 与 `reagents.ts` 为准。
 
 ### 5.2 数据层最终推荐值 + citation locator（可直接抄用）
 
@@ -277,3 +277,41 @@ H 1.0080; C 12.011; N 14.007; O 15.999; Na 22.990; Cl 35.45; K 39.098; Ca 40.078
 - 抓取环境：本机 Node.js v26.7.0，`node --use-system-ca` 直连 HTTPS；OpenStax 个别请求超时后重试成功；UA 为普通浏览器 UA。全部访问日期 2026-12-17（Asia/Hong_Kong）。
 - 复算：`lnK0 = -60.2409 + 93.4517*(100/298.15) + 23.3585*Math.log(298.15/100)` → −3.379601143898217，exp → 0.034061037478270446；`R*1000/101325` → 0.08205736607944732；摩尔质量按 §2.2 求和（三位小数见 §2.3）。
 - **核查日期不变**：全文件核查/访问日期仍为 **2026-12-17**；收尾只补登 `moe-chemistry-curriculum-2020`（教育部课标，课程依据）并明确 ICSC 保守 `citation-only` 口径，未新增网页抓取或改动既有数值结论。
+
+## 8. 2026-12-18 验收修订（本节的更新优先于前文已过时表述）
+
+访问日期：**2026-12-18**。独立审计报告与原始摘录见 [`docs/evidence/source-audit-2026-12-18.md`](evidence/source-audit-2026-12-18.md)；安全直接核对见 [`docs/evidence/safety-direct-audit-2026-12-18.md`](evidence/safety-direct-audit-2026-12-18.md)。本修订**没有暗改常数主值**，只补证据、状态与披露。
+
+### 8.1 来源登记变化
+
+- 新增 `echa-clp-inventory`（ECHA C&L Inventory 自有 API，2026-12-18 核对分类聚合）。来源登记由 10 条增至 **11 条**。
+- `icsc` 由“未逐字核对”升级为 INCHEM 镜像全文直读核对（11 个试剂名、10 张卡；ILO 主站仍 403，版本是否为最新未证）；`niosh-pocket-guide` 由未逐条升级为 6 条原始记录直读核对（cdc.gov 返回 200，页面未明示版本日期）；ECHA 摘要由 PubChem 汇总改为 11/11 试剂的 ECHA 分类聚合核对，**原始通知/卷宗仍未打开**。
+- OpenStax 当前许可为 **CC BY-NC-SA 4.0**，并有禁止未经书面许可用于 LLM 训练/生成式 AI 的说明；仅作当前非商业教学研究引用，未来商用须换源或取得许可。旧“CC BY 4.0”表述不再使用。
+- 原始来源复核仍仅覆盖 25 °C、1 bar；安全来源核对不等于教师或专业人员审核。
+
+### 8.2 两处冲突的独立复核结论
+
+1. **BaSO₄ 的 OpenStax 2.3×10⁻⁸**：当前 Chemistry 2e、Atoms First 2e、Chemistry 1e 三版页面一致；McGraw-Hill 手册将“Barium oxalate”列为 2.3×10⁻⁸，与 BaC₂O₄·2H₂O 的 Ksp 量级相符，高度疑似串值/错值，但**未取得 OpenStax 官方 errata 确认**，不写成已证根因。主值继续采用 IUPAC DIDAC E16 的 1.1×10⁻¹⁰（仍只有搜索索引一手缺口），并保留 2.3×10⁻⁸ 备选；USGS `wateq4f.dat` 的值 `1.07×10⁻¹⁰` 作为一手数据库对照。
+2. **HCO₃⁻ 的 Ka₂**：现行 OpenStax Chemistry 2e 可见表为 4.7×10⁻¹¹，但同页 `<table data-summary>` 无障碍文本仍为 5.6×10⁻¹¹；PSU 2018 改编版可见表为 5.6×10⁻¹¹，提示原表可能改过而摘要未同步。USGS `phreeqc.dat` 的 `log_k`（`CO3-2 + H+ = HCO3-` 10.329；`CO3-2 + 2H+ = CO2 + H2O` 16.681）换算 Ka₁≈4.45×10⁻⁷、Ka₂≈4.69×10⁻¹¹，支持 4.7×10⁻¹¹ 量级；Ka₁ 与现用 OpenStax 4.3×10⁻⁷ 相差约 +3.5%。**两值继续保留并披露**，未取得 OpenStax errata 确认。
+
+### 8.3 USGS 一手数据库对照（未替换主值）
+
+- `phreeqc.dat`（仓库 vendor 副本）提供 Kw `log_k -14`、NH₄⁺ `log_k -9.252`、碳酸 Ka₁/Ka₂、CO₂ 等；`wateq4f.dat` 提供 BaSO₄ `1.07×10⁻¹⁰` 等。它们来自 USGS 发行包，可与 OpenStax 教学值互证，但数据库汇编权仍未逐项清权。
+- 若未来为商用或“全部一手可核”而全面换到 USGS，需要同步修改至少 5 个常数主值、基准参考模型、误差证据与测试并重新验收；本版不静默执行。建议作为阶段 2 前置决策项，由负责人选择：保持教学值并披露 / 切换到可核 USGS 值 / 其他授权来源。
+
+### 8.4 安全文本修订（11 个试剂的复核）
+
+- 对 10 张 ICSC 全文、6 条 NIOSH NPG、13 条 ECHA C&L 聚合逐项核对后，修正了 CuSO₄、KOH、AgNO₃、KCl、Na₂CO₃、NaHCO₃ 等无直接逐字依据或超出卡片范围的表述；其余条目的依据/局限补记在 `reviewScope` 与 `reviewedOn`。详见 `safety-direct-audit-2026-12-18.md` 与 `reagents.ts` 的 `safety`/`reviewScope` 字段。
+- 仍未取得 ECHA 原始通知、ILO 主站实时页、NIOSH 实时页；ICSC 卡号和 NIOSH 条目号以直接核对记录为准。中文安全摘要始终是教学改写，不声称逐字转录。
+
+### 8.5 元素与范围（更正前文第 6 节第 10 条）
+
+- 本版移除未使用的 Fe 元素占位；元素表为 **12 种元素**（H、C、N、O、Na、Cl、K、Ca、Cu、Ag、S、Ba），13 种界面试剂与 24 种物种/化学式均有对应组成。Fe 不再出现在元素/允许元素集合中，也不再声称“备用”。
+- `FeSO₄` 不在本轮登记范围；如后续需要含 Fe 试剂，按 CIAAW 2024 与安全来源流程重新登记。温度依赖、其他压力/浓度区间仍未登记。
+
+### 8.6 仍未完成 / 未变
+
+- IUPAC E16 一手原文仍 403（只有索引摘要与 USGS 对照）；OpenStax errata 官方状态未取得。
+- 教材实验页码与精确用量未逐项公开核实（`CURRICULUM_EXPERIMENTS.md` 仅为课程依据与教学映射，不声称对应教材具体页码/用量）。
+- 商业使用前需重新评估 OpenStax 非商业许可与 USGS 数据库第三方汇编权；本版不构成法律清权。
+- `phreeqc.dat` 与 npm WASM 的权利/构建状态详见阶段 0 报告 §12；**v0.6.0 已从官方同版源码重建 Node CLI WASM 并完成原生交叉验证，但浏览器仍加载 npm 预编译件**。数据层与主实验台仍不把 PHREEQC 定量结果接入主实验台；界面只有只读数据与登记记账。

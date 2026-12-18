@@ -1,8 +1,8 @@
-# 阶段 1 数据模型、验证与边界说明（v0.5.0）
+# 阶段 1 数据模型、验证与边界说明（v0.6.0；第 1–6 节为阶段 1 原始记录，最新状态见第 7 节）
 
-本轮只交付开发计划的**阶段 1「项目骨架与化学数据层」**：在既有 React + TypeScript + Vite 工程上补齐类型检查、格式化、数据契约、来源与许可登记、已核验的少量试剂/物种/常数、三组基准的离线登记、课程引导清单与模型边界声明，并配可复现的校验和测试。**没有把任何定量计算接入学生实验台，也没有改动 `web/src/lab.ts`、`catalog.ts`、`phenomena.ts` 或界面**；v0.4.0 的二维实验台、13 种试剂、五项引导与本地存档原样保留。
+第 1–6 节记录**阶段 1「项目骨架与化学数据层」**的原始交付：类型检查、格式化、数据契约、来源与许可登记、已核验的少量试剂/物种/常数、三组基准的离线登记、课程引导清单与模型边界声明，配可复现的校验和测试；当时没有改动界面或接入定量计算。v0.6.0 已把数据层以只读「数据与来源」接入主实验台（见第 7 节），但仍**没有把任何定量计算接入学生实验台**，`lab.ts`/`phenomena.ts` 的定性规则、五项引导与本地存档继续保留。
 
-- 数据来源、取值、冲突与许可：[DATA_SOURCES.md](DATA_SOURCES.md)（10 个来源，核查日期 2026-12-17）
+- 数据来源、取值、冲突与许可：[DATA_SOURCES.md](DATA_SOURCES.md)（11 个来源；主核查 2026-12-17，2026-12-18 补强，见 §8）
 - 课程与教材梳理：[CURRICULUM_EXPERIMENTS.md](CURRICULUM_EXPERIMENTS.md)（19 个引导的课程定位与首发决定）
 - 既有定性反应规则：[QUALITATIVE_REACTIONS.md](QUALITATIVE_REACTIONS.md)
 - 阶段 0 内核可行性报告：[PHREEQC_FEASIBILITY.md](PHREEQC_FEASIBILITY.md)（本阶段未改变其结论）
@@ -16,8 +16,8 @@
 | `web/src/domain/contracts.ts` | 全部记录、结果、守恒审计、操作记录、模型边界与注册表的 TypeScript 接口 |
 | `web/src/domain/formula.ts` | 独立化学式解析（元素/下标/括号）、组成合并比较、摩尔质量、物料 `auditConservation` |
 | `web/src/domain/validate.ts` | 注册表、计算结果、实验记录校验；`checkMassAndChargeBalance`；`mol()` 辅助 |
-| `web/src/domain/data/sources.ts` | 10 个来源登记（许可、再分发等级、URL、核查日期、说明） |
-| `web/src/domain/data/elements.ts` | 13 种元素的 CIAAW 2024 简略原子量 |
+| `web/src/domain/data/sources.ts` | 11 个来源登记（许可、再分发等级、URL、核查日期、说明）；见 §7 修订 |
+| `web/src/domain/data/elements.ts` | 12 种登记元素的 CIAAW 2024 简略原子量（Fe 占位已于 2026-12-18 移除）；见 §7 修订 |
 | `web/src/domain/data/species.ts` | 24 个物种（离子、分子、气体、沉淀）的组成、电荷、相态与摩尔质量 |
 | `web/src/domain/data/reagents.ts` | 13 种试剂的化学式、分析组分、浓度/温度/压力范围、安全信息、假设与引用 |
 | `web/src/domain/data/constants.ts` | 11 个常数：Kw、Ka(NH₄⁺)、Ka(HAc)、Ka₁/Ka₂(H₂CO₃)、四个 Ksp、CO₂ 亨利常数、气体常数 R |
@@ -27,20 +27,20 @@
 | `web/src/domain/data/registry.ts` | 单一注册表入口 `registry`（及具名再导出） |
 | `web/tests/domain.test.mjs` | 13 项单元测试：单位、化学式、守恒、结果规则、实验记录、校验器负向用例 |
 | `web/tests/data.test.mjs` | 15 项数据测试：注册表清单、原子量、物种、试剂、来源、常数、基准证据、引导、边界与负向篡改 |
-| `web/scripts/verify-data.mjs` | 124 项独立核验：不调用校验器的守恒/摩尔质量/容差函数，重新解析化学式、求和原子量、做物料/电荷衡算并复算基准 |
+| `web/scripts/verify-data.mjs` | 123 项独立核验：不调用校验器的守恒/摩尔质量/容差函数，重新解析化学式、求和原子量、做物料/电荷衡算并复算基准 |
 
 在 `web/` 下执行（Windows 11、Node.js v26.7.0，直接运行 `.ts`）：
 
 ```powershell
 npm.cmd run test:data         # node --test tests/domain.test.mjs tests/data.test.mjs
-npm.cmd run verify:data       # node scripts/verify-data.mjs（124 项；每次运行重新核对）
-npm.cmd run format:check      # Prettier --check，仅覆盖本轮新增/修改的 TS 与新测试、脚本、配置文件
+npm.cmd run verify:data       # node scripts/verify-data.mjs（123 项；每次运行重新核对）
+npm.cmd run format:check      # Prettier --check，覆盖 src/tests/scripts 与配置
 npm.cmd run test              # 原有实验台 15 + 可行性 6 + 本轮 28 = 49 项
 npm.cmd run lint              # oxlint
 npm.cmd run build             # tsc -b && vite build
 ```
 
-`verify:data` 支持 `--json <输出文件>` 写出机器可读报告；本轮留存的证据为 `docs/evidence/stage1-verify-data-2026-12-17.txt` 与 `.json`、`docs/evidence/stage1-tests-2026-12-17.txt`、`stage1-full-test-2026-12-17.txt`、`stage1-lint-2026-12-17.log`、`stage1-build-2026-12-17.log`、`stage1-format-check-2026-12-17.log`。格式化范围有意只覆盖本轮新增的数据层文件；既有 UI、旧测试与旧脚本保持原格式，不做整库重排。`tsconfig` 未为存量代码开启 `noUnusedLocals` 等会引发无关改动的选项。
+`verify:data` 支持 `--json <输出文件>` 写出机器可读报告；v0.5.0 原始证据为 `docs/evidence/stage1-verify-data-2026-12-17.txt` 与 `.json`、`docs/evidence/stage1-tests-2026-12-17.txt`、`stage1-full-test-2026-12-17.txt`、`stage1-lint-2026-12-17.log`、`stage1-build-2026-12-17.log`、`stage1-format-check-2026-12-17.log`。**v0.6.0 起 `format`/`format:check` 覆盖全部 `src/**/*.{ts,tsx,css}`、`tests/**/*.mjs`、`scripts/**/*.mjs` 与配置文件**，历史 UI/测试/脚本已统一格式；Markdown、vendor 与 evidence 不在 Prettier 范围。最终 2026-12-18 证据以 `stage1-*-2026-12-18.*` 为准。`tsconfig` 未为存量代码开启 `noUnusedLocals` 等会引发无关改动的选项。
 
 ## 2. 分层与数据流
 
@@ -101,9 +101,9 @@ data/registry.ts                        汇总为 DomainRegistry
 两层相互独立，任一层失败都不能发布：
 
 1. **校验器闸门**（`validateRegistry(registry)`，在 `tests/domain.test.mjs` 与 `verify-data.mjs` 第一步调用）：检查 id 唯一性、引用可解析、许可等级与引用要求、化学式与组成一致、摩尔质量可由元素原子量复算、分析组分元素/电荷/质量守恒、浓度/温度/压力范围与默认值、纯溶剂规则、安全摘要与引用、常数单位/条件/引用、基准输入电中性/条件/参考值/容差/实测值/证据状态、引导引用的试剂与步骤完整性、边界与引导一致性等。`verified` 数据的引用必须落到"允许再分发或许可明确"的来源；`citation-only` 来源可以作为"引用数值"的出处，但不能被当作可整表再分发的开放许可。
-2. **独立核验**（`scripts/verify-data.mjs`，124 项）：用脚本内独立实现的化学式解析、原子量求和、元素/电荷/质量衡算、Weiss 1974 公式复算、R 单位换算、基准参考模型复算（A 的 NH₄⁺ 水解、B 的 BaSO₄ 溶解平衡、C 的碳酸氢钠-CO₂ 体系）与容差判定，与记录值和阶段 0 证据 JSON 逐项交叉核对；同时交叉检查 `qualitative-bench` 引导与 `web/src/lab.ts` 的 5 个引导一一对应、`catalog.ts` 的 13 种试剂对齐、`planned`/`outside-v1` 的数量与清单。检查项 ID 与结果见 `docs/evidence/stage1-verify-data-2026-12-17.txt`。
+2. **独立核验**（`scripts/verify-data.mjs`，123 项）：用脚本内独立实现的化学式解析、原子量求和、元素/电荷/质量衡算、Weiss 1974 公式复算、R 单位换算、基准参考模型复算（A 的 NH₄⁺ 水解、B 的 BaSO₄ 溶解平衡、C 的碳酸氢钠-CO₂ 体系）与容差判定，与记录值和阶段 0 证据 JSON 逐项交叉核对；同时交叉检查 `qualitative-bench` 引导与 `web/src/lab.ts` 的 5 个引导一一对应、`catalog.ts` 的 13 种试剂对齐、`planned`/`outside-v1` 的数量与清单。检查项 ID 与结果见 `docs/evidence/stage1-verify-data-2026-12-18.txt`。
 
-本轮独立核验结果：**124 项全部通过**。数据测试 **15/15**、领域测试 **13/13** 通过；`tsc -b` 与 `npm run build` 通过；具体见 `开发状态.md` 的"验证记录"。
+原始阶段 1 独立核验结果为 **124 项全部通过**；v0.6.0 在移除 Fe、来源增至 11 条并补强安全/来源核对后，最终为 **123 项全部通过**（`docs/evidence/stage1-verify-data-2026-12-18.json`）。v0.6.0 最终：数据测试 **15/15**、领域测试 **13/13**、全量 `npm test` **49/49**；`tsc -b` 与 `npm run build` 通过；具体见 `开发状态.md` 的"验证记录"。
 
 ## 6. 关键数据决定与未关闭的说明
 
@@ -114,3 +114,32 @@ data/registry.ts                        汇总为 DomainRegistry
 - **数据许可限制**：OpenStax Chemistry 2e 为 CC BY-NC-SA 4.0（非商业、相同方式共享、含对 LLM 训练/投喂的限制）；本项目只引用少量数值并署名，不整表转载；如未来商用需另行取得许可或替换来源。ICSC、IUPAC、Weiss 1974 等按 `citation-only` 保守登记；NIOSH/CDC、PubChem/NIH 为美国政府作品。完整许可表见 [DATA_SOURCES](DATA_SOURCES.md) §1。
 - **V1 之外**：强酸强碱滴定、电化学、有机、速率、盐类水解完整实验、粗盐提纯等只作为 `outside-v1` 或 `planned` 记录，不提供操作或结果；详见 [CURRICULUM_EXPERIMENTS](CURRICULUM_EXPERIMENTS.md)。
 - 阶段 1 未做的：把 PHREEQC/WASM 接入数据层或界面、通用单位桥接（mol/L → mol/kgw、顶空体积、密度）、任意用户输入白名单、新的反应规则或 UI；这些属于阶段 2 及以后，见 `开发状态.md` 的"下一项工作"。
+
+## 7. v0.6.0 验收修订：数据层接入界面、安全/来源更新与仍不做的事
+
+本节记录 2026-12-18 的验收修订；与前文“没有改动界面/10 个来源/13 种元素”等表述不一致处，以本节为准。**没有接入阶段 2 定量计算**：主实验台仍不输出 pH、沉淀量或气体量。
+
+### 7.1 数据来源与安全信息接入界面
+
+- 新增只读「数据与来源」弹窗（`web/src/DataCenter.tsx`、`data-center.css`），可在主实验台顶部导航、右侧实验观察区或移动端底部「观察与记录」进入。五个页签：试剂与安全（13 种）、常数与冲突（11 个）、守恒审计记录（`auditConservation`）、来源与许可（11 条）、边界与未决（16 条追踪项）。
+- 试剂详情显示摩尔质量、默认浓度与范围、温度/压力、分析组成、教学改写安全提示、核对范围、`reviewScope`/`reviewedOn`、ICSC/NIOSH/ECHA 引用；常数卡显示主值、单位、条件、表达式、假设、来源、备选值；来源页显示许可标签与使用边界；未决页区分“本版已处理/已披露并保留证据/未关闭（阶段 2 前需关闭或显式接受）”。
+- 数据形状新增 `SafetyInfo.reviewScope`、`reviewedOn`、`niosh`、`echa`；`reagent()` 对未登记或未通过安全核对的数据抛错；`SOURCE_RECORDS` 由 10 条增至 11 条（加 `echa-clp-inventory`）。
+- 移除未使用的 Fe 占位：元素表 12 种、`ELEMENT_SYMBOLS` 12 个、可登记元素集合同步；**13 种界面试剂不含任何含 Fe 物质**。如以后加 FeSO₄ 等，须重新登记来源、安全与守恒。
+
+### 7.2 通用守恒审计与范围
+
+- `dataAudit.ts` 直接调用域层导出的 `validateRegistry`、`checkMassAndChargeBalance` 与 `auditConservation`（不复制公式）：每个试剂的 1 mol 化学式 → 分析组分、24 个化学式的元素/电荷账、13/13 试剂组成、结构校验 0 问题；反应/定量结果审计为 **0 条**（主实验台尚未接入阶段 2 计算，不虚构数值）。
+- 界面明确：账目通过只说明“登记组成/计量守恒”，不证明反应在给定条件下发生、产物正确或沉淀量正确；阶段 2 的每笔定量结果仍须逐项过同一审计器。
+- `validateRegistry` / `verify:data` 的库存断言更新为：12 元素、13 试剂、11 来源、24 物种/化学式、16 条未决追踪项；`browser-e2e` 与 `format-scope` 在本版已实际完成并标为 `handled`。
+
+### 7.3 验证范围（v0.6.0 实际执行）
+
+- `npm test`：全仓 Node 测试（原 13 领域 + 15 数据 + 阶段 0 21 项 + 实验台，具体以最终日志为准）。
+- `npm run verify:data`：更新后的库存与独立核验项全部通过；`npm run verify:feasibility` 重跑 88 项（npm 预编译浏览器件，资产未改；官方源码重建另见阶段 0 报告 §12）。
+- 新增 `web/scripts/verify-data-ui.mjs`（Playwright + 真实 Chromium）覆盖：根路径进入数据与来源、13 试剂逐项安全/来源/审计、常数主值与备选冲突、审计页、来源 11 条、16 条未决、Escape/遮罩/按钮关闭、关闭后主实验台无定量读数、移动端 390 px 可用性与无横向溢出、无外部请求/控制台错误；原始证据与截图在 `docs/evidence/stage1-data-ui-verification.json`、`stage1-data-ui-verify-2026-12-18.log`、`stage1-data-*.png`、`stage1-lab-entry.png`。
+- `format` / `format:check` 覆盖全部 `src/**/*.{ts,tsx,css}`、`tests/**/*.mjs`、`scripts/**/*.mjs` 与配置文件；改动包含历史文件格式统一，已在 `CHANGELOG`/本文件披露，不声称“只格式化本轮新增文件”；Markdown、vendor 与 evidence 不在范围。
+
+### 7.4 仍不在本版范围
+
+- 主实验台不显示 pH、物种浓度、沉淀量或气体量，也不把 PHREEQC 试件接入试剂操作；不计算温度依赖、任意浓度/压力、反应速率或真实实验标定。
+- 未把浏览器 WASM 替换成官方源码重建模块；未完成 `phreeqc.dat` 第三方汇编权逐项清权；未获教师/专业人员复核；IUPAC E16 一手原文与 OpenStax errata 仍待复核。全部开放项列在 `开发状态.md` 与界面“边界与未决”。

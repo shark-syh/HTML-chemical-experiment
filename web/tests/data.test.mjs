@@ -53,6 +53,7 @@ test('注册表整体通过校验器；各集合数量、顺序与 id 与阶段 
       'dickson-goyet-1991',
       'pubchem',
       'niosh-pocket-guide',
+      'echa-clp-inventory',
       'icsc',
       'moe-chemistry-curriculum-2020'
     ],
@@ -142,7 +143,7 @@ test('注册表整体通过校验器；各集合数量、顺序与 id 与阶段 
     )
     assert.equal(new Set(ids).size, ids.length, `${key} 清单中有重复 id`)
   }
-  assert.equal(registry.elements.length, 13)
+  assert.equal(registry.elements.length, 12)
   assert.equal(registry.benchmarks.length, 3)
 })
 
@@ -162,12 +163,11 @@ const EXPECTED_WEIGHTS = {
   Cu: 63.546,
   Ag: 107.87,
   S: 32.06,
-  Ba: 137.33,
-  Fe: 55.845
+  Ba: 137.33
 }
 
-test('13 种元素：采用 CIAAW 2024 简略原子量，Fe 仅为后续阶段登记、不进入现有试剂或物种', () => {
-  assert.equal(registry.elements.length, 13)
+test('12 种元素：采用 CIAAW 2024 简略原子量；铁未登记，任何含 Fe 的化学式都被拒绝', () => {
+  assert.equal(registry.elements.length, 12)
   for (const [symbol, weight] of Object.entries(EXPECTED_WEIGHTS)) {
     const element = registry.elements.find(item => item.symbol === symbol)
     assert.ok(element, `缺少元素 ${symbol}`)
@@ -180,12 +180,11 @@ test('13 种元素：采用 CIAAW 2024 简略原子量，Fe 仅为后续阶段�
     )
     assert.equal(elementWeights.get(symbol), weight)
   }
-  // Fe 是下一阶段（铁及其化合物/氧化还原）预留的元素；当前物种与试剂都不应含 Fe。
-  const ironUsers = [
-    ...registry.species.filter(species => species.composition.some(item => item.element === 'Fe')).map(s => s.id),
-    ...registry.reagents.filter(reagent => reagent.composition.some(item => item.element === 'Fe')).map(r => r.id)
-  ]
-  assert.deepEqual(ironUsers, [], '现有物种/试剂不应引用 Fe')
+  // 铁属于后续“铁及其化合物/氧化还原”范围；本版不保留未使用的 Fe 占位。
+  assert.equal(elementWeights.has('Fe'), false, 'elementWeights 不应包含 Fe')
+  const ironFormula = parseFormula('Fe')
+  assert.equal(ironFormula.ok, false, 'Fe 不应被化学式解析器接受')
+  assert.match(ironFormula.ok ? '' : ironFormula.error, /Fe/)
 })
 
 // ---------------------------------------------------------------------------
@@ -394,10 +393,17 @@ test('13 种试剂：条件范围、数据状态、安全摘要与引用完整�
       const source = byId(registry.sources, citation.sourceId)
       assert.ok(source, `${reagent.id} 安全引用未登记：${citation.sourceId}`)
       assert.ok(
-        ['pubchem', 'icsc', 'niosh-pocket-guide'].includes(source.id),
+        ['pubchem', 'icsc', 'niosh-pocket-guide', 'echa-clp-inventory'].includes(source.id),
         `${reagent.id} 安全引用来源异常：${source.id}`
       )
     }
+    // 2026-12-18 直接核对安全资料：每条都记录复核日期、覆盖范围与 ECHA 分类核对
+    assert.equal(reagent.safety.reviewedOn, '2026-12-18', `${reagent.id} 缺安全资料复核日期`)
+    assert.ok(reagent.safety.reviewScope.length >= 30, `${reagent.id} 缺安全直接核对范围`)
+    assert.ok(
+      reagent.safety.citations.some(c => c.sourceId === 'echa-clp-inventory'),
+      `${reagent.id} 应引用 ECHA C&L 分类核对`
+    )
     assert.ok(reagent.assumptions.length >= 4, `${reagent.id} 应写明适用条件与假设`)
     assert.ok(typeof reagent.note === 'string' && reagent.note.length >= 20, `${reagent.id} 缺说明`)
 
@@ -417,14 +423,31 @@ test('13 种试剂：条件范围、数据状态、安全摘要与引用完整�
       assert.equal(reagent.concentrationRange.max.unit, 'mol/L')
     }
   }
+  // 直接核对的覆盖与关键口径：11 张 ICSC（INCHEM 镜像）与 6 条 NPG，NaCl/H2O 无卡
+  assert.equal(registry.reagents.filter(r => r.safety.citations.some(c => c.sourceId === 'icsc')).length, 11)
+  assert.equal(
+    registry.reagents.filter(r => r.safety.citations.some(c => c.sourceId === 'niosh-pocket-guide')).length,
+    6
+  )
+  for (const id of ['nacl', 'h2o']) {
+    assert.ok(
+      !byId(registry.reagents, id).safety.citations.some(c => ['icsc', 'niosh-pocket-guide'].includes(c.sourceId)),
+      `${id} 不应声称有 ICSC 或 NPG 专页`
+    )
+  }
+  assert.match(byId(registry.reagents, 'hcl').safety.summary, /氯化氢气体卡/)
+  assert.match(byId(registry.reagents, 'cacl2').safety.summary, /严重皮肤灼伤和眼损伤/)
+  assert.match(byId(registry.reagents, 'agno3').safety.summary, /吞食有害/)
+  assert.doesNotMatch(byId(registry.reagents, 'agno3').safety.summary, /吞食有毒/)
+  assert.match(byId(registry.reagents, 'kcl').safety.summary, /心律失常/)
 })
 
 // ---------------------------------------------------------------------------
 // 来源与许可
 // ---------------------------------------------------------------------------
 
-test('来源登记：OpenStax 为非商业相同方式共享；ICSC 保守按 citation-only；政府来源为公共领域', () => {
-  assert.equal(registry.sources.length, 10)
+test('来源登记：OpenStax 为非商业相同方式共享；ICSC、ECHA 保守按 citation-only；政府来源为公共领域', () => {
+  assert.equal(registry.sources.length, 11)
   const expected = {
     'ciaaw-atomic-weights': 'citation-only',
     'openstax-chemistry-2e': 'noncommercial-sharealike',
@@ -435,6 +458,7 @@ test('来源登记：OpenStax 为非商业相同方式共享；ICSC 保守按 ci
     pubchem: 'public-domain',
     'niosh-pocket-guide': 'public-domain',
     icsc: 'citation-only',
+    'echa-clp-inventory': 'citation-only',
     'moe-chemistry-curriculum-2020': 'citation-only'
   }
   for (const source of registry.sources) {
@@ -452,6 +476,8 @@ test('来源登记：OpenStax 为非商业相同方式共享；ICSC 保守按 ci
   // ICSC 只在 PubChem 中见到 CC BY 4.0 标注、ILO 条款未能独立确认，因此不得按开放许可登记
   assert.match(byId(registry.sources, 'icsc').license.note, /CC BY 4\.0/)
   assert.match(byId(registry.sources, 'icsc').license.note, /citation-only|保守/)
+  assert.match(byId(registry.sources, 'icsc').notes, /INCHEM/)
+  assert.match(byId(registry.sources, 'echa-clp-inventory').license.note, /原始通知|卷宗/)
 })
 
 // ---------------------------------------------------------------------------

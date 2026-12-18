@@ -1,5 +1,5 @@
 
-> web@0.4.0 verify:feasibility
+> web@0.6.0 verify:feasibility
 > node scripts/verify-feasibility-browser.mjs
 
 浏览器：C:\Program Files\Google\Chrome\Application\chrome.exe
@@ -7,7 +7,7 @@
 Vite 预览就绪：http://127.0.0.1:4173/feasibility.html
 
 [桌面 1440×1000] 打开试件并等待真实计算…
-  页面就绪耗时（含导航与字体等待前）：约 873 ms
+  页面就绪耗时（含导航与字体等待前）：约 2764 ms
   [ok] 桌面页面状态为 done（真实 Worker 已完成全部计算，而非静态预填）
   [ok] 页面显示 3 / 3 组定量基准通过
   [ok] 三个基准卡片均标记通过
@@ -101,10 +101,10 @@ Vite 预览就绪：http://127.0.0.1:4173/feasibility.html
 [实验台回归] 打开 / 确认阶段 0 之前的实验台仍可用…
   [ok] 原有实验台 / 入口标题正确
   [ok] 原有实验台品牌、标题与实验台区域已渲染
-  [ok] 原有实验台主导航三项齐全
+  [ok] 原有实验台主导航四项齐全（含 v0.6.0 数据与来源入口）
   [ok] 原有实验台打开期间无 pageerror 或 console.error
   [ok] 原有实验台打开期间没有任何外部网络请求
 
 全部 88 项浏览器检查通过。
-已保存：C:\Users\hw\Desktop\化学\docs\evidence\feasibility-browser-verification.json
-已保存：C:\Users\hw\Desktop\化学\docs\evidence\feasibility-browser-evidence.json（29608 bytes）
+已保存：D:\chem-stage\release-0.6.0\docs\evidence\feasibility-browser-verification.json
+已保存：D:\chem-stage\release-0.6.0\docs\evidence\feasibility-browser-evidence.json（29615 bytes）

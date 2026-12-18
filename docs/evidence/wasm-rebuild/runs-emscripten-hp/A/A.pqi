@@ -1,0 +1,17 @@
+SOLUTION 1
+    temp 25
+    pH 7 charge
+    units mol/kgw
+    N(-3) 0.010
+    Cl 0.010
+SELECTED_OUTPUT 1
+    -high_precision true
+    -file selected.out
+    -simulation true
+    -state true
+    -pH true
+    -pe true
+    -water true
+    -totals N(-3) Cl
+    -molalities NH4+ NH3 H+ OH-
+END

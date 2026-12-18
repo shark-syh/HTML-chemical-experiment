@@ -1,0 +1,932 @@
+{
+  "schema": "emscripten-rebuild-vs-reference@1",
+  "generatedAt": "2026-12-18T05:07:48.646Z",
+  "rebuilt": {
+    "artifacts": [
+      {
+        "file": "D:/chem-stage/wasm-build-2026-12-18/dist/phreeqc-3.8.6.js",
+        "bytes": 85142,
+        "sha256": "FB67A707BC5109BC0409A4701540001AC3DBF20D01C96DFB02E7A20A83C116F9"
+      },
+      {
+        "file": "D:/chem-stage/wasm-build-2026-12-18/dist/phreeqc-3.8.6.wasm",
+        "bytes": 1999367,
+        "sha256": "15A9DCA391A8166050139A12704EA2A03DDEF60000F7F94A948F1A5A9B51A0A5"
+      }
+    ],
+    "toolchain": "Emscripten 7.0.5 (emcc commit 8a4769663e53a3b44b1da03809cb079b45e032a4), clang/wasm-ld from official wasm-binaries.zip 0c579737e35d4ae5609d3984dbda51ac113f7dff; Node.js v24.19.0",
+    "buildCommand": "em++ -O2 -std=c++11 -fexceptions -sNODERAWFS=1 -sENVIRONMENT=node -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=5242880 -sEXIT_RUNTIME=1 -I<src>/src -I<src>/src/phreeqcpp -I<src>/src/phreeqcpp/common -I<src>/src/phreeqcpp/PhreeqcKeywords -o dist/phreeqc-3.8.6.js @src-build/sources-3.8.6-em.rsp",
+    "source": "phreeqc-dev/iphreeqc tag v3.8.6 commit 47ce8e0adbad8f9dc67a9d977c339a611ba753eb (same tree as native 3.8.6 build)",
+    "database": "D:/chem-stage/native-cv-2026-12-18/database/phreeqc.dat sha256 59373961D648DFBF68A40744060C1D64F57ECBEC98F4F5FB89F3A1B4213CCD10",
+    "run": "node dist/phreeqc-3.8.6.js <input.pqi> <out> <phreeqc.dat>; inputs-hp exact stage-0 chemistry + SELECTED_OUTPUT -high_precision true; full outputs in runs-emscripten-hp/<A|B|C>/"
+  },
+  "benchmarks": [
+    {
+      "id": "acid-base",
+      "code": "A",
+      "inputFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/A/A.pqi",
+      "inputSha256": "70F440669C404F2FEA120490924859DB59576199863B1A38DE6A97E1188AAAF9",
+      "nativeHpInputSha256": "70F440669C404F2FEA120490924859DB59576199863B1A38DE6A97E1188AAAF9",
+      "selectedFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/A/selected.out",
+      "selectedSha256": "C9E11172C1E6F18F23A83D454C83D49732427C2BEDF49B2B9E5D52D16F3378C0",
+      "outputFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/A/A.out",
+      "outputSha256": "B66B11B025CBB5C2C9C174A496A9E5DC753F3D6A9537F55EA2016D9AA9AED19D",
+      "emscriptenRebuild": {
+        "ph": 5.666039682805,
+        "pe": 4,
+        "waterKg": 1,
+        "totals": {
+          "N(-3)": 0.01,
+          "Cl": 0.01
+        },
+        "molalities": {
+          "NH4+": 0.009997636335987,
+          "NH3": 0.000002363664013024,
+          "H+": 0.000002362245153177,
+          "OH-": 5.210551931307e-9
+        },
+        "saturationIndices": {},
+        "equilibriumPhases": {},
+        "gas": null
+      },
+      "comparisons_vs_npmPrebuiltWasm": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "npmPrebuiltWasm": 5.666039682804664,
+          "emscriptenRebuild": 5.666039682805,
+          "diff": 3.3573144264664734e-13,
+          "absDiff": 3.3573144264664734e-13,
+          "relDiff": 5.925328120548245e-14
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "npmPrebuiltWasm": 4,
+          "emscriptenRebuild": 4,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "npmPrebuiltWasm": 1,
+          "emscriptenRebuild": 1,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "N(-3)",
+          "column": "N(-3)",
+          "npmPrebuiltWasm": 0.01000000000000001,
+          "emscriptenRebuild": 0.01,
+          "diff": -1.0408340855860843e-17,
+          "absDiff": 1.0408340855860843e-17,
+          "relDiff": 1.040834085586083e-15
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "npmPrebuiltWasm": 0.010000000000000009,
+          "emscriptenRebuild": 0.01,
+          "diff": -8.673617379884035e-18,
+          "absDiff": 8.673617379884035e-18,
+          "relDiff": 8.673617379884028e-16
+        },
+        {
+          "group": "molality",
+          "key": "NH4+",
+          "column": "m_NH4+",
+          "npmPrebuiltWasm": 0.009997636335986987,
+          "emscriptenRebuild": 0.009997636335987,
+          "diff": 1.214306433183765e-17,
+          "absDiff": 1.214306433183765e-17,
+          "relDiff": 1.214593522283671e-15
+        },
+        {
+          "group": "molality",
+          "key": "NH3",
+          "column": "m_NH3",
+          "npmPrebuiltWasm": 0.0000023636640130239695,
+          "emscriptenRebuild": 0.000002363664013024,
+          "diff": 3.049318610115481e-20,
+          "absDiff": 3.049318610115481e-20,
+          "relDiff": 1.2900812439134761e-14
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "npmPrebuiltWasm": 0.000002362245153177312,
+          "emscriptenRebuild": 0.000002362245153177,
+          "diff": -3.1213164106320967e-19,
+          "absDiff": 3.1213164106320967e-19,
+          "relDiff": 1.3213346660628361e-13
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "npmPrebuiltWasm": 5.21055193130726e-9,
+          "emscriptenRebuild": 5.210551931307e-9,
+          "diff": -2.597347123416507e-22,
+          "absDiff": 2.597347123416507e-22,
+          "relDiff": 4.9847831048578884e-14
+        }
+      ],
+      "comparisons_vs_native386HP": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "native386HP": 5.666039682805,
+          "emscriptenRebuild": 5.666039682805,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "native386HP": 4,
+          "emscriptenRebuild": 4,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "native386HP": 1,
+          "emscriptenRebuild": 1,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "N(-3)",
+          "column": "N(-3)",
+          "native386HP": 0.01,
+          "emscriptenRebuild": 0.01,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "native386HP": 0.01,
+          "emscriptenRebuild": 0.01,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "NH4+",
+          "column": "m_NH4+",
+          "native386HP": 0.009997636335987,
+          "emscriptenRebuild": 0.009997636335987,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "NH3",
+          "column": "m_NH3",
+          "native386HP": 0.000002363664013024,
+          "emscriptenRebuild": 0.000002363664013024,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "native386HP": 0.000002362245153177,
+          "emscriptenRebuild": 0.000002362245153177,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "native386HP": 5.210551931307e-9,
+          "emscriptenRebuild": 5.210551931307e-9,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "acceptance": {
+        "phAbsDiff_vsNpm": 3.3573144264664734e-13,
+        "phAbsDiff_vsNative": 0,
+        "phToleranceAbs": 0.1,
+        "phPass": true,
+        "amountPass": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "precipitation",
+      "code": "B",
+      "inputFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/B/B.pqi",
+      "inputSha256": "128EB513796EA9183FFE094761120466EF9A701262A254D48C4FF01CB86BE8B1",
+      "nativeHpInputSha256": "128EB513796EA9183FFE094761120466EF9A701262A254D48C4FF01CB86BE8B1",
+      "selectedFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/B/selected.out",
+      "selectedSha256": "06DA4B5F6DFEDA4CF875BDF10B3D0E1CFDEFDC7B9C276BE364936C1F420D5C6D",
+      "outputFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/B/B.out",
+      "outputSha256": "C265835A1861FFFE7CFED0C69C7131F1A606CEF810A878E4571FEE00367EE505",
+      "emscriptenRebuild": {
+        "ph": 6.966661048122,
+        "pe": 10.92375387601,
+        "waterKg": 1.000000000257,
+        "totals": {
+          "Ba": 0.00001904564578311,
+          "S(6)": 0.0000190456457825,
+          "Na": 0.009999999997426,
+          "Cl": 0.009999999997426
+        },
+        "molalities": {
+          "Ba+2": 0.00001897400280987,
+          "SO4-2": 0.00001712068961461,
+          "BaSO4": 7.163861546456e-8,
+          "H+": 1.182532671356e-7,
+          "OH-": 1.041484557687e-7
+        },
+        "saturationIndices": {
+          "Barite": 0
+        },
+        "equilibriumPhases": {
+          "Barite": 0.004980954354214
+        },
+        "gas": null
+      },
+      "comparisons_vs_npmPrebuiltWasm": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "npmPrebuiltWasm": 6.966661048121973,
+          "emscriptenRebuild": 6.966661048122,
+          "diff": 2.6645352591003757e-14,
+          "absDiff": 2.6645352591003757e-14,
+          "relDiff": 3.824694844051102e-15
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "npmPrebuiltWasm": 10.923753876014231,
+          "emscriptenRebuild": 10.92375387601,
+          "diff": -4.231281991451397e-12,
+          "absDiff": 4.231281991451397e-12,
+          "relDiff": 3.8734688088700067e-13
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "npmPrebuiltWasm": 1.0000000002574116,
+          "emscriptenRebuild": 1.000000000257,
+          "diff": -4.1167069753100805e-13,
+          "absDiff": 4.1167069753100805e-13,
+          "relDiff": 4.116706974250392e-13
+        },
+        {
+          "group": "total",
+          "key": "Ba",
+          "column": "Ba",
+          "npmPrebuiltWasm": 0.000019045645783105703,
+          "emscriptenRebuild": 0.00001904564578311,
+          "diff": 4.296151108473811e-18,
+          "absDiff": 4.296151108473811e-18,
+          "relDiff": 2.2557130156671715e-13
+        },
+        {
+          "group": "total",
+          "key": "S(6)",
+          "column": "S(6)",
+          "npmPrebuiltWasm": 0.00001904564578250202,
+          "emscriptenRebuild": 0.0000190456457825,
+          "diff": -2.019326546254252e-18,
+          "absDiff": 2.019326546254252e-18,
+          "relDiff": 1.0602562755364727e-13
+        },
+        {
+          "group": "total",
+          "key": "Na",
+          "column": "Na",
+          "npmPrebuiltWasm": 0.009999999997425877,
+          "emscriptenRebuild": 0.009999999997426,
+          "diff": 1.231653667943533e-16,
+          "absDiff": 1.231653667943533e-16,
+          "relDiff": 1.2316536682605758e-14
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "npmPrebuiltWasm": 0.009999999997425846,
+          "emscriptenRebuild": 0.009999999997426,
+          "diff": 1.5439038936193583e-16,
+          "absDiff": 1.5439038936193583e-16,
+          "relDiff": 1.543903894016783e-14
+        },
+        {
+          "group": "molality",
+          "key": "Ba+2",
+          "column": "m_Ba+2",
+          "npmPrebuiltWasm": 0.000018974002809870756,
+          "emscriptenRebuild": 0.00001897400280987,
+          "diff": -7.555533889508359e-19,
+          "absDiff": 7.555533889508359e-19,
+          "relDiff": 3.982045309689624e-14
+        },
+        {
+          "group": "molality",
+          "key": "SO4-2",
+          "column": "m_SO4-2",
+          "npmPrebuiltWasm": 0.00001712068961460999,
+          "emscriptenRebuild": 0.00001712068961461,
+          "diff": 1.0164395367051604e-20,
+          "absDiff": 1.0164395367051604e-20,
+          "relDiff": 5.936907680621572e-16
+        },
+        {
+          "group": "molality",
+          "key": "BaSO4",
+          "column": "m_BaSO4",
+          "npmPrebuiltWasm": 7.163861546456181e-8,
+          "emscriptenRebuild": 7.163861546456e-8,
+          "diff": -1.8131799027162367e-21,
+          "absDiff": 1.8131799027162367e-21,
+          "relDiff": 2.531009136564316e-14
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "npmPrebuiltWasm": 1.1825326713563022e-7,
+          "emscriptenRebuild": 1.182532671356e-7,
+          "diff": -3.0215253415336995e-20,
+          "absDiff": 3.0215253415336995e-20,
+          "relDiff": 2.555130538649871e-13
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "npmPrebuiltWasm": 1.0414845576874849e-7,
+          "emscriptenRebuild": 1.041484557687e-7,
+          "diff": -4.8492636230308694e-20,
+          "absDiff": 4.8492636230308694e-20,
+          "relDiff": 4.656107080260688e-13
+        },
+        {
+          "group": "saturationIndex",
+          "key": "Barite",
+          "column": "si_Barite",
+          "npmPrebuiltWasm": 0,
+          "emscriptenRebuild": 0,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "equilibriumPhaseMol",
+          "key": "Barite",
+          "column": "Barite",
+          "npmPrebuiltWasm": 0.00498095435421363,
+          "emscriptenRebuild": 0.004980954354214,
+          "diff": 3.703634621210483e-16,
+          "absDiff": 3.703634621210483e-16,
+          "relDiff": 7.435592374134888e-14
+        }
+      ],
+      "comparisons_vs_native386HP": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "native386HP": 6.966661048108,
+          "emscriptenRebuild": 6.966661048122,
+          "diff": 1.4000356429733074e-11,
+          "absDiff": 1.4000356429733074e-11,
+          "relDiff": 2.0096221608966147e-12
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "native386HP": 10.92366708959,
+          "emscriptenRebuild": 10.92375387601,
+          "diff": 0.00008678642000070624,
+          "absDiff": 0.00008678642000070624,
+          "relDiff": 0.000007944806381312342
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "native386HP": 1.000000000257,
+          "emscriptenRebuild": 1.000000000257,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "Ba",
+          "column": "Ba",
+          "native386HP": 0.0000190456457831,
+          "emscriptenRebuild": 0.00001904564578311,
+          "diff": 9.998376909389761e-18,
+          "absDiff": 9.998376909389761e-18,
+          "relDiff": 5.249691726526669e-13
+        },
+        {
+          "group": "total",
+          "key": "S(6)",
+          "column": "S(6)",
+          "native386HP": 0.0000190456457825,
+          "emscriptenRebuild": 0.0000190456457825,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "Na",
+          "column": "Na",
+          "native386HP": 0.009999999997426,
+          "emscriptenRebuild": 0.009999999997426,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "native386HP": 0.009999999997426,
+          "emscriptenRebuild": 0.009999999997426,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "Ba+2",
+          "column": "m_Ba+2",
+          "native386HP": 0.00001897400280987,
+          "emscriptenRebuild": 0.00001897400280987,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "SO4-2",
+          "column": "m_SO4-2",
+          "native386HP": 0.00001712068961461,
+          "emscriptenRebuild": 0.00001712068961461,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "BaSO4",
+          "column": "m_BaSO4",
+          "native386HP": 7.163861546456e-8,
+          "emscriptenRebuild": 7.163861546456e-8,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "native386HP": 1.182532671394e-7,
+          "emscriptenRebuild": 1.182532671356e-7,
+          "diff": -3.800001559619605e-18,
+          "absDiff": 3.800001559619605e-18,
+          "relDiff": 3.213443189810616e-11
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "native386HP": 1.041484557654e-7,
+          "emscriptenRebuild": 1.041484557687e-7,
+          "diff": 3.3000006578333516e-18,
+          "absDiff": 3.3000006578333516e-18,
+          "relDiff": 3.1685545729710874e-11
+        },
+        {
+          "group": "saturationIndex",
+          "key": "Barite",
+          "column": "si_Barite",
+          "native386HP": 0,
+          "emscriptenRebuild": 0,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "equilibriumPhaseMol",
+          "key": "Barite",
+          "column": "Barite",
+          "native386HP": 0.004980954354214,
+          "emscriptenRebuild": 0.004980954354214,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "acceptance": {
+        "phAbsDiff_vsNpm": 2.6645352591003757e-14,
+        "phAbsDiff_vsNative": 1.4000356429733074e-11,
+        "phToleranceAbs": 0.1,
+        "phPass": true,
+        "amountKey": "Barite",
+        "amountRelDiff_vsNpm": 7.435592374134888e-14,
+        "amountRelDiff_vsNative": 0,
+        "amountToleranceRel": 0.05,
+        "amountPass": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "gas",
+      "code": "C",
+      "inputFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/C/C.pqi",
+      "inputSha256": "6FF5166BEFBE14110E34618D772E92EE130E98396FE7D1CD282988EE1EEF7C5E",
+      "nativeHpInputSha256": "6FF5166BEFBE14110E34618D772E92EE130E98396FE7D1CD282988EE1EEF7C5E",
+      "selectedFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/C/selected.out",
+      "selectedSha256": "3BE49193AECFF459D6578388C8E779D0A739317D94544F8A9C233F4D31E39E70",
+      "outputFile": "D:/chem-stage/wasm-build-2026-12-18/runs-emscripten-hp/C/C.out",
+      "outputSha256": "4CDC34306E955E87A855C8A847A2046A8ACEECD913F4C7BC2AA132A891A8C307",
+      "emscriptenRebuild": {
+        "ph": 3.832342378487,
+        "pe": 1.559963338287,
+        "waterKg": 1.00000161255,
+        "totals": {
+          "C(4)": 0.04481401750798,
+          "Na": 0.09999983874524,
+          "Cl": 0.09999983874524
+        },
+        "molalities": {
+          "CO2": 0.04455881011207,
+          "HCO3-": 0.0001728846386838,
+          "CO3-2": 1.126027718652e-10,
+          "H+": 0.0001782575113689,
+          "OH-": 9.000405405628e-11
+        },
+        "saturationIndices": {
+          "CO2(g)": 0.123918892046
+        },
+        "equilibriumPhases": {},
+        "gas": {
+          "co2Mol": 0.05518591022723,
+          "pressureAtm": 1.340129904119,
+          "volumeL": 1
+        }
+      },
+      "comparisons_vs_npmPrebuiltWasm": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "npmPrebuiltWasm": 3.8323423715990566,
+          "emscriptenRebuild": 3.832342378487,
+          "diff": 6.887943548861131e-9,
+          "absDiff": 6.887943548861131e-9,
+          "relDiff": 1.7973194670462376e-9
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "npmPrebuiltWasm": 1.621789045903676,
+          "emscriptenRebuild": 1.559963338287,
+          "diff": -0.06182570761667594,
+          "absDiff": 0.06182570761667594,
+          "relDiff": 0.03812191713394271
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "npmPrebuiltWasm": 1.0000016125501825,
+          "emscriptenRebuild": 1.00000161255,
+          "diff": -1.8252066524837574e-13,
+          "absDiff": 1.8252066524837574e-13,
+          "relDiff": 1.825203709251183e-13
+        },
+        {
+          "group": "total",
+          "key": "C(4)",
+          "column": "C(4)",
+          "npmPrebuiltWasm": 0.044814018913876257,
+          "emscriptenRebuild": 0.04481401750798,
+          "diff": -1.4058962535812292e-9,
+          "absDiff": 1.4058962535812292e-9,
+          "relDiff": 3.137179587224894e-8
+        },
+        {
+          "group": "total",
+          "key": "Na",
+          "column": "Na",
+          "npmPrebuiltWasm": 0.09999983873791572,
+          "emscriptenRebuild": 0.09999983874524,
+          "diff": 7.324280071330236e-12,
+          "absDiff": 7.324280071330236e-12,
+          "relDiff": 7.324291882635984e-11
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "npmPrebuiltWasm": 0.09999983873775257,
+          "emscriptenRebuild": 0.09999983874524,
+          "diff": 7.487427344798903e-12,
+          "absDiff": 7.487427344798903e-12,
+          "relDiff": 7.487439419211984e-11
+        },
+        {
+          "group": "molality",
+          "key": "CO2",
+          "column": "m_CO2",
+          "npmPrebuiltWasm": 0.044558811511677586,
+          "emscriptenRebuild": 0.04455881011207,
+          "diff": -1.3996075826083754e-9,
+          "absDiff": 1.3996075826083754e-9,
+          "relDiff": 3.1410343658775065e-8
+        },
+        {
+          "group": "molality",
+          "key": "HCO3-",
+          "column": "m_HCO3-",
+          "npmPrebuiltWasm": 0.00017288464026090361,
+          "emscriptenRebuild": 0.0001728846386838,
+          "diff": -1.5771036278137973e-12,
+          "absDiff": 1.5771036278137973e-12,
+          "relDiff": 9.122288859402196e-9
+        },
+        {
+          "group": "molality",
+          "key": "CO3-2",
+          "column": "m_CO3-2",
+          "npmPrebuiltWasm": 1.126027703986553e-10,
+          "emscriptenRebuild": 1.126027718652e-10,
+          "diff": 1.466544697147062e-18,
+          "absDiff": 1.466544697147062e-18,
+          "relDiff": 1.3024055198242043e-8
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "npmPrebuiltWasm": 0.00017825751420562805,
+          "emscriptenRebuild": 0.0001782575113689,
+          "diff": -2.8367280583991433e-12,
+          "absDiff": 2.8367280583991433e-12,
+          "relDiff": 1.5913652061403987e-8
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "npmPrebuiltWasm": 9.000405217312421e-11,
+          "emscriptenRebuild": 9.000405405628e-11,
+          "diff": 1.883155789472437e-18,
+          "absDiff": 1.883155789472437e-18,
+          "relDiff": 2.092301117565415e-8
+        },
+        {
+          "group": "saturationIndex",
+          "key": "CO2(g)",
+          "column": "si_CO2(g)",
+          "npmPrebuiltWasm": 0.12391890218222201,
+          "emscriptenRebuild": 0.123918892046,
+          "diff": -1.0136222014511809e-8,
+          "absDiff": 1.0136222014511809e-8,
+          "relDiff": 8.17972225061077e-8
+        },
+        {
+          "group": "gas",
+          "key": "co2Mol",
+          "column": "g_CO2(g)",
+          "npmPrebuiltWasm": 0.055185909739518785,
+          "emscriptenRebuild": 0.05518591022723,
+          "diff": 4.877112186330024e-10,
+          "absDiff": 4.877112186330024e-10,
+          "relDiff": 8.837604035795228e-9
+        },
+        {
+          "group": "gas",
+          "key": "pressureAtm",
+          "column": "pressure",
+          "npmPrebuiltWasm": 1.3401270248517982,
+          "emscriptenRebuild": 1.340129904119,
+          "diff": 0.0000028792672017718957,
+          "absDiff": 0.0000028792672017718957,
+          "relDiff": 0.0000021485032003517038
+        },
+        {
+          "group": "gas",
+          "key": "volumeL",
+          "column": "volume",
+          "npmPrebuiltWasm": 1,
+          "emscriptenRebuild": 1,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "comparisons_vs_native386HP": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "native386HP": 3.832342378487,
+          "emscriptenRebuild": 3.832342378487,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "native386HP": 1.560680941269,
+          "emscriptenRebuild": 1.559963338287,
+          "diff": -0.0007176029819999652,
+          "absDiff": 0.0007176029819999652,
+          "relDiff": 0.0004598012079371441
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "native386HP": 1.00000161255,
+          "emscriptenRebuild": 1.00000161255,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "C(4)",
+          "column": "C(4)",
+          "native386HP": 0.04481401750798,
+          "emscriptenRebuild": 0.04481401750798,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "Na",
+          "column": "Na",
+          "native386HP": 0.09999983874524,
+          "emscriptenRebuild": 0.09999983874524,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "native386HP": 0.09999983874524,
+          "emscriptenRebuild": 0.09999983874524,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "CO2",
+          "column": "m_CO2",
+          "native386HP": 0.04455881011207,
+          "emscriptenRebuild": 0.04455881011207,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "HCO3-",
+          "column": "m_HCO3-",
+          "native386HP": 0.0001728846386838,
+          "emscriptenRebuild": 0.0001728846386838,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "CO3-2",
+          "column": "m_CO3-2",
+          "native386HP": 1.126027718652e-10,
+          "emscriptenRebuild": 1.126027718652e-10,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "native386HP": 0.0001782575113689,
+          "emscriptenRebuild": 0.0001782575113689,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "native386HP": 9.000405405628e-11,
+          "emscriptenRebuild": 9.000405405628e-11,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "saturationIndex",
+          "key": "CO2(g)",
+          "column": "si_CO2(g)",
+          "native386HP": 0.123918892046,
+          "emscriptenRebuild": 0.123918892046,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "gas",
+          "key": "co2Mol",
+          "column": "g_CO2(g)",
+          "native386HP": 0.05518591022723,
+          "emscriptenRebuild": 0.05518591022723,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "gas",
+          "key": "pressureAtm",
+          "column": "pressure",
+          "native386HP": 1.340129904119,
+          "emscriptenRebuild": 1.340129904119,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "gas",
+          "key": "volumeL",
+          "column": "volume",
+          "native386HP": 1,
+          "emscriptenRebuild": 1,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "acceptance": {
+        "phAbsDiff_vsNpm": 6.887943548861131e-9,
+        "phAbsDiff_vsNative": 0,
+        "phToleranceAbs": 0.1,
+        "phPass": true,
+        "amountKey": "co2Mol",
+        "amountRelDiff_vsNpm": 8.837604035795228e-9,
+        "amountRelDiff_vsNative": 0,
+        "amountToleranceRel": 0.05,
+        "amountPass": true,
+        "pass": true
+      }
+    }
+  ],
+  "allWithinStage0Tolerance": true
+}

@@ -12,8 +12,10 @@
  *   衡算，不是平衡物种分布；H2SO4 的第二步完全电离仅为记账，已在假设中披露。
  * - 浓度以体积摩尔浓度（mol/L）标定：0.001–1 mol/L，默认 0.1 mol/L。现有
  *   phenomena.ts 的定性规则更窄，只在原液 0.08–0.12 mol/L 时给出结果。
- * - 安全摘要来自 PubChem GHS 汇总（并尽量以 ICSC 交叉核对），中文为改写，
- *   针对纯物质/浓品/粉尘的危害要点与相应操作提示，不是“绝对安全”的保证。
+ * - 安全摘要以 PubChem GHS 汇总为底稿，并于 2026-12-18 直接核对 INCHEM 的
+ *   ICSC 全文、NIOSH Pocket Guide 原条目与 ECHA 自有 API 的分类数据；中文为
+ *   教学改写，不是官方译文。针对纯物质/浓品/粉尘或高浓度档的危害要点与相应
+ *   操作提示，不等于 0.001–1 mol/L 稀溶液具有同等 CLP/GHS 分类，也不保证安全。
  */
 
 import type { Analyte, ElementAmount, ReagentRecord, SafetyInfo } from '../contracts.ts'
@@ -58,13 +60,18 @@ const SOLVENT_ASSUMPTIONS: readonly string[] = [
   '本记录不声明与任何试剂混合后的反应或现象；phenomena.ts 用“加水”操作表示稀释，不把 h2o 当作反应试剂。'
 ]
 
-/** 安全输入：摘要 + 注意事项 + PubChem CID；有 ICSC 卡号时补上交叉核对引用。 */
+/** 安全资料直接核对日期；仅表示本轮对公开官方/官方镜像材料的复核，不是教师或机构审核。 */
+const SAFETY_REVIEWED_ON = '2026-12-18'
+
+/** 安全输入：摘要 + 注意事项 + 来源定位 + 直接核对范围。 */
 interface SafetyInput {
   readonly summary: string
   readonly precautions: readonly string[]
   readonly cid: string
   readonly cidName: string
   readonly icsc?: { readonly card: string; readonly name: string }
+  readonly niosh?: { readonly entry: string; readonly name: string; readonly note?: string }
+  readonly reviewScope: string
 }
 
 function buildSafety(input: SafetyInput): SafetyInfo {
@@ -73,21 +80,37 @@ function buildSafety(input: SafetyInput): SafetyInfo {
       'pubchem',
       `CID ${input.cid} — ${input.cidName}；GHS 分类汇总与安全要点（docs/evidence/ghs-summary-2026-12-17.json）`,
       '安全信息依据'
+    ),
+    cite(
+      'echa-clp-inventory',
+      '13 种试剂的协调分类与业界通报聚合（非逐份原始通知）；见 docs/evidence/safety-direct-audit-2026-12-18.md §4',
+      '安全分类差异核对'
     )
   ]
   if (input.icsc) {
     citations.push(
       cite(
         'icsc',
-        `ICSC ${input.icsc.card} — ${input.icsc.name}；GHS 危害要点交叉核对（卡号经 PubChem LicenseNote 核对，未逐字抄录）`,
-        '安全信息交叉核对'
+        `ICSC ${input.icsc.card} — ${input.icsc.name}；INCHEM 镜像全文逐字核对（ILO 官网直连 403；见安全直核证据 §2）`,
+        '安全信息直接核对'
+      )
+    )
+  }
+  if (input.niosh) {
+    citations.push(
+      cite(
+        'niosh-pocket-guide',
+        `NPG ${input.niosh.entry} — ${input.niosh.name}${input.niosh.note ? `；${input.niosh.note}` : ''}（cdc.gov 原条目直连核对，2026-12-18）`,
+        '安全信息直接核对'
       )
     )
   }
   return {
     summary: input.summary,
     precautions: input.precautions,
-    citations
+    citations,
+    reviewedOn: SAFETY_REVIEWED_ON,
+    reviewScope: input.reviewScope
   }
 }
 
@@ -150,9 +173,12 @@ export const reagents: readonly ReagentRecord[] = [
     safety: {
       cid: '313',
       cidName: 'hydrochloric acid',
-      icsc: { card: '0163', name: 'hydrochloric acid' },
+      icsc: { card: '0163', name: 'HYDROGEN CHLORIDE（气体，UN 1050）' },
+      niosh: { entry: '0332', name: 'Hydrogen chloride', note: '页面明确覆盖溶液；IDLH 50 ppm、REL C 5 ppm' },
+      reviewScope:
+        '直接核对 ICSC 0163 全文（氢氯化物气体卡，不是盐酸溶液专卡；溶液见卡脚注 UN 1789）、NIOSH NPG 0332（含溶液条目）与 ECHA API 分类。酸雾/水溶液操作提示为教学改写。',
       summary:
-        '盐酸是氯化氢的水溶液，强酸性、具腐蚀性；浓盐酸或酸雾可造成严重皮肤灼伤、眼损伤并刺激呼吸道。本实验台仅使用 0.001–1 mol/L 的稀溶液，1 mol/L 仍具明显刺激性和腐蚀性。',
+        '盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。',
       precautions: [
         '避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。',
         '配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。',
@@ -174,8 +200,11 @@ export const reagents: readonly ReagentRecord[] = [
       cid: '14798',
       cidName: 'sodium hydroxide',
       icsc: { card: '0360', name: 'sodium hydroxide' },
+      niosh: { entry: '0565', name: 'Sodium hydroxide', note: 'IDLH 10 mg/m³、REL C 2 mg/m³' },
+      reviewScope:
+        '直接核对 ICSC 0360 全文、NIOSH NPG 0565 与 ECHA API 分类；1 mol/L 约 4%，按 EU CLP 浓度档属 Skin Corr. 1B；TLV 2 mg/m³（ceiling）为 ICSC 所载。',
       summary:
-        '强碱，腐蚀性强；固体、粉尘或较浓溶液可致严重皮肤灼伤和眼损伤。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L 溶液仍具腐蚀性。',
+        '强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。',
       precautions: [
         '称量时防粉尘，戴护目镜与防化手套。',
         '溶解或稀释时缓慢加入水中并搅拌（放热）。',
@@ -199,9 +228,12 @@ export const reagents: readonly ReagentRecord[] = [
     safety: {
       cid: '1118',
       cidName: 'sulfuric acid',
-      icsc: { card: '0362', name: 'sulfuric acid' },
+      icsc: { card: '0362', name: 'SULFURIC ACID（>51% 浓硫酸档）' },
+      niosh: { entry: '0577', name: 'Sulfuric acid', note: 'IDLH 15 mg/m³、REL TWA 1 mg/m³；遇水剧烈反应' },
+      reviewScope:
+        '直接核对 ICSC 0362 全文（浓硫酸 >51% 档）、NIOSH NPG 0577 与 ECHA API 分类；1 mol/L 约 9.8%，按 CLP 属 5–15% 刺激档而非腐蚀档（密度取 1.0 的数量级估算）。',
       summary:
-        '强酸、强腐蚀性，可致严重皮肤灼伤和眼损伤；浓硫酸还有强氧化性和脱水性，稀释时显著放热。本实验台仅使用 0.001–1 mol/L 的稀硫酸。',
+        '硫酸是强酸。ICSC 0362 为 >51% 浓硫酸卡：可致严重皮肤灼伤和眼损伤、吸入致命、可能腐蚀金属，稀释显著放热。本实验台仅用 0.001–1 mol/L 稀硫酸；1 mol/L（约 9.8%）按 CLP 属刺激档而非腐蚀档，仍须避免接触和吸入。',
       precautions: [
         '配制时必须把酸缓慢加入水中并搅拌，切勿将水倒入浓硫酸。',
         '戴护目镜与防化手套，避免接触眼和皮肤。',
@@ -222,9 +254,11 @@ export const reagents: readonly ReagentRecord[] = [
     safety: {
       cid: '24462',
       cidName: 'copper(II) sulfate',
-      icsc: { card: '0751', name: 'copper(II) sulfate' },
+      icsc: { card: '0751', name: 'COPPER SULFATE (anhydrous)' },
+      reviewScope:
+        '直接核对 ICSC 0751 全文（无水的白色吸湿晶体；蓝色为五水合物/水溶液特征）、ECHA API 分类；无 NPG 条目。TLV 0.2 mg/m³（以 Cu 烟计）/1 mg/m³（粉尘、雾）。',
       summary:
-        '硫酸铜的水溶液呈蓝色；吞食有害，可刺激皮肤和眼，铜离子对水生生物毒性极高。本实验台使用 0.001–1 mol/L 的水溶液。',
+        'ICSC 0751 为无水硫酸铜（白色吸湿晶体）：吞食有害，可刺激皮肤和眼，对水生生物毒性极高；蓝色是五水合物或水溶液的特征。本实验台使用其 0.001–1 mol/L 水溶液。',
       precautions: ['避免粉尘或溶液入眼、入口或长时间接触皮肤。', '含铜废液单独收集，不得直排下水。', '实验后洗手。']
     }
   }),
@@ -241,8 +275,10 @@ export const reagents: readonly ReagentRecord[] = [
     safety: {
       cid: '5234',
       cidName: 'sodium chloride',
+      reviewScope:
+        '无 ICSC 卡、无 NPG 条目；核对 ECHA API（无协调分类，业界通报 89.21% 未分类）；安全要点依据 PubChem GHS 汇总。生理盐水/食盐用途不等于实验室化学品可食用。',
       summary:
-        '氯化钠是食盐的主要成分；PubChem 汇总的 GHS 通报为低危险或仅有眼刺激分类，稀水溶液刺激性低。实验室溶液仍不可饮用，也不代表“绝对安全”。',
+        '氯化钠是食盐的主要成分；无 ICSC 卡与 NPG 条目。ECHA 无协调分类，约 89% 业界通报为未分类；PubChem 汇总以低危险或眼刺激为主。实验室溶液仍不可饮用，也不代表“绝对安全”。',
       precautions: ['避免入眼；实验后洗手。', '不饮用实验用水溶液，不把实验室试剂当作食品或药品。']
     }
   }),
@@ -260,8 +296,10 @@ export const reagents: readonly ReagentRecord[] = [
       cid: '10340',
       cidName: 'sodium carbonate',
       icsc: { card: '1135', name: 'sodium carbonate' },
+      reviewScope:
+        '直接核对 ICSC 1135 全文与 ECHA API 分类（GHS 仅 Eye Irrit. 2，无 OEL）；无 NPG 条目。胃肠道刺激为健康效应描述，不是额外 GHS 分类。',
       summary:
-        '碳酸钠（纯碱）的水溶液呈碱性，粉尘或溶液可刺激眼和皮肤，误食可致胃肠道刺激。本实验台使用 0.001–1 mol/L 的水溶液。',
+        '碳酸钠（纯碱）水溶液呈碱性；ICSC 1135 的 GHS 分类为严重眼刺激（Eye Irrit. 2），无职业接触限值。粉尘或溶液可刺激眼和皮肤，误食可致胃肠道刺激；与酸混合放出二氧化碳，须防喷溅。',
       precautions: [
         '称量时防粉尘，戴护目镜；溅入眼用大量清水冲洗。',
         '与酸混合会放出二氧化碳，注意通风并防止喷溅。',
@@ -280,8 +318,10 @@ export const reagents: readonly ReagentRecord[] = [
     safety: {
       cid: '962',
       cidName: 'water',
+      reviewScope:
+        '无 ICSC 卡、无 NPG 条目；核对 ECHA API（无协调分类，业界通报 99.59% 未分类）；安全要点依据 PubChem 与常规实验室用水注意事项。',
       summary:
-        '蒸馏水本身无毒、无腐蚀性，PubChem 未列 GHS 危险分类。本实验台只把它作为溶剂与稀释用水；实验室用水不可饮用。',
+        '蒸馏水本身无毒、无腐蚀性；无 ICSC 卡与 NPG 条目，ECHA 无协调分类、PubChem 未列 GHS 危险分类。本实验台只把它作为溶剂与稀释用水；实验室用水不可饮用。',
       precautions: ['不饮用实验用水；避免与未知试剂混装。', '注意热水与玻璃器皿的常规安全；洒落及时擦干以防滑倒。']
     }
   }),
@@ -299,8 +339,11 @@ export const reagents: readonly ReagentRecord[] = [
       cid: '14797',
       cidName: 'potassium hydroxide',
       icsc: { card: '0357', name: 'potassium hydroxide' },
+      niosh: { entry: '0523', name: 'Potassium hydroxide', note: 'IDLH N.D.、REL C 2 mg/m³' },
+      reviewScope:
+        '直接核对 ICSC 0357 全文、NIOSH NPG 0523 与 ECHA API 分类；1 mol/L 约 5.6%，按 EU CLP 浓度档属 Skin Corr. 1A；TLV 2 mg/m³（ceiling）为 ICSC 所载。',
       summary:
-        '强碱，腐蚀性强；可致严重皮肤灼伤和眼损伤，吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L 溶液仍具腐蚀性。',
+        '强碱，腐蚀性强；ICSC 0357 显示可致严重皮肤灼伤和眼损伤、吞食有害并可能刺激呼吸道。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 5.6%）仍属 CLP Skin Corr. 1A。',
       precautions: [
         '称量时防粉尘，戴护目镜与防化手套。',
         '溶解或稀释时缓慢加入水中并搅拌（放热）。',
@@ -321,8 +364,11 @@ export const reagents: readonly ReagentRecord[] = [
     safety: {
       cid: '5284359',
       cidName: 'calcium chloride',
-      icsc: { card: '1184', name: 'calcium chloride' },
-      summary: '氯化钙可致眼刺激，吞食有害；溶解或稀释时可能放热。本实验台使用 0.001–1 mol/L 的水溶液。',
+      icsc: { card: '1184', name: 'CALCIUM CHLORIDE (anhydrous)' },
+      reviewScope:
+        '直接核对 ICSC 1184 全文（无水物；UN GHS 严重皮肤灼伤/眼损伤/呼吸道刺激/吞食可能有害）与 ECHA CLP 协调分类（仅 Eye Irrit. 2, H319）；两套口径并列保留，未用较轻的 CLP 分类覆盖 ICSC。采购形态（无水/水合）未确认。',
+      summary:
+        'ICSC 1184 为无水氯化钙（UN GHS）：造成严重皮肤灼伤和眼损伤、可能引起呼吸道刺激、吞食可能有害；ECHA CLP 协调分类仅为 Eye Irrit. 2（H319），两套口径并存。本实验台使用 0.001–1 mol/L 水溶液；称量、配制仍需护目镜并防粉尘，溶解可能放热。',
       precautions: ['称量防粉尘入眼，戴护目镜；配制时缓慢加入水中并搅拌。', '避免误食；实验后洗手。']
     }
   }),
@@ -340,8 +386,11 @@ export const reagents: readonly ReagentRecord[] = [
       cid: '176',
       cidName: 'acetic acid',
       icsc: { card: '0363', name: 'acetic acid' },
+      niosh: { entry: '0002', name: 'Acetic acid', note: 'IDLH 50 ppm、REL TWA 10 ppm / ST 15 ppm' },
+      reviewScope:
+        '直接核对 ICSC 0363 全文（冰乙酸/高浓度档，UN 2789 指 ≥80%）、NIOSH NPG 0002 与 ECHA API 分类；1 mol/L 约 6%，按 CLP 未达 10–25% 刺激档，但仍有酸味刺激；冰乙酸易燃+腐蚀。',
       summary:
-        '乙酸（醋酸）是弱酸；冰乙酸易燃，可致严重皮肤灼伤和眼损伤，稀溶液仍有刺激性酸味，可刺激眼和呼吸道。本实验台使用 0.001–1 mol/L 的水溶液，不涉及冰乙酸。',
+        '乙酸（醋酸）是弱酸。ICSC 0363 对应冰乙酸/高浓度档：易燃、可致严重皮肤灼伤和眼损伤；稀溶液仍有刺激性酸味，可刺激眼和呼吸道。本实验台仅使用 0.001–1 mol/L 水溶液（1 mol/L 约 6%），不涉及冰乙酸。',
       precautions: [
         '在通风处使用，避免吸入蒸气或酸味；戴护目镜与手套。',
         '浓乙酸远离火源与热源；本实验台不涉及浓乙酸。',
@@ -363,8 +412,10 @@ export const reagents: readonly ReagentRecord[] = [
       cid: '516892',
       cidName: 'sodium bicarbonate',
       icsc: { card: '1044', name: 'sodium bicarbonate' },
+      reviewScope:
+        '直接核对 ICSC 1044 全文（明确未按 GHS 分类；>50 °C 分解）与 ECHA API（无协调分类）；无 NPG 条目。水溶液弱碱性、低刺激为常规性质描述。',
       summary:
-        '碳酸氢钠（小苏打）未列入 PubChem 汇总的 GHS 危险分类，水溶液呈弱碱性、刺激性低。与酸反应会放出二氧化碳，须防止喷溅。',
+        '碳酸氢钠（小苏打）：ICSC 1044 明确未按 GHS 分类，ECHA 无协调分类，PubChem 未列入 GHS 危险分类；水溶液呈弱碱性、刺激性低，>50 °C 可分解。与酸反应放出二氧化碳，须防止喷溅。',
       precautions: [
         '避免粉尘入眼或吸入；实验后洗手。',
         '与酸混合时缓慢加入并保持容器敞开，防止气体喷溅。',
@@ -386,8 +437,10 @@ export const reagents: readonly ReagentRecord[] = [
       cid: '4873',
       cidName: 'potassium chloride',
       icsc: { card: '1450', name: 'potassium chloride' },
+      reviewScope:
+        '直接核对 ICSC 1450 全文（2003 年旧卡，GHS 栏空白；正文称刺激眼和呼吸道，大量摄入可影响心血管系统并导致心律失常）与 ECHA API（无协调分类，93.27% 业界通报未分类）；无 NPG 条目。',
       summary:
-        '氯化钾未列入 PubChem 汇总的 GHS 危险分类，属低危险；粉尘可轻度刺激眼，大量误服可影响电解质平衡。本实验台使用 0.001–1 mol/L 的水溶液。',
+        '氯化钾：ICSC 1450（2003 旧卡）GHS 栏未列分类；正文称粉尘可刺激眼和呼吸道，大量摄入可影响心血管系统并导致心律失常。ECHA 无协调分类，多数业界通报未分类。本实验台使用 0.001–1 mol/L 水溶液，仍不可食用或替代补剂。',
       precautions: ['避免粉尘或溶液入眼；实验后洗手。', '不把实验室盐当作食品、肥料或补剂。']
     }
   }),
@@ -405,8 +458,15 @@ export const reagents: readonly ReagentRecord[] = [
       cid: '24470',
       cidName: 'silver nitrate',
       icsc: { card: '1116', name: 'silver nitrate' },
+      niosh: {
+        entry: '0557',
+        name: 'Silver (metal dust and soluble compounds, as Ag)',
+        note: '银的可溶化合物通用条目，非 AgNO3 专页；IDLH 10 mg/m³ as Ag、REL TWA 0.01 mg/m³'
+      },
+      reviewScope:
+        '直接核对 ICSC 1116 全文（Harmful if swallowed）、NIOSH NPG 0557（银的可溶化合物通用条目，非 AgNO3 专页）与 ECHA API 分类（协调分类未列急性经口，少量业界通报含 H302）；见光变灰与银染色为操作提示。',
       summary:
-        '硝酸银是强氧化剂（可助燃）、具腐蚀性，可致严重眼损伤和皮肤灼伤，吞食有毒；对水生生物毒性极高。见光或接触皮肤可析出银而染黑。本实验台使用 0.001–1 mol/L 的水溶液。',
+        'ICSC 1116 为硝酸银：强氧化剂（可助燃）、具腐蚀性，可致严重眼损伤和皮肤灼伤，吞食有害（Harmful if swallowed）；对水生生物毒性极高。ECHA 协调分类未列急性经口，但部分业界通报含 H302。见光变灰、接触皮肤或衣物染黑属操作提示。',
       precautions: [
         '避光保存，远离可燃物和还原性物质；戴护目镜与手套。',
         '避免接触皮肤、眼和误食；含银废液回收，不得直排下水。',

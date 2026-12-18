@@ -1,180 +1,583 @@
 @media (pointer: coarse) {
-  .drag-desktop { display: none; }
+  .drag-desktop {
+    display: none;
+  }
 }
 @media (pointer: fine) {
-  .drag-touch { display: none; }
+  .drag-touch {
+    display: none;
+  }
 }
 @media (max-height: 760px) {
-  .top,.bench-header { height: 56px; }
-  .inspector h2 { min-height: 53px; }
-  .reading { min-height: 38px; }
-  .model { margin: 9px 0 14px; }
-  .contents { padding-block: 14px; }
-  .contents h3 { margin-bottom: 4px; }
-  .resource { min-height: 60px; padding-block: 6px; }
-  .shelf-tabs { margin-bottom: 12px; height: 48px; }
-  .tools { margin-top: 3px; }
-  .tools button { height: 46px; }
-  .fields { margin-top: 12px; }
-  .shelf-foot { padding-block: 9px; }
+  .top,
+  .bench-header {
+    height: 56px;
+  }
+  .inspector h2 {
+    min-height: 53px;
+  }
+  .reading {
+    min-height: 38px;
+  }
+  .model {
+    margin: 9px 0 14px;
+  }
+  .contents {
+    padding-block: 14px;
+  }
+  .contents h3 {
+    margin-bottom: 4px;
+  }
+  .resource {
+    min-height: 60px;
+    padding-block: 6px;
+  }
+  .shelf-tabs {
+    margin-bottom: 12px;
+    height: 48px;
+  }
+  .tools {
+    margin-top: 3px;
+  }
+  .tools button {
+    height: 46px;
+  }
+  .fields {
+    margin-top: 12px;
+  }
+  .shelf-foot {
+    padding-block: 9px;
+  }
 }
 @media (max-width: 1300px) {
-  .fields { gap: 10px; }
-  .picker small { display: none; }
-  .number button { width: 24px; }
-  .number span { margin-right: 0; }
-  .run { padding: 0 12px; min-width: 104px; }
-  .resource { gap: 10px; }
+  .fields {
+    gap: 10px;
+  }
+  .picker small {
+    display: none;
+  }
+  .number button {
+    width: 24px;
+  }
+  .number span {
+    margin-right: 0;
+  }
+  .run {
+    padding: 0 12px;
+    min-width: 104px;
+  }
+  .resource {
+    gap: 10px;
+  }
 }
 @media (min-width: 1021px) and (max-width: 1180px) {
-  .app { --shelf: 209px; --inspector: 242px; --pad: 14px; }
-  .shelf { padding-inline: 9px; }
-  .filters button { padding: 0 7px; }
-  .fields { gap: 7px; }
-  .picker { gap: 5px; padding-inline: 6px; font-size: 13px; }
-  .field.choose { flex: .98; }
-  .run { font-size: 13px; padding: 0 9px; min-width: 98px; }
-  .reading { font-size: 13px; }
-  .reading span { font-size: 20px; }
-  .model { padding-inline: 6px; gap: 4px; }
-  .added div { gap: 5px; }
-  .formula { display: none; }
-  .number button { width: 21px; }
-  .number input { font-size: 14px; }
+  .app {
+    --shelf: 209px;
+    --inspector: 242px;
+    --pad: 14px;
+  }
+  .shelf {
+    padding-inline: 9px;
+  }
+  .filters button {
+    padding: 0 7px;
+  }
+  .fields {
+    gap: 7px;
+  }
+  .picker {
+    gap: 5px;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .field.choose {
+    flex: 0.98;
+  }
+  .run {
+    font-size: 13px;
+    padding: 0 9px;
+    min-width: 98px;
+  }
+  .reading {
+    font-size: 13px;
+  }
+  .reading span {
+    font-size: 20px;
+  }
+  .model {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .added div {
+    gap: 5px;
+  }
+  .formula {
+    display: none;
+  }
+  .number button {
+    width: 21px;
+  }
+  .number input {
+    font-size: 14px;
+  }
 }
 @media (max-height: 820px) {
-  .inspector h2 { min-height: 46px; }
-  .reading { min-height: 35px; }
-  .contents,.phenomena-panel { padding-block: 11px; }
-  .contents h3,.phenomena-panel h3 { margin-bottom: 4px; }
-  .added div { padding-block: 3px; }
-  .model { margin: 6px 0 12px; }
-  .full-log { margin-block: 8px 12px; }
-  .log { flex-basis: 164px; min-height: 164px; }
+  .inspector h2 {
+    min-height: 46px;
+  }
+  .reading {
+    min-height: 35px;
+  }
+  .contents,
+  .phenomena-panel {
+    padding-block: 11px;
+  }
+  .contents h3,
+  .phenomena-panel h3 {
+    margin-bottom: 4px;
+  }
+  .added div {
+    padding-block: 3px;
+  }
+  .model {
+    margin: 6px 0 12px;
+  }
+  .full-log {
+    margin-block: 8px 12px;
+  }
+  .log {
+    flex-basis: 164px;
+    min-height: 164px;
+  }
 }
 @media (max-width: 1020px) {
-  .app { --pad: 20px; --shelf: 210px; }
-  .workspace,.focus-mode .workspace { display: flex; padding: 0 10px 10px; }
-  .sheet { display: flex; flex: 1; }
-  main,.inspector,.shelf { width: 100%; }
-  .inspector { border: none; }
-  .mobile-nav { display: flex; flex: none; margin: 0 12px 9px; gap: 6px; }
-  .mobile-nav button { color: #506570; flex: 1; height: 40px; }
-  .mobile-nav button[aria-pressed=true] { color: var(--teal); background: #dff1ed; font-weight: 600; }
-  .app:not([data-pane=shelf]) .shelf,.app:not([data-pane=inspector]) .inspector,
-  .app:not([data-pane=bench]) main,.app[data-pane=shelf] .sheet,.focus-mode .mobile-nav { display: none; }
-  .shelf { background: white; border: 1px solid var(--line); border-radius: 14px; }
-  .shelf-list { display: grid; align-content: start; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .shelf-list .hint,.shelf-list .empty { grid-column: 1/-1; }
-  .shelf-foot { padding: 12px 0; }
-  .filters { justify-content: flex-start; gap: 6px; }
-  .filters button { padding-inline: 18px; height: 34px; }
-  .top nav { gap: 2px; }
-  .top nav button { padding-inline: 11px; }
-  .top .help { margin-right: 8px; }
-  .toast { bottom: auto; top: 120px; }
-  .drawing { max-height: 95vw; }
-  .mobile-amount { display: inline; }
-  .picker small { display: inline; }
+  .app {
+    --pad: 20px;
+    --shelf: 210px;
+  }
+  .workspace,
+  .focus-mode .workspace {
+    display: flex;
+    padding: 0 10px 10px;
+  }
+  .sheet {
+    display: flex;
+    flex: 1;
+  }
+  main,
+  .inspector,
+  .shelf {
+    width: 100%;
+  }
+  .inspector {
+    border: none;
+  }
+  .mobile-nav {
+    display: flex;
+    flex: none;
+    margin: 0 12px 9px;
+    gap: 6px;
+  }
+  .mobile-nav button {
+    color: #506570;
+    flex: 1;
+    height: 40px;
+  }
+  .mobile-nav button[aria-pressed='true'] {
+    color: var(--teal);
+    background: #dff1ed;
+    font-weight: 600;
+  }
+  .app:not([data-pane='shelf']) .shelf,
+  .app:not([data-pane='inspector']) .inspector,
+  .app:not([data-pane='bench']) main,
+  .app[data-pane='shelf'] .sheet,
+  .focus-mode .mobile-nav {
+    display: none;
+  }
+  .shelf {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .shelf-list {
+    display: grid;
+    align-content: start;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .shelf-list .hint,
+  .shelf-list .empty {
+    grid-column: 1/-1;
+  }
+  .shelf-foot {
+    padding: 12px 0;
+  }
+  .filters {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .filters button {
+    padding-inline: 18px;
+    height: 34px;
+  }
+  .top nav {
+    gap: 2px;
+  }
+  .top nav button {
+    padding-inline: 11px;
+  }
+  .top .help {
+    margin-right: 8px;
+  }
+  .toast {
+    bottom: auto;
+    top: 120px;
+  }
+  .drawing {
+    max-height: 95vw;
+  }
+  .mobile-amount {
+    display: inline;
+  }
+  .picker small {
+    display: inline;
+  }
 }
 @media (max-width: 760px) {
-  .app { --pad: 16px; }
-  .top { height: 58px; }
-  .brand { font-size: 17px; width: auto; padding-right: 5px; gap: 6px; }
-  .brand img { width: 28px; }
-  .top nav { margin-left: auto; }
-  .top nav button { font-size: 13px; gap: 4px; padding: 0 8px; }
-  .top nav button:first-child { display: none; }
-  .top .help { margin: 0 6px 0 3px; }
-  .top .save { width: 36px; height: 34px; padding: 0; }
-  .top .save span { display: none; }
-  .mobile-nav { margin: 0 8px 8px; gap: 3px; }
-  .mobile-nav button { font-size: 13px; gap: 5px; }
-  .mobile-nav svg.lucide { width: 16px; }
-  .workspace,.focus-mode .workspace { padding: 0; }
-  .sheet,.shelf { border-width: 1px 0 0; border-radius: 0; }
-  .bench-header { height: 56px; }
-  .bench-header h1 { font-size: 18px; }
-  .picker small { display: none; }
-  .fields { margin-top: 13px; gap: 10px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .choose { grid-column: 1/-1; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
-  .picker small { display: inline; }
-  .number,.run,.picker,.field select { height: 42px; }
-  .number button { width: 32px; }
-  .number input { font-size: 16px; }
-  .field { gap: 4px; }
-  .field.choose { gap: 12px; }
-  .run { grid-column: 1/-1; }
-  .fields .field:nth-last-child(2):nth-child(2) { grid-column: 1/-1; }
-  .explain { font-size: 12px; padding: 0 0 2px; }
-  .stir .explain { grid-column: 1/-1; margin-block: 10px; }
-  .tools button { font-size: 14px; gap: 5px; height: 48px; }
-  .tools button svg.lucide { width: 17px; }
-  .canvas { min-height: 265px; }
-  .drawing { max-height: 108vw; }
-  .conditions { top: 10px; left: 10px; gap: 8px; padding: 0 9px; font-size: 12px; height: 30px; }
-  .expand { top: 10px; right: 10px; }
-  .schema { bottom: 8px; right: 6px; }
-  .container-picker { bottom: 8px; height: 30px; font-size: 12px; }
-  .guide-bar { gap: 5px; padding: 4px 6px; font-size: 12px; }
-  .guide-bar > svg { display: none; }
-  .guide-bar .link { font-size: 12px; }
-  .guide-bar .icon { width: 25px; }
+  .app {
+    --pad: 16px;
+  }
+  .top {
+    height: 58px;
+  }
+  .brand {
+    font-size: 17px;
+    width: auto;
+    padding-right: 5px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 28px;
+  }
+  .top nav {
+    margin-left: auto;
+  }
+  .top nav button {
+    font-size: 13px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .top nav button:first-child {
+    display: none;
+  }
+  .top .help {
+    margin: 0 6px 0 3px;
+  }
+  .top .save {
+    width: 36px;
+    height: 34px;
+    padding: 0;
+  }
+  .top .save span {
+    display: none;
+  }
+  .mobile-nav {
+    margin: 0 8px 8px;
+    gap: 3px;
+  }
+  .mobile-nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .mobile-nav svg.lucide {
+    width: 16px;
+  }
+  .workspace,
+  .focus-mode .workspace {
+    padding: 0;
+  }
+  .sheet,
+  .shelf {
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .bench-header {
+    height: 56px;
+  }
+  .bench-header h1 {
+    font-size: 18px;
+  }
+  .picker small {
+    display: none;
+  }
+  .fields {
+    margin-top: 13px;
+    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choose {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .picker small {
+    display: inline;
+  }
+  .number,
+  .run,
+  .picker,
+  .field select {
+    height: 42px;
+  }
+  .number button {
+    width: 32px;
+  }
+  .number input {
+    font-size: 16px;
+  }
+  .field {
+    gap: 4px;
+  }
+  .field.choose {
+    gap: 12px;
+  }
+  .run {
+    grid-column: 1/-1;
+  }
+  .fields .field:nth-last-child(2):nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .explain {
+    font-size: 12px;
+    padding: 0 0 2px;
+  }
+  .stir .explain {
+    grid-column: 1/-1;
+    margin-block: 10px;
+  }
+  .tools button {
+    font-size: 14px;
+    gap: 5px;
+    height: 48px;
+  }
+  .tools button svg.lucide {
+    width: 17px;
+  }
+  .canvas {
+    min-height: 265px;
+  }
+  .drawing {
+    max-height: 108vw;
+  }
+  .conditions {
+    top: 10px;
+    left: 10px;
+    gap: 8px;
+    padding: 0 9px;
+    font-size: 12px;
+    height: 30px;
+  }
+  .expand {
+    top: 10px;
+    right: 10px;
+  }
+  .schema {
+    bottom: 8px;
+    right: 6px;
+  }
+  .container-picker {
+    bottom: 8px;
+    height: 30px;
+    font-size: 12px;
+  }
+  .guide-bar {
+    gap: 5px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .guide-bar > svg {
+    display: none;
+  }
+  .guide-bar .link {
+    font-size: 12px;
+  }
+  .guide-bar .icon {
+    width: 25px;
+  }
 }
 @media (max-width: 565px) {
-  .shelf-list { display: block; }
-  .shelf { padding-inline: 14px; }
-  .brand { font-size: 16px; }
-  .top nav button { padding-inline: 6px; }
-  .top nav button svg.lucide { display: none; }
-  .filters { justify-content: space-between; }
-  .filters button { padding-inline: 12px; }
-  .bench-bottle { left: 1%; bottom: 15%; font-size: 11px; }
-  .bench-bottle span { gap: 3px; padding-inline: 4px; }
-  .bench-bottle .bottle { width: 58px; }
-  .replay { right: 10px; top: 52px; padding: 5px 6px; font-size: 12px; }
-  .drop-message { top: 6px; padding-block: 3px; }
-  .drop-message { left: 6px; font-size: 12px; padding-inline: 6px; }
-  .drop-message small { font-size: 11px; }
-  .top .help { width: 29px; }
-  .top .help svg { width: 18px; }
-  .drawing { width: 143%; left: -21.5%; max-height: 122vw; }
-  .container-picker { min-width: 150px; }
-  .scenery { width: 122%; left: -11%; }
-  .modal-content { padding: 15px; }
-  .choice { gap: 6px; padding: 10px 4px; }
-  .choice .bottle { width: 28px; }
-  .choice small { font-size: 12px; }
-  .choice strong { font-size: 13px; }
-  .schema { font-size: 11px; }
+  .shelf-list {
+    display: block;
+  }
+  .shelf {
+    padding-inline: 14px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .top nav button {
+    padding-inline: 6px;
+  }
+  .top nav button svg.lucide {
+    display: none;
+  }
+  .filters {
+    justify-content: space-between;
+  }
+  .filters button {
+    padding-inline: 12px;
+  }
+  .bench-bottle {
+    left: 1%;
+    bottom: 15%;
+    font-size: 11px;
+  }
+  .bench-bottle span {
+    gap: 3px;
+    padding-inline: 4px;
+  }
+  .bench-bottle .bottle {
+    width: 58px;
+  }
+  .replay {
+    right: 10px;
+    top: 52px;
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+  .drop-message {
+    top: 6px;
+    padding-block: 3px;
+  }
+  .drop-message {
+    left: 6px;
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .drop-message small {
+    font-size: 11px;
+  }
+  .top .help {
+    width: 29px;
+  }
+  .top .help svg {
+    width: 18px;
+  }
+  .drawing {
+    width: 143%;
+    left: -21.5%;
+    max-height: 122vw;
+  }
+  .container-picker {
+    min-width: 150px;
+  }
+  .scenery {
+    width: 122%;
+    left: -11%;
+  }
+  .modal-content {
+    padding: 15px;
+  }
+  .choice {
+    gap: 6px;
+    padding: 10px 4px;
+  }
+  .choice .bottle {
+    width: 28px;
+  }
+  .choice small {
+    font-size: 12px;
+  }
+  .choice strong {
+    font-size: 13px;
+  }
+  .schema {
+    font-size: 11px;
+  }
 }
 @media (max-width: 370px) {
-  .app { --pad: 9px; }
-  .top .help { margin-inline: 0 3px; }
-  .top nav button { font-size: 12px; padding-inline: 3px; }
-  .brand { font-size: 15px; }
-  .brand img { width: 24px; }
-  .number button { width: 25px; }
-  .tools button { flex-direction: column; font-size: 12px; gap: 2px; }
-  .mobile-nav button { font-size: 12px; }
-  .schema { font-size: 0; gap: 0; }
+  .app {
+    --pad: 9px;
+  }
+  .top .help {
+    margin-inline: 0 3px;
+  }
+  .top nav button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  .brand img {
+    width: 24px;
+  }
+  .number button {
+    width: 25px;
+  }
+  .tools button {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 2px;
+  }
+  .mobile-nav button {
+    font-size: 12px;
+  }
+  .schema {
+    font-size: 0;
+    gap: 0;
+  }
 }
 @media (max-width: 760px) and (max-height: 680px) {
-  .bench-header { height: 45px; }
-  .fields { margin-top: 8px; gap: 7px; }
-  .canvas { min-height: 244px; }
-  .tools button { height: 41px; }
+  .bench-header {
+    height: 45px;
+  }
+  .fields {
+    margin-top: 8px;
+    gap: 7px;
+  }
+  .canvas {
+    min-height: 244px;
+  }
+  .tools button {
+    height: 41px;
+  }
 }
 @media (max-width: 1020px) {
-  .drag-desktop { display: none; }
-  .drag-touch { display: inline; }
-  .resource[data-reagent-id] { cursor: pointer; }
+  .drag-desktop {
+    display: none;
+  }
+  .drag-touch {
+    display: inline;
+  }
+  .resource[data-reagent-id] {
+    cursor: pointer;
+  }
 }
 @media (min-width: 1021px) and (max-height: 720px) {
-  .observation .model { margin-block: 3px 9px; padding-block: 5px; }
-  .inspector h2 { min-height: 42px; }
-  .reading { min-height: 32px; }
-  .phenomena-panel,.contents { padding-block: 8px; }
-  .source-link { margin-top: 2px; }
-  .log { min-height: 151px; flex-basis: 151px; }
+  .observation .model {
+    margin-block: 3px 9px;
+    padding-block: 5px;
+  }
+  .inspector h2 {
+    min-height: 42px;
+  }
+  .reading {
+    min-height: 32px;
+  }
+  .phenomena-panel,
+  .contents {
+    padding-block: 8px;
+  }
+  .source-link {
+    margin-top: 2px;
+  }
+  .log {
+    min-height: 151px;
+    flex-basis: 151px;
+  }
 }

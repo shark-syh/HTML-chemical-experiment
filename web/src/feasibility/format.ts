@@ -10,11 +10,11 @@ const SUPERSCRIPT: Record<string, string> = {
   '8': '⁸',
   '9': '⁹',
   '-': '⁻',
-  '+': '⁺',
+  '+': '⁺'
 }
 
 function superscript(text: string): string {
-  return Array.from(text, (character) => SUPERSCRIPT[character] ?? character).join('')
+  return Array.from(text, character => SUPERSCRIPT[character] ?? character).join('')
 }
 
 /** 把数值格式化为可读的有限位数；极小值转为 ×10ⁿ，不丢有效数字。 */

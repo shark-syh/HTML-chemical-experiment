@@ -28,8 +28,7 @@ export const ELEMENT_SYMBOLS: readonly ElementSymbol[] = [
   'Cu',
   'Ag',
   'S',
-  'Ba',
-  'Fe'
+  'Ba'
 ]
 
 const ELEMENT_SET: ReadonlySet<string> = new Set(ELEMENT_SYMBOLS)

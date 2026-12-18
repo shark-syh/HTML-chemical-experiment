@@ -1,7 +1,7 @@
 {
   "name": "web",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,10 +9,11 @@
     "test": "node --test tests/lab.test.mjs tests/feasibility.test.mjs tests/domain.test.mjs tests/data.test.mjs",
     "test:data": "node --test tests/domain.test.mjs tests/data.test.mjs",
     "verify:data": "node scripts/verify-data.mjs",
+    "verify:data-ui": "node scripts/verify-data-ui.mjs",
     "test:feasibility": "node --test tests/feasibility.test.mjs",
     "verify:feasibility": "node scripts/verify-feasibility-browser.mjs",
-    "format": "prettier --write \"src/domain/**/*.ts\" \"tests/domain.test.mjs\" \"tests/data.test.mjs\" \"scripts/verify-data.mjs\" package.json .prettierrc.json",
-    "format:check": "prettier --check \"src/domain/**/*.ts\" \"tests/domain.test.mjs\" \"tests/data.test.mjs\" \"scripts/verify-data.mjs\" package.json .prettierrc.json",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.mjs\" \"scripts/**/*.mjs\" package.json tsconfig*.json vite.config.ts .prettierrc.json",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"tests/**/*.mjs\" \"scripts/**/*.mjs\" package.json tsconfig*.json vite.config.ts .prettierrc.json",
     "lint": "oxlint",
     "preview": "vite preview"
   },

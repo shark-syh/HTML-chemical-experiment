@@ -1,0 +1,25 @@
+SOLUTION 1
+    temp 25
+    pH 7 charge
+    units mol/kgw
+    Na 0.10
+    C(4) 0.10
+    Cl 0.10
+GAS_PHASE 1
+    -fixed_volume
+    -volume 1.0
+    -temperature 25
+    CO2(g) 0.0
+SELECTED_OUTPUT 1
+    -high_precision true
+    -file selected.out
+    -simulation true
+    -state true
+    -pH true
+    -pe true
+    -water true
+    -totals C(4) Na Cl
+    -molalities CO2 HCO3- CO3-2 H+ OH-
+    -saturation_indices CO2(g)
+    -gases CO2(g)
+END

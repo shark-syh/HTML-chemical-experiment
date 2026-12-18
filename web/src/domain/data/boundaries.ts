@@ -64,7 +64,7 @@ export const modelBoundaries: readonly ModelBoundaryRecord[] = [
     supportedReactionFamilies: [],
     supportedGuides: [],
     assumptions: [
-      '登记范围：13 种元素（H、C、N、O、Na、Cl、K、Ca、Cu、Ag、S、Ba、Fe）、24 个物种、13 种界面试剂、11 个常数、3 个基准案例。',
+      '登记范围：12 种元素（H、C、N、O、Na、Cl、K、Ca、Cu、Ag、S、Ba）、24 个物种、13 种界面试剂、11 个常数、3 个基准案例。Fe 不属于本版登记范围。',
       '试剂记录只在 25 °C（298.15 K）、1 bar 下声明适用；温度/压力范围写成点区间，表示只登记该参考条件，不是可计算范围。',
       '水溶液试剂浓度范围 0.001–1 mol/L、默认 0.1 mol/L，按体积摩尔浓度标定；不换算质量摩尔浓度，也不计溶解造成的体积变化。',
       '分析组分是元素与电荷衡算的记账形式：强电解质按化学式完全电离，弱酸（乙酸）和纯水以分子记账；H₂SO₄ 的 2H⁺ + SO₄²⁻ 仅作记账，不声称第二步完全电离。',

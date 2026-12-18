@@ -1,0 +1,33 @@
+
+> web@0.6.0 lint
+> oxlint
+
+
+  ! File is too long to fit on the screen
+  help: public/third_party/phreeqc/phreeqc.js seems like a minified file
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/feasibility/useFeasibility.ts:48:7]
+ 35 | 
+ 36 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 37 |     let cancelled = false
+ 38 | 
+ 39 |     let worker: Worker
+ 40 |     try {
+... : 
+ 44 |         code: 'WORKER_ERROR',
+ 45 |         message: '浏览器无法创建 module Worker；试件未运行。',
+ 46 |         detail: error instanceof Error ? error.message : String(error)
+ 47 |       }
+ 48 |       setSnapshot({ ...initialSnapshot(), status: 'error', fatalError })
+    :       ^^^^^|^^^^^
+    :            `-- Avoid calling setState() directly within an effect
+ 49 |       return
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+Found 101 warnings and 0 errors.
+Finished in 445ms on 47 files with 116 rules using 8 threads.

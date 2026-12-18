@@ -1,0 +1,1554 @@
+{
+  "schema": "native-phreeqc-cross-validation@1",
+  "generatedAt": "2026-12-18T04:59:26.877Z",
+  "native": {
+    "executable": "D:/chem-stage/native-cv-2026-12-18/build-3.8.6/phreeqc-3.8.6.exe",
+    "sha256": "30E3C532A811AD82CCBABE1D49D22556D79023C1DE9888DC554E9CFD09DCB117",
+    "bytes": 2829312,
+    "selfReportedVersion": "banner is * PHREEQC-@VERSION@ * and date @VER_DATE@ because the v3.8.6 git tag is the pre-distribution tree; tag/release is Version 3.8.6-17100 (Jan 7/8 2025)",
+    "builtFrom": "D:/chem-stage/phreeqc-3.8.6-src/iphreeqc-3.8.6 (GitHub phreeqc-dev/iphreeqc tag v3.8.6, commit 47ce8e0adbad8f9dc67a9d977c339a611ba753eb, codeload archive, source date 2025-01-08)",
+    "builtFromEvidence": [
+      "phreeqc-dev/iphreeqc tag v3.8.6 = 47ce8e0adbad8f9dc67a9d977c339a611ba753eb; release v3.8.6 body \"Version 3.8.6: January 7, 2025\"",
+      "codeload tar.gz D:/chem-stage/wasm-build-2026-12-18/downloads/iphreeqc-v3.8.6-codeload.tar.gz, 22,157,161 B, SHA256 5813C9FB283FD09374C836D0C37F1C2914E4A600600658D3622AF00EDBF72202",
+      "tag tree embeds placeholder strings @VERSION@/@VER_DATE@ (src/phreeqcpp/class_main.cpp:319,373); release notes state version/date strings are replaced only in the generated source distribution",
+      "same tag has CMakeLists.txt (project(... VERSION 3.6.3) and configure.ac (AC_INIT 3.7.6-16410)) stale, confirming tag is not the generated distribution tree",
+      "built with zig 0.13.0 c++ -target x86_64-windows-gnu -O2 -std=c++11 -DDOS -D_CONSOLE; see build-3.8.6 and D:/chem-stage/wasm-build-2026-12-18/src-build/sources-3.8.6.rsp",
+      "same database file SHA256 59373961D648DFBF68A40744060C1D64F57ECBEC98F4F5FB89F3A1B4213CCD10 as repo web/public/third_party/phreeqc/phreeqc.dat and tag v3.8.6 database/phreeqc.dat",
+      "git tag v3.8.6 source is the only official 3.8.6 source obtained; GitHub release asset phreeqc-3.8.6-17100.tar.gz (13,017,160 B) download timed out with 0 bytes (curl 28) and was not obtained"
+    ],
+    "sourceVersionComparedToWasm": "native=3.8.6 tag source; WASM prebuilt self-reports 3.8.6-17100 => same-version comparison (native banner placeholders; see notes)"
+  },
+  "database": {
+    "file": "D:/chem-stage/native-cv-2026-12-18/database/phreeqc.dat",
+    "source": "copy of repo web/public/third_party/phreeqc/phreeqc.dat (USGS v3.8.6 tag)",
+    "sha256": "59373961D648DFBF68A40744060C1D64F57ECBEC98F4F5FB89F3A1B4213CCD10",
+    "bytes": 53211
+  },
+  "wasmReference": {
+    "evidenceFile": "C:/Users/hw/Desktop/化学/docs/evidence/feasibility-browser-evidence.json",
+    "evidenceSha256": "78DFC61B19668BA15A5EF1C7D05C94CC01E1240D933A14C3268F25981FE0DF51",
+    "engineVersion": "3.8.6-17100",
+    "wasmSha256": "F942966FAFBB8DCDD73D65995CA2062D1D0E4A2436E187E859FCDA8C5CC3EC0B",
+    "exportedAt": "2026-12-17T11:21:01.771Z"
+  },
+  "benchmarks": [
+    {
+      "id": "acid-base",
+      "code": "A",
+      "inputFile": "D:/chem-stage/native-cv-2026-12-18/inputs/A_acid_base.pqi",
+      "inputSha256": "2666DE3EFFE365D4D965F47D56408CACADCDD45DBC68B1B23E3EBF16975B974C",
+      "highPrecisionInputFile": "D:/chem-stage/native-cv-2026-12-18/inputs-hp/A_acid_base.pqi",
+      "highPrecisionModification": "inserted \"-high_precision true\" as first option of SELECTED_OUTPUT 1. Per phreeqc-3.8.8-17347/src/read.cpp:5146-5158 this also sets convergence_tolerance=1e-12, so this run is a tighter-convergence variant used to read full-precision doubles; the exact stage-0 input was run separately in outputs-386/. Chemistry keywords unchanged.",
+      "highPrecisionInputSha256": "70F440669C404F2FEA120490924859DB59576199863B1A38DE6A97E1188AAAF9",
+      "nativeDefaultOutput": "D:/chem-stage/native-cv-2026-12-18/outputs-386/A/A_acid_base.out",
+      "nativeDefaultSelected": "D:/chem-stage/native-cv-2026-12-18/outputs-386/A/selected.out",
+      "nativeHighPrecisionOutput": "D:/chem-stage/native-cv-2026-12-18/outputs-386-hp/A/A_acid_base.out",
+      "nativeHighPrecisionSelected": "D:/chem-stage/native-cv-2026-12-18/outputs-386-hp/A/selected.out",
+      "nativeDefaultFinalRow": {
+        "sim": 1,
+        "state": "i_soln",
+        "soln": 1,
+        "dist_x": -99,
+        "time": -99,
+        "step": -99,
+        "pH": 5.66604,
+        "pe": 4,
+        "mass_H2O": 1,
+        "N(-3)": 0.01,
+        "Cl": 0.01,
+        "m_NH4+": 0.0099976,
+        "m_NH3": 0.0000023637,
+        "m_H+": 0.0000023622,
+        "m_OH-": 5.2106e-9,
+        "": "",
+        "__raw": {
+          "sim": "1",
+          "state": "i_soln",
+          "soln": "1",
+          "dist_x": "-99",
+          "time": "-99",
+          "step": "-99",
+          "pH": "5.66604",
+          "pe": "4",
+          "mass_H2O": "1",
+          "N(-3)": "1.0000e-02",
+          "Cl": "1.0000e-02",
+          "m_NH4+": "9.9976e-03",
+          "m_NH3": "2.3637e-06",
+          "m_H+": "2.3622e-06",
+          "m_OH-": "5.2106e-09",
+          "": ""
+        }
+      },
+      "nativeHighPrecisionFinalRow": {
+        "sim": 1,
+        "state": "i_soln",
+        "soln": 1,
+        "dist_x": -99,
+        "time": -99,
+        "step": -99,
+        "pH": 5.666039682805,
+        "pe": 4,
+        "mass_H2O": 1,
+        "N(-3)": 0.01,
+        "Cl": 0.01,
+        "m_NH4+": 0.009997636335987,
+        "m_NH3": 0.000002363664013024,
+        "m_H+": 0.000002362245153177,
+        "m_OH-": 5.210551931307e-9,
+        "": "",
+        "__raw": {
+          "sim": "1",
+          "state": "i_soln",
+          "soln": "1",
+          "dist_x": "-99",
+          "time": "-99",
+          "step": "-99",
+          "pH": "5.666039682805e+00",
+          "pe": "4.000000000000e+00",
+          "mass_H2O": "1.000000000000e+00",
+          "N(-3)": "1.000000000000e-02",
+          "Cl": "1.000000000000e-02",
+          "m_NH4+": "9.997636335987e-03",
+          "m_NH3": "2.363664013024e-06",
+          "m_H+": "2.362245153177e-06",
+          "m_OH-": "5.210551931307e-09",
+          "": ""
+        }
+      },
+      "wasm": {
+        "ph": 5.666039682804664,
+        "pe": 4,
+        "waterKg": 1,
+        "totals": {
+          "N(-3)": 0.01000000000000001,
+          "Cl": 0.010000000000000009
+        },
+        "molalities": {
+          "NH4+": 0.009997636335986987,
+          "NH3": 0.0000023636640130239695,
+          "H+": 0.000002362245153177312,
+          "OH-": 5.21055193130726e-9
+        },
+        "saturationIndices": {},
+        "equilibriumPhases": {},
+        "gas": null
+      },
+      "comparisons": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "wasm": 5.666039682804664,
+          "native": 5.666039682805,
+          "diff": 3.3573144264664734e-13,
+          "absDiff": 3.3573144264664734e-13,
+          "relDiff": 5.925328120548245e-14
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "wasm": 4,
+          "native": 4,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "wasm": 1,
+          "native": 1,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "total",
+          "key": "N(-3)",
+          "column": "N(-3)",
+          "wasm": 0.01000000000000001,
+          "native": 0.01,
+          "diff": -1.0408340855860843e-17,
+          "absDiff": 1.0408340855860843e-17,
+          "relDiff": 1.040834085586083e-15
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "wasm": 0.010000000000000009,
+          "native": 0.01,
+          "diff": -8.673617379884035e-18,
+          "absDiff": 8.673617379884035e-18,
+          "relDiff": 8.673617379884028e-16
+        },
+        {
+          "group": "molality",
+          "key": "NH4+",
+          "column": "m_NH4+",
+          "wasm": 0.009997636335986987,
+          "native": 0.009997636335987,
+          "diff": 1.214306433183765e-17,
+          "absDiff": 1.214306433183765e-17,
+          "relDiff": 1.214593522283671e-15
+        },
+        {
+          "group": "molality",
+          "key": "NH3",
+          "column": "m_NH3",
+          "wasm": 0.0000023636640130239695,
+          "native": 0.000002363664013024,
+          "diff": 3.049318610115481e-20,
+          "absDiff": 3.049318610115481e-20,
+          "relDiff": 1.2900812439134761e-14
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "wasm": 0.000002362245153177312,
+          "native": 0.000002362245153177,
+          "diff": -3.1213164106320967e-19,
+          "absDiff": 3.1213164106320967e-19,
+          "relDiff": 1.3213346660628361e-13
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "wasm": 5.21055193130726e-9,
+          "native": 5.210551931307e-9,
+          "diff": -2.597347123416507e-22,
+          "absDiff": 2.597347123416507e-22,
+          "relDiff": 4.9847831048578884e-14
+        }
+      ],
+      "defaultVsTighterConvergenceRun": {
+        "note": "default-precision run vs \"-high_precision true\" run (which also tightens convergence_tolerance to 1e-12). \"consistent\" means the hp value rounds to the printed default value.",
+        "allConsistent": true,
+        "inconsistentColumns": [],
+        "rows": [
+          {
+            "column": "pH",
+            "defaultPrinted": 5.66604,
+            "defaultRaw": "5.66604",
+            "highPrecision": 5.666039682805,
+            "absDiff": 3.171950000435686e-7,
+            "roundingTol": 0.000005000500000000001,
+            "sigDigits": 6,
+            "consistent": true
+          },
+          {
+            "column": "pe",
+            "defaultPrinted": 4,
+            "defaultRaw": "4",
+            "highPrecision": 4,
+            "absDiff": 0,
+            "roundingTol": 0.50005,
+            "sigDigits": 1,
+            "consistent": true
+          },
+          {
+            "column": "mass_H2O",
+            "defaultPrinted": 1,
+            "defaultRaw": "1",
+            "highPrecision": 1,
+            "absDiff": 0,
+            "roundingTol": 0.50005,
+            "sigDigits": 1,
+            "consistent": true
+          },
+          {
+            "column": "N(-3)",
+            "defaultPrinted": 0.01,
+            "defaultRaw": "1.0000e-02",
+            "highPrecision": 0.01,
+            "absDiff": 0,
+            "roundingTol": 5.0005e-7,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "Cl",
+            "defaultPrinted": 0.01,
+            "defaultRaw": "1.0000e-02",
+            "highPrecision": 0.01,
+            "absDiff": 0,
+            "roundingTol": 5.0005e-7,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_NH4+",
+            "defaultPrinted": 0.0099976,
+            "defaultRaw": "9.9976e-03",
+            "highPrecision": 0.009997636335987,
+            "absDiff": 3.633598699877283e-8,
+            "roundingTol": 5.0005e-8,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_NH3",
+            "defaultPrinted": 0.0000023637,
+            "defaultRaw": "2.3637e-06",
+            "highPrecision": 0.000002363664013024,
+            "absDiff": 3.598697599995038e-11,
+            "roundingTol": 5.0005e-11,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_H+",
+            "defaultPrinted": 0.0000023622,
+            "defaultRaw": "2.3622e-06",
+            "highPrecision": 0.000002362245153177,
+            "absDiff": 4.515317700002529e-11,
+            "roundingTol": 5.0005e-11,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_OH-",
+            "defaultPrinted": 5.2106e-9,
+            "defaultRaw": "5.2106e-09",
+            "highPrecision": 5.210551931307e-9,
+            "absDiff": 4.806869300014146e-14,
+            "roundingTol": 5.0005000000000004e-14,
+            "sigDigits": 5,
+            "consistent": true
+          }
+        ]
+      },
+      "nativeDefaultVsWasm": {
+        "note": "exact-input native default run (printed values, limited digits) vs WASM reference; diffAbs computed from printed native value",
+        "rows": [
+          {
+            "key": "pH",
+            "column": "pH",
+            "wasm": 5.666039682804664,
+            "nativeDefaultPrinted": 5.66604,
+            "nativeDefaultRaw": "5.66604",
+            "absDiffPrinted": 3.1719533577501124e-7
+          },
+          {
+            "key": "pe",
+            "column": "pe",
+            "wasm": 4,
+            "nativeDefaultPrinted": 4,
+            "nativeDefaultRaw": "4",
+            "absDiffPrinted": 0
+          },
+          {
+            "key": "waterKg",
+            "column": "mass_H2O",
+            "wasm": 1,
+            "nativeDefaultPrinted": 1,
+            "nativeDefaultRaw": "1",
+            "absDiffPrinted": 0
+          },
+          {
+            "key": "N(-3)",
+            "column": "N(-3)",
+            "wasm": 0.01000000000000001,
+            "nativeDefaultPrinted": 0.01,
+            "nativeDefaultRaw": "1.0000e-02",
+            "absDiffPrinted": 1.0408340855860843e-17
+          },
+          {
+            "key": "Cl",
+            "column": "Cl",
+            "wasm": 0.010000000000000009,
+            "nativeDefaultPrinted": 0.01,
+            "nativeDefaultRaw": "1.0000e-02",
+            "absDiffPrinted": 8.673617379884035e-18
+          },
+          {
+            "key": "NH4+",
+            "column": "m_NH4+",
+            "wasm": 0.009997636335986987,
+            "nativeDefaultPrinted": 0.0099976,
+            "nativeDefaultRaw": "9.9976e-03",
+            "absDiffPrinted": 3.6335986986629765e-8
+          },
+          {
+            "key": "NH3",
+            "column": "m_NH3",
+            "wasm": 0.0000023636640130239695,
+            "nativeDefaultPrinted": 0.0000023637,
+            "nativeDefaultRaw": "2.3637e-06",
+            "absDiffPrinted": 3.5986976030443564e-11
+          },
+          {
+            "key": "H+",
+            "column": "m_H+",
+            "wasm": 0.000002362245153177312,
+            "nativeDefaultPrinted": 0.0000023622,
+            "nativeDefaultRaw": "2.3622e-06",
+            "absDiffPrinted": 4.5153177312156934e-11
+          },
+          {
+            "key": "OH-",
+            "column": "m_OH-",
+            "wasm": 5.21055193130726e-9,
+            "nativeDefaultPrinted": 5.2106e-9,
+            "nativeDefaultRaw": "5.2106e-09",
+            "absDiffPrinted": 4.8068692740406745e-14
+          }
+        ]
+      },
+      "acceptanceAgainstWasmReference": {
+        "phAbsDiff": 3.3573144264664734e-13,
+        "phToleranceAbs": 0.1,
+        "phPass": true,
+        "amountKey": null,
+        "amountAbsDiff": null,
+        "amountRelDiff": null,
+        "amountToleranceRel": 0.05,
+        "amountPass": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "precipitation",
+      "code": "B",
+      "inputFile": "D:/chem-stage/native-cv-2026-12-18/inputs/B_barite.pqi",
+      "inputSha256": "06D378933C4116EBF213C99A8FB8EF44E694DAB00EAF6D40149C077B7E2752DE",
+      "highPrecisionInputFile": "D:/chem-stage/native-cv-2026-12-18/inputs-hp/B_barite.pqi",
+      "highPrecisionModification": "inserted \"-high_precision true\" as first option of SELECTED_OUTPUT 1. Per phreeqc-3.8.8-17347/src/read.cpp:5146-5158 this also sets convergence_tolerance=1e-12, so this run is a tighter-convergence variant used to read full-precision doubles; the exact stage-0 input was run separately in outputs-386/. Chemistry keywords unchanged.",
+      "highPrecisionInputSha256": "128EB513796EA9183FFE094761120466EF9A701262A254D48C4FF01CB86BE8B1",
+      "nativeDefaultOutput": "D:/chem-stage/native-cv-2026-12-18/outputs-386/B/B_barite.out",
+      "nativeDefaultSelected": "D:/chem-stage/native-cv-2026-12-18/outputs-386/B/selected.out",
+      "nativeHighPrecisionOutput": "D:/chem-stage/native-cv-2026-12-18/outputs-386-hp/B/B_barite.out",
+      "nativeHighPrecisionSelected": "D:/chem-stage/native-cv-2026-12-18/outputs-386-hp/B/selected.out",
+      "nativeDefaultFinalRow": {
+        "sim": 1,
+        "state": "react",
+        "soln": 1,
+        "dist_x": -99,
+        "time": 0,
+        "step": 1,
+        "pH": 6.96666,
+        "pe": 10.9237,
+        "mass_H2O": 1,
+        "Ba": 0.000019046,
+        "S(6)": 0.000019046,
+        "Na": 0.01,
+        "Cl": 0.01,
+        "m_Ba+2": 0.000018974,
+        "m_SO4-2": 0.000017121,
+        "m_BaSO4": 7.1639e-8,
+        "m_H+": 1.1825e-7,
+        "m_OH-": 1.0415e-7,
+        "Barite": 0.004981,
+        "d_Barite": 0.004981,
+        "si_Barite": 0,
+        "": "",
+        "__raw": {
+          "sim": "1",
+          "state": "react",
+          "soln": "1",
+          "dist_x": "-99",
+          "time": "0",
+          "step": "1",
+          "pH": "6.96666",
+          "pe": "10.9237",
+          "mass_H2O": "1",
+          "Ba": "1.9046e-05",
+          "S(6)": "1.9046e-05",
+          "Na": "1.0000e-02",
+          "Cl": "1.0000e-02",
+          "m_Ba+2": "1.8974e-05",
+          "m_SO4-2": "1.7121e-05",
+          "m_BaSO4": "7.1639e-08",
+          "m_H+": "1.1825e-07",
+          "m_OH-": "1.0415e-07",
+          "Barite": "4.9810e-03",
+          "d_Barite": "4.9810e-03",
+          "si_Barite": "0.0000",
+          "": ""
+        }
+      },
+      "nativeHighPrecisionFinalRow": {
+        "sim": 1,
+        "state": "react",
+        "soln": 1,
+        "dist_x": -99,
+        "time": 0,
+        "step": 1,
+        "pH": 6.966661048108,
+        "pe": 10.92366708959,
+        "mass_H2O": 1.000000000257,
+        "Ba": 0.0000190456457831,
+        "S(6)": 0.0000190456457825,
+        "Na": 0.009999999997426,
+        "Cl": 0.009999999997426,
+        "m_Ba+2": 0.00001897400280987,
+        "m_SO4-2": 0.00001712068961461,
+        "m_BaSO4": 7.163861546456e-8,
+        "m_H+": 1.182532671394e-7,
+        "m_OH-": 1.041484557654e-7,
+        "Barite": 0.004980954354214,
+        "d_Barite": 0.004980954354214,
+        "si_Barite": 0,
+        "": "",
+        "__raw": {
+          "sim": "1",
+          "state": "react",
+          "soln": "1",
+          "dist_x": "-99",
+          "time": "0",
+          "step": "1",
+          "pH": "6.966661048108e+00",
+          "pe": "1.092366708959e+01",
+          "mass_H2O": "1.000000000257e+00",
+          "Ba": "1.904564578310e-05",
+          "S(6)": "1.904564578250e-05",
+          "Na": "9.999999997426e-03",
+          "Cl": "9.999999997426e-03",
+          "m_Ba+2": "1.897400280987e-05",
+          "m_SO4-2": "1.712068961461e-05",
+          "m_BaSO4": "7.163861546456e-08",
+          "m_H+": "1.182532671394e-07",
+          "m_OH-": "1.041484557654e-07",
+          "Barite": "4.980954354214e-03",
+          "d_Barite": "4.980954354214e-03",
+          "si_Barite": "0.000000000000e+00",
+          "": ""
+        }
+      },
+      "wasm": {
+        "ph": 6.966661048121973,
+        "pe": 10.923753876014231,
+        "waterKg": 1.0000000002574116,
+        "totals": {
+          "Ba": 0.000019045645783105703,
+          "S(6)": 0.00001904564578250202,
+          "Na": 0.009999999997425877,
+          "Cl": 0.009999999997425846
+        },
+        "molalities": {
+          "Ba+2": 0.000018974002809870756,
+          "SO4-2": 0.00001712068961460999,
+          "BaSO4": 7.163861546456181e-8,
+          "H+": 1.1825326713563022e-7,
+          "OH-": 1.0414845576874849e-7
+        },
+        "saturationIndices": {
+          "Barite": 0
+        },
+        "equilibriumPhases": {
+          "Barite": 0.00498095435421363
+        },
+        "gas": null
+      },
+      "comparisons": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "wasm": 6.966661048121973,
+          "native": 6.966661048108,
+          "diff": -1.397371107714207e-11,
+          "absDiff": 1.397371107714207e-11,
+          "relDiff": 2.005797466048533e-12
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "wasm": 10.923753876014231,
+          "native": 10.92366708959,
+          "diff": -0.00008678642423198824,
+          "absDiff": 0.00008678642423198824,
+          "relDiff": 0.000007944743649209181
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "wasm": 1.0000000002574116,
+          "native": 1.000000000257,
+          "diff": -4.1167069753100805e-13,
+          "absDiff": 4.1167069753100805e-13,
+          "relDiff": 4.116706974250392e-13
+        },
+        {
+          "group": "total",
+          "key": "Ba",
+          "column": "Ba",
+          "wasm": 0.000019045645783105703,
+          "native": 0.0000190456457831,
+          "diff": -5.70222580091595e-18,
+          "absDiff": 5.70222580091595e-18,
+          "relDiff": 2.9939787108579255e-13
+        },
+        {
+          "group": "total",
+          "key": "S(6)",
+          "column": "S(6)",
+          "wasm": 0.00001904564578250202,
+          "native": 0.0000190456457825,
+          "diff": -2.019326546254252e-18,
+          "absDiff": 2.019326546254252e-18,
+          "relDiff": 1.0602562755364727e-13
+        },
+        {
+          "group": "total",
+          "key": "Na",
+          "column": "Na",
+          "wasm": 0.009999999997425877,
+          "native": 0.009999999997426,
+          "diff": 1.231653667943533e-16,
+          "absDiff": 1.231653667943533e-16,
+          "relDiff": 1.2316536682605758e-14
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "wasm": 0.009999999997425846,
+          "native": 0.009999999997426,
+          "diff": 1.5439038936193583e-16,
+          "absDiff": 1.5439038936193583e-16,
+          "relDiff": 1.543903894016783e-14
+        },
+        {
+          "group": "molality",
+          "key": "Ba+2",
+          "column": "m_Ba+2",
+          "wasm": 0.000018974002809870756,
+          "native": 0.00001897400280987,
+          "diff": -7.555533889508359e-19,
+          "absDiff": 7.555533889508359e-19,
+          "relDiff": 3.982045309689624e-14
+        },
+        {
+          "group": "molality",
+          "key": "SO4-2",
+          "column": "m_SO4-2",
+          "wasm": 0.00001712068961460999,
+          "native": 0.00001712068961461,
+          "diff": 1.0164395367051604e-20,
+          "absDiff": 1.0164395367051604e-20,
+          "relDiff": 5.936907680621572e-16
+        },
+        {
+          "group": "molality",
+          "key": "BaSO4",
+          "column": "m_BaSO4",
+          "wasm": 7.163861546456181e-8,
+          "native": 7.163861546456e-8,
+          "diff": -1.8131799027162367e-21,
+          "absDiff": 1.8131799027162367e-21,
+          "relDiff": 2.531009136564316e-14
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "wasm": 1.1825326713563022e-7,
+          "native": 1.182532671394e-7,
+          "diff": 3.769786306204268e-18,
+          "absDiff": 3.769786306204268e-18,
+          "relDiff": 3.1878918845265585e-11
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "wasm": 1.0414845576874849e-7,
+          "native": 1.041484557654e-7,
+          "diff": -3.3484932940636603e-18,
+          "absDiff": 3.3484932940636603e-18,
+          "relDiff": 3.2151156436718213e-11
+        },
+        {
+          "group": "saturationIndex",
+          "key": "Barite",
+          "column": "si_Barite",
+          "wasm": 0,
+          "native": 0,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "group": "equilibriumPhaseMol",
+          "key": "Barite",
+          "column": "Barite",
+          "wasm": 0.00498095435421363,
+          "native": 0.004980954354214,
+          "diff": 3.703634621210483e-16,
+          "absDiff": 3.703634621210483e-16,
+          "relDiff": 7.435592374134888e-14
+        }
+      ],
+      "defaultVsTighterConvergenceRun": {
+        "note": "default-precision run vs \"-high_precision true\" run (which also tightens convergence_tolerance to 1e-12). \"consistent\" means the hp value rounds to the printed default value.",
+        "allConsistent": true,
+        "inconsistentColumns": [],
+        "rows": [
+          {
+            "column": "pH",
+            "defaultPrinted": 6.96666,
+            "defaultRaw": "6.96666",
+            "highPrecision": 6.966661048108,
+            "absDiff": 0.000001048107999501724,
+            "roundingTol": 0.000005000500000000001,
+            "sigDigits": 6,
+            "consistent": true
+          },
+          {
+            "column": "pe",
+            "defaultPrinted": 10.9237,
+            "defaultRaw": "10.9237",
+            "highPrecision": 10.92366708959,
+            "absDiff": 0.00003291041000075268,
+            "roundingTol": 0.000050005,
+            "sigDigits": 6,
+            "consistent": true
+          },
+          {
+            "column": "mass_H2O",
+            "defaultPrinted": 1,
+            "defaultRaw": "1",
+            "highPrecision": 1.000000000257,
+            "absDiff": 2.5699997685535436e-10,
+            "roundingTol": 0.50005,
+            "sigDigits": 1,
+            "consistent": true
+          },
+          {
+            "column": "Ba",
+            "defaultPrinted": 0.000019046,
+            "defaultRaw": "1.9046e-05",
+            "highPrecision": 0.0000190456457831,
+            "absDiff": 3.5421689999957885e-10,
+            "roundingTol": 5.0005e-10,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "S(6)",
+            "defaultPrinted": 0.000019046,
+            "defaultRaw": "1.9046e-05",
+            "highPrecision": 0.0000190456457825,
+            "absDiff": 3.5421750000044923e-10,
+            "roundingTol": 5.0005e-10,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "Na",
+            "defaultPrinted": 0.01,
+            "defaultRaw": "1.0000e-02",
+            "highPrecision": 0.009999999997426,
+            "absDiff": 2.574000040889146e-12,
+            "roundingTol": 5.0005e-7,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "Cl",
+            "defaultPrinted": 0.01,
+            "defaultRaw": "1.0000e-02",
+            "highPrecision": 0.009999999997426,
+            "absDiff": 2.574000040889146e-12,
+            "roundingTol": 5.0005e-7,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_Ba+2",
+            "defaultPrinted": 0.000018974,
+            "defaultRaw": "1.8974e-05",
+            "highPrecision": 0.00001897400280987,
+            "absDiff": 2.809869998894425e-12,
+            "roundingTol": 5.0005e-10,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_SO4-2",
+            "defaultPrinted": 0.000017121,
+            "defaultRaw": "1.7121e-05",
+            "highPrecision": 0.00001712068961461,
+            "absDiff": 3.1038539000075743e-10,
+            "roundingTol": 5.0005e-10,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_BaSO4",
+            "defaultPrinted": 7.1639e-8,
+            "defaultRaw": "7.1639e-08",
+            "highPrecision": 7.163861546456e-8,
+            "absDiff": 3.8453543999596993e-13,
+            "roundingTol": 5.0005e-13,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_H+",
+            "defaultPrinted": 1.1825e-7,
+            "defaultRaw": "1.1825e-07",
+            "highPrecision": 1.182532671394e-7,
+            "absDiff": 3.2671394000031038e-12,
+            "roundingTol": 5.0005e-12,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_OH-",
+            "defaultPrinted": 1.0415e-7,
+            "defaultRaw": "1.0415e-07",
+            "highPrecision": 1.041484557654e-7,
+            "absDiff": 1.5442346000047405e-12,
+            "roundingTol": 5.0005e-12,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "si_Barite",
+            "defaultPrinted": 0,
+            "defaultRaw": "0.0000",
+            "highPrecision": 0,
+            "absDiff": 0,
+            "roundingTol": 0.50005,
+            "sigDigits": 1,
+            "consistent": true
+          },
+          {
+            "column": "Barite",
+            "defaultPrinted": 0.004981,
+            "defaultRaw": "4.9810e-03",
+            "highPrecision": 0.004980954354214,
+            "absDiff": 4.5645785999928745e-8,
+            "roundingTol": 5.0005e-8,
+            "sigDigits": 5,
+            "consistent": true
+          }
+        ]
+      },
+      "nativeDefaultVsWasm": {
+        "note": "exact-input native default run (printed values, limited digits) vs WASM reference; diffAbs computed from printed native value",
+        "rows": [
+          {
+            "key": "pH",
+            "column": "pH",
+            "wasm": 6.966661048121973,
+            "nativeDefaultPrinted": 6.96666,
+            "nativeDefaultRaw": "6.96666",
+            "absDiffPrinted": 0.000001048121973212801
+          },
+          {
+            "key": "pe",
+            "column": "pe",
+            "wasm": 10.923753876014231,
+            "nativeDefaultPrinted": 10.9237,
+            "nativeDefaultRaw": "10.9237",
+            "absDiffPrinted": 0.00005387601423123556
+          },
+          {
+            "key": "waterKg",
+            "column": "mass_H2O",
+            "wasm": 1.0000000002574116,
+            "nativeDefaultPrinted": 1,
+            "nativeDefaultRaw": "1",
+            "absDiffPrinted": 2.5741164755288537e-10
+          },
+          {
+            "key": "Ba",
+            "column": "Ba",
+            "wasm": 0.000019045645783105703,
+            "nativeDefaultPrinted": 0.000019046,
+            "nativeDefaultRaw": "1.9046e-05",
+            "absDiffPrinted": 3.5421689429735305e-10
+          },
+          {
+            "key": "S(6)",
+            "column": "S(6)",
+            "wasm": 0.00001904564578250202,
+            "nativeDefaultPrinted": 0.000019046,
+            "nativeDefaultRaw": "1.9046e-05",
+            "absDiffPrinted": 3.542174979811227e-10
+          },
+          {
+            "key": "Na",
+            "column": "Na",
+            "wasm": 0.009999999997425877,
+            "nativeDefaultPrinted": 0.01,
+            "nativeDefaultRaw": "1.0000e-02",
+            "absDiffPrinted": 2.5741232062559405e-12
+          },
+          {
+            "key": "Cl",
+            "column": "Cl",
+            "wasm": 0.009999999997425846,
+            "nativeDefaultPrinted": 0.01,
+            "nativeDefaultRaw": "1.0000e-02",
+            "absDiffPrinted": 2.574154431278508e-12
+          },
+          {
+            "key": "Ba+2",
+            "column": "m_Ba+2",
+            "wasm": 0.000018974002809870756,
+            "nativeDefaultPrinted": 0.000018974,
+            "nativeDefaultRaw": "1.8974e-05",
+            "absDiffPrinted": 2.809870754447814e-12
+          },
+          {
+            "key": "SO4-2",
+            "column": "m_SO4-2",
+            "wasm": 0.00001712068961460999,
+            "nativeDefaultPrinted": 0.000017121,
+            "nativeDefaultRaw": "1.7121e-05",
+            "absDiffPrinted": 3.103853900109218e-10
+          },
+          {
+            "key": "BaSO4",
+            "column": "m_BaSO4",
+            "wasm": 7.163861546456181e-8,
+            "nativeDefaultPrinted": 7.1639e-8,
+            "nativeDefaultRaw": "7.1639e-08",
+            "absDiffPrinted": 3.8453543818279e-13
+          },
+          {
+            "key": "H+",
+            "column": "m_H+",
+            "wasm": 1.1825326713563022e-7,
+            "nativeDefaultPrinted": 1.1825e-7,
+            "nativeDefaultRaw": "1.1825e-07",
+            "absDiffPrinted": 3.2671356302167975e-12
+          },
+          {
+            "key": "OH-",
+            "column": "m_OH-",
+            "wasm": 1.0414845576874849e-7,
+            "nativeDefaultPrinted": 1.0415e-7,
+            "nativeDefaultRaw": "1.0415e-07",
+            "absDiffPrinted": 1.5442312515114465e-12
+          },
+          {
+            "key": "Barite",
+            "column": "si_Barite",
+            "wasm": 0,
+            "nativeDefaultPrinted": 0,
+            "nativeDefaultRaw": "0.0000",
+            "absDiffPrinted": 0
+          },
+          {
+            "key": "Barite",
+            "column": "Barite",
+            "wasm": 0.00498095435421363,
+            "nativeDefaultPrinted": 0.004981,
+            "nativeDefaultRaw": "4.9810e-03",
+            "absDiffPrinted": 4.564578637029221e-8
+          }
+        ]
+      },
+      "acceptanceAgainstWasmReference": {
+        "phAbsDiff": 1.397371107714207e-11,
+        "phToleranceAbs": 0.1,
+        "phPass": true,
+        "amountKey": "Barite",
+        "amountAbsDiff": 0,
+        "amountRelDiff": 0,
+        "amountToleranceRel": 0.05,
+        "amountPass": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "gas",
+      "code": "C",
+      "inputFile": "D:/chem-stage/native-cv-2026-12-18/inputs/C_carbonate_gas.pqi",
+      "inputSha256": "3DA3BDFB1D47B2878A86874B08B57A93AA81B29DC2E940DB670DF825F7749E01",
+      "highPrecisionInputFile": "D:/chem-stage/native-cv-2026-12-18/inputs-hp/C_carbonate_gas.pqi",
+      "highPrecisionModification": "inserted \"-high_precision true\" as first option of SELECTED_OUTPUT 1. Per phreeqc-3.8.8-17347/src/read.cpp:5146-5158 this also sets convergence_tolerance=1e-12, so this run is a tighter-convergence variant used to read full-precision doubles; the exact stage-0 input was run separately in outputs-386/. Chemistry keywords unchanged.",
+      "highPrecisionInputSha256": "6FF5166BEFBE14110E34618D772E92EE130E98396FE7D1CD282988EE1EEF7C5E",
+      "nativeDefaultOutput": "D:/chem-stage/native-cv-2026-12-18/outputs-386/C/C_carbonate_gas.out",
+      "nativeDefaultSelected": "D:/chem-stage/native-cv-2026-12-18/outputs-386/C/selected.out",
+      "nativeHighPrecisionOutput": "D:/chem-stage/native-cv-2026-12-18/outputs-386-hp/C/C_carbonate_gas.out",
+      "nativeHighPrecisionSelected": "D:/chem-stage/native-cv-2026-12-18/outputs-386-hp/C/selected.out",
+      "nativeDefaultFinalRow": {
+        "sim": 1,
+        "state": "react",
+        "soln": 1,
+        "dist_x": -99,
+        "time": 0,
+        "step": 1,
+        "pH": 3.83234,
+        "pe": 1.62101,
+        "mass_H2O": 1,
+        "C(4)": 0.044814,
+        "Na": 0.1,
+        "Cl": 0.1,
+        "m_CO2": 0.044559,
+        "m_HCO3-": 0.00017288,
+        "m_CO3-2": 1.126e-10,
+        "m_H+": 0.00017826,
+        "m_OH-": 9.0004e-11,
+        "si_CO2(g)": 0.1239,
+        "pressure": 1.3401,
+        "total mol": 0.055186,
+        "volume": 1,
+        "g_CO2(g)": 0.055186,
+        "": "",
+        "__raw": {
+          "sim": "1",
+          "state": "react",
+          "soln": "1",
+          "dist_x": "-99",
+          "time": "0",
+          "step": "1",
+          "pH": "3.83234",
+          "pe": "1.62101",
+          "mass_H2O": "1",
+          "C(4)": "4.4814e-02",
+          "Na": "1.0000e-01",
+          "Cl": "1.0000e-01",
+          "m_CO2": "4.4559e-02",
+          "m_HCO3-": "1.7288e-04",
+          "m_CO3-2": "1.1260e-10",
+          "m_H+": "1.7826e-04",
+          "m_OH-": "9.0004e-11",
+          "si_CO2(g)": "0.1239",
+          "pressure": "1.3401e+00",
+          "total mol": "5.5186e-02",
+          "volume": "1.0000e+00",
+          "g_CO2(g)": "5.5186e-02",
+          "": ""
+        }
+      },
+      "nativeHighPrecisionFinalRow": {
+        "sim": 1,
+        "state": "react",
+        "soln": 1,
+        "dist_x": -99,
+        "time": 0,
+        "step": 1,
+        "pH": 3.832342378487,
+        "pe": 1.560680941269,
+        "mass_H2O": 1.00000161255,
+        "C(4)": 0.04481401750798,
+        "Na": 0.09999983874524,
+        "Cl": 0.09999983874524,
+        "m_CO2": 0.04455881011207,
+        "m_HCO3-": 0.0001728846386838,
+        "m_CO3-2": 1.126027718652e-10,
+        "m_H+": 0.0001782575113689,
+        "m_OH-": 9.000405405628e-11,
+        "si_CO2(g)": 0.123918892046,
+        "pressure": 1.340129904119,
+        "total mol": 0.05518591022723,
+        "volume": 1,
+        "g_CO2(g)": 0.05518591022723,
+        "": "",
+        "__raw": {
+          "sim": "1",
+          "state": "react",
+          "soln": "1",
+          "dist_x": "-99",
+          "time": "0",
+          "step": "1",
+          "pH": "3.832342378487e+00",
+          "pe": "1.560680941269e+00",
+          "mass_H2O": "1.000001612550e+00",
+          "C(4)": "4.481401750798e-02",
+          "Na": "9.999983874524e-02",
+          "Cl": "9.999983874524e-02",
+          "m_CO2": "4.455881011207e-02",
+          "m_HCO3-": "1.728846386838e-04",
+          "m_CO3-2": "1.126027718652e-10",
+          "m_H+": "1.782575113689e-04",
+          "m_OH-": "9.000405405628e-11",
+          "si_CO2(g)": "1.239188920460e-01",
+          "pressure": "1.340129904119e+00",
+          "total mol": "5.518591022723e-02",
+          "volume": "1.000000000000e+00",
+          "g_CO2(g)": "5.518591022723e-02",
+          "": ""
+        }
+      },
+      "wasm": {
+        "ph": 3.8323423715990566,
+        "pe": 1.621789045903676,
+        "waterKg": 1.0000016125501825,
+        "totals": {
+          "C(4)": 0.044814018913876257,
+          "Na": 0.09999983873791572,
+          "Cl": 0.09999983873775257
+        },
+        "molalities": {
+          "CO2": 0.044558811511677586,
+          "HCO3-": 0.00017288464026090361,
+          "CO3-2": 1.126027703986553e-10,
+          "H+": 0.00017825751420562805,
+          "OH-": 9.000405217312421e-11
+        },
+        "saturationIndices": {
+          "CO2(g)": 0.12391890218222201
+        },
+        "equilibriumPhases": {},
+        "gas": {
+          "co2Mol": 0.055185909739518785,
+          "pressureAtm": 1.3401270248517982,
+          "volumeL": 1
+        }
+      },
+      "comparisons": [
+        {
+          "group": "scalar",
+          "key": "pH",
+          "column": "pH",
+          "wasm": 3.8323423715990566,
+          "native": 3.832342378487,
+          "diff": 6.887943548861131e-9,
+          "absDiff": 6.887943548861131e-9,
+          "relDiff": 1.7973194670462376e-9
+        },
+        {
+          "group": "scalar",
+          "key": "pe",
+          "column": "pe",
+          "wasm": 1.621789045903676,
+          "native": 1.560680941269,
+          "diff": -0.061108104634675975,
+          "absDiff": 0.061108104634675975,
+          "relDiff": 0.037679440978481867
+        },
+        {
+          "group": "scalar",
+          "key": "waterKg",
+          "column": "mass_H2O",
+          "wasm": 1.0000016125501825,
+          "native": 1.00000161255,
+          "diff": -1.8252066524837574e-13,
+          "absDiff": 1.8252066524837574e-13,
+          "relDiff": 1.825203709251183e-13
+        },
+        {
+          "group": "total",
+          "key": "C(4)",
+          "column": "C(4)",
+          "wasm": 0.044814018913876257,
+          "native": 0.04481401750798,
+          "diff": -1.4058962535812292e-9,
+          "absDiff": 1.4058962535812292e-9,
+          "relDiff": 3.137179587224894e-8
+        },
+        {
+          "group": "total",
+          "key": "Na",
+          "column": "Na",
+          "wasm": 0.09999983873791572,
+          "native": 0.09999983874524,
+          "diff": 7.324280071330236e-12,
+          "absDiff": 7.324280071330236e-12,
+          "relDiff": 7.324291882635984e-11
+        },
+        {
+          "group": "total",
+          "key": "Cl",
+          "column": "Cl",
+          "wasm": 0.09999983873775257,
+          "native": 0.09999983874524,
+          "diff": 7.487427344798903e-12,
+          "absDiff": 7.487427344798903e-12,
+          "relDiff": 7.487439419211984e-11
+        },
+        {
+          "group": "molality",
+          "key": "CO2",
+          "column": "m_CO2",
+          "wasm": 0.044558811511677586,
+          "native": 0.04455881011207,
+          "diff": -1.3996075826083754e-9,
+          "absDiff": 1.3996075826083754e-9,
+          "relDiff": 3.1410343658775065e-8
+        },
+        {
+          "group": "molality",
+          "key": "HCO3-",
+          "column": "m_HCO3-",
+          "wasm": 0.00017288464026090361,
+          "native": 0.0001728846386838,
+          "diff": -1.5771036278137973e-12,
+          "absDiff": 1.5771036278137973e-12,
+          "relDiff": 9.122288859402196e-9
+        },
+        {
+          "group": "molality",
+          "key": "CO3-2",
+          "column": "m_CO3-2",
+          "wasm": 1.126027703986553e-10,
+          "native": 1.126027718652e-10,
+          "diff": 1.466544697147062e-18,
+          "absDiff": 1.466544697147062e-18,
+          "relDiff": 1.3024055198242043e-8
+        },
+        {
+          "group": "molality",
+          "key": "H+",
+          "column": "m_H+",
+          "wasm": 0.00017825751420562805,
+          "native": 0.0001782575113689,
+          "diff": -2.8367280583991433e-12,
+          "absDiff": 2.8367280583991433e-12,
+          "relDiff": 1.5913652061403987e-8
+        },
+        {
+          "group": "molality",
+          "key": "OH-",
+          "column": "m_OH-",
+          "wasm": 9.000405217312421e-11,
+          "native": 9.000405405628e-11,
+          "diff": 1.883155789472437e-18,
+          "absDiff": 1.883155789472437e-18,
+          "relDiff": 2.092301117565415e-8
+        },
+        {
+          "group": "saturationIndex",
+          "key": "CO2(g)",
+          "column": "si_CO2(g)",
+          "wasm": 0.12391890218222201,
+          "native": 0.123918892046,
+          "diff": -1.0136222014511809e-8,
+          "absDiff": 1.0136222014511809e-8,
+          "relDiff": 8.17972225061077e-8
+        },
+        {
+          "group": "gas",
+          "key": "co2Mol",
+          "column": "g_CO2(g)",
+          "wasm": 0.055185909739518785,
+          "native": 0.05518591022723,
+          "diff": 4.877112186330024e-10,
+          "absDiff": 4.877112186330024e-10,
+          "relDiff": 8.837604035795228e-9
+        },
+        {
+          "group": "gas",
+          "key": "pressureAtm",
+          "column": "pressure",
+          "wasm": 1.3401270248517982,
+          "native": 1.340129904119,
+          "diff": 0.0000028792672017718957,
+          "absDiff": 0.0000028792672017718957,
+          "relDiff": 0.0000021485032003517038
+        },
+        {
+          "group": "gas",
+          "key": "volumeL",
+          "column": "volume",
+          "wasm": 1,
+          "native": 1,
+          "diff": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "defaultVsTighterConvergenceRun": {
+        "note": "default-precision run vs \"-high_precision true\" run (which also tightens convergence_tolerance to 1e-12). \"consistent\" means the hp value rounds to the printed default value.",
+        "allConsistent": false,
+        "inconsistentColumns": [
+          "pe"
+        ],
+        "rows": [
+          {
+            "column": "pH",
+            "defaultPrinted": 3.83234,
+            "defaultRaw": "3.83234",
+            "highPrecision": 3.832342378487,
+            "absDiff": 0.0000023784870002430125,
+            "roundingTol": 0.000005000500000000001,
+            "sigDigits": 6,
+            "consistent": true
+          },
+          {
+            "column": "pe",
+            "defaultPrinted": 1.62101,
+            "defaultRaw": "1.62101",
+            "highPrecision": 1.560680941269,
+            "absDiff": 0.06032905873100014,
+            "roundingTol": 0.000005000500000000001,
+            "sigDigits": 6,
+            "consistent": false
+          },
+          {
+            "column": "mass_H2O",
+            "defaultPrinted": 1,
+            "defaultRaw": "1",
+            "highPrecision": 1.00000161255,
+            "absDiff": 0.0000016125499999741777,
+            "roundingTol": 0.50005,
+            "sigDigits": 1,
+            "consistent": true
+          },
+          {
+            "column": "C(4)",
+            "defaultPrinted": 0.044814,
+            "defaultRaw": "4.4814e-02",
+            "highPrecision": 0.04481401750798,
+            "absDiff": 1.7507980003272916e-8,
+            "roundingTol": 5.0005e-7,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "Na",
+            "defaultPrinted": 0.1,
+            "defaultRaw": "1.0000e-01",
+            "highPrecision": 0.09999983874524,
+            "absDiff": 1.612547600032821e-7,
+            "roundingTol": 0.000005000500000000001,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "Cl",
+            "defaultPrinted": 0.1,
+            "defaultRaw": "1.0000e-01",
+            "highPrecision": 0.09999983874524,
+            "absDiff": 1.612547600032821e-7,
+            "roundingTol": 0.000005000500000000001,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_CO2",
+            "defaultPrinted": 0.044559,
+            "defaultRaw": "4.4559e-02",
+            "highPrecision": 0.04455881011207,
+            "absDiff": 1.8988792999802273e-7,
+            "roundingTol": 5.0005e-7,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_HCO3-",
+            "defaultPrinted": 0.00017288,
+            "defaultRaw": "1.7288e-04",
+            "highPrecision": 0.0001728846386838,
+            "absDiff": 4.638683799974928e-9,
+            "roundingTol": 5.0005e-9,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_CO3-2",
+            "defaultPrinted": 1.126e-10,
+            "defaultRaw": "1.1260e-10",
+            "highPrecision": 1.126027718652e-10,
+            "absDiff": 2.7718651999953322e-15,
+            "roundingTol": 5.0005e-15,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_H+",
+            "defaultPrinted": 0.00017826,
+            "defaultRaw": "1.7826e-04",
+            "highPrecision": 0.0001782575113689,
+            "absDiff": 2.488631099995973e-9,
+            "roundingTol": 5.0005e-9,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "m_OH-",
+            "defaultPrinted": 9.0004e-11,
+            "defaultRaw": "9.0004e-11",
+            "highPrecision": 9.000405405628e-11,
+            "absDiff": 5.4056280004183146e-17,
+            "roundingTol": 5.0005e-16,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "si_CO2(g)",
+            "defaultPrinted": 0.1239,
+            "defaultRaw": "0.1239",
+            "highPrecision": 0.123918892046,
+            "absDiff": 0.00001889204600000194,
+            "roundingTol": 0.000050005,
+            "sigDigits": 4,
+            "consistent": true
+          },
+          {
+            "column": "g_CO2(g)",
+            "defaultPrinted": 0.055186,
+            "defaultRaw": "5.5186e-02",
+            "highPrecision": 0.05518591022723,
+            "absDiff": 8.977276999555528e-8,
+            "roundingTol": 5.0005e-7,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "pressure",
+            "defaultPrinted": 1.3401,
+            "defaultRaw": "1.3401e+00",
+            "highPrecision": 1.340129904119,
+            "absDiff": 0.00002990411899994605,
+            "roundingTol": 0.000050005,
+            "sigDigits": 5,
+            "consistent": true
+          },
+          {
+            "column": "volume",
+            "defaultPrinted": 1,
+            "defaultRaw": "1.0000e+00",
+            "highPrecision": 1,
+            "absDiff": 0,
+            "roundingTol": 0.000050005,
+            "sigDigits": 5,
+            "consistent": true
+          }
+        ]
+      },
+      "nativeDefaultVsWasm": {
+        "note": "exact-input native default run (printed values, limited digits) vs WASM reference; diffAbs computed from printed native value",
+        "rows": [
+          {
+            "key": "pH",
+            "column": "pH",
+            "wasm": 3.8323423715990566,
+            "nativeDefaultPrinted": 3.83234,
+            "nativeDefaultRaw": "3.83234",
+            "absDiffPrinted": 0.0000023715990566941514
+          },
+          {
+            "key": "pe",
+            "column": "pe",
+            "wasm": 1.621789045903676,
+            "nativeDefaultPrinted": 1.62101,
+            "nativeDefaultRaw": "1.62101",
+            "absDiffPrinted": 0.0007790459036758346
+          },
+          {
+            "key": "waterKg",
+            "column": "mass_H2O",
+            "wasm": 1.0000016125501825,
+            "nativeDefaultPrinted": 1,
+            "nativeDefaultRaw": "1",
+            "absDiffPrinted": 0.000001612550182494843
+          },
+          {
+            "key": "C(4)",
+            "column": "C(4)",
+            "wasm": 0.044814018913876257,
+            "nativeDefaultPrinted": 0.044814,
+            "nativeDefaultRaw": "4.4814e-02",
+            "absDiffPrinted": 1.8913876256854145e-8
+          },
+          {
+            "key": "Na",
+            "column": "Na",
+            "wasm": 0.09999983873791572,
+            "nativeDefaultPrinted": 0.1,
+            "nativeDefaultRaw": "1.0000e-01",
+            "absDiffPrinted": 1.6126208428335342e-7
+          },
+          {
+            "key": "Cl",
+            "column": "Cl",
+            "wasm": 0.09999983873775257,
+            "nativeDefaultPrinted": 0.1,
+            "nativeDefaultRaw": "1.0000e-01",
+            "absDiffPrinted": 1.612622474306269e-7
+          },
+          {
+            "key": "CO2",
+            "column": "m_CO2",
+            "wasm": 0.044558811511677586,
+            "nativeDefaultPrinted": 0.044559,
+            "nativeDefaultRaw": "4.4559e-02",
+            "absDiffPrinted": 1.8848832241541436e-7
+          },
+          {
+            "key": "HCO3-",
+            "column": "m_HCO3-",
+            "wasm": 0.00017288464026090361,
+            "nativeDefaultPrinted": 0.00017288,
+            "nativeDefaultRaw": "1.7288e-04",
+            "absDiffPrinted": 4.6402609036027415e-9
+          },
+          {
+            "key": "CO3-2",
+            "column": "m_CO3-2",
+            "wasm": 1.126027703986553e-10,
+            "nativeDefaultPrinted": 1.126e-10,
+            "nativeDefaultRaw": "1.1260e-10",
+            "absDiffPrinted": 2.770398655298185e-15
+          },
+          {
+            "key": "H+",
+            "column": "m_H+",
+            "wasm": 0.00017825751420562805,
+            "nativeDefaultPrinted": 0.00017826,
+            "nativeDefaultRaw": "1.7826e-04",
+            "absDiffPrinted": 2.485794371937574e-9
+          },
+          {
+            "key": "OH-",
+            "column": "m_OH-",
+            "wasm": 9.000405217312421e-11,
+            "nativeDefaultPrinted": 9.0004e-11,
+            "nativeDefaultRaw": "9.0004e-11",
+            "absDiffPrinted": 5.217312421471071e-17
+          },
+          {
+            "key": "CO2(g)",
+            "column": "si_CO2(g)",
+            "wasm": 0.12391890218222201,
+            "nativeDefaultPrinted": 0.1239,
+            "nativeDefaultRaw": "0.1239",
+            "absDiffPrinted": 0.00001890218222201645
+          },
+          {
+            "key": "co2Mol",
+            "column": "g_CO2(g)",
+            "wasm": 0.055185909739518785,
+            "nativeDefaultPrinted": 0.055186,
+            "nativeDefaultRaw": "5.5186e-02",
+            "absDiffPrinted": 9.026048121418828e-8
+          },
+          {
+            "key": "pressureAtm",
+            "column": "pressure",
+            "wasm": 1.3401270248517982,
+            "nativeDefaultPrinted": 1.3401,
+            "nativeDefaultRaw": "1.3401e+00",
+            "absDiffPrinted": 0.000027024851798174154
+          },
+          {
+            "key": "volumeL",
+            "column": "volume",
+            "wasm": 1,
+            "nativeDefaultPrinted": 1,
+            "nativeDefaultRaw": "1.0000e+00",
+            "absDiffPrinted": 0
+          }
+        ]
+      },
+      "acceptanceAgainstWasmReference": {
+        "phAbsDiff": 6.887943548861131e-9,
+        "phToleranceAbs": 0.1,
+        "phPass": true,
+        "amountKey": "co2Mol",
+        "amountAbsDiff": 4.877112186330024e-10,
+        "amountRelDiff": 8.837604035795228e-9,
+        "amountToleranceRel": 0.05,
+        "amountPass": true,
+        "pass": true
+      }
+    }
+  ],
+  "allWithinStage0Tolerance": true
+}

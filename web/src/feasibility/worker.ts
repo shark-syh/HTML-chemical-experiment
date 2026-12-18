@@ -34,7 +34,7 @@ function progress(message: EngineError): void {
 async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', bytes)
   return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .map(byte => byte.toString(16).padStart(2, '0'))
     .join('')
     .toUpperCase()
 }
@@ -56,7 +56,7 @@ async function initialise(): Promise<void> {
   const resourceStarted = performance.now()
   const [wasmBuffer, databaseBuffer] = await Promise.all([
     fetchResource(wasmUrl, 'PHREEQC WASM'),
-    fetchResource(databaseUrl, 'phreeqc.dat'),
+    fetchResource(databaseUrl, 'phreeqc.dat')
   ])
   const resourceFetchMs = performance.now() - resourceStarted
   const wasmBytes = new Uint8Array(wasmBuffer)
@@ -67,9 +67,8 @@ async function initialise(): Promise<void> {
   // phreeqc.js 是 Emscripten 生成的 ES 模块（使用 import.meta.url 与 export default），
   // 不能当经典脚本 importScripts；必须用动态 import。传 wasmBinary 可避免它自行再取文件。
   const loaded: unknown = await import(/* @vite-ignore */ glueUrl)
-  const factory = (
-    typeof loaded === 'function' ? loaded : (loaded as { default?: unknown } | null)?.default
-  ) as PhreeqcModuleFactory | undefined
+  const factory = (typeof loaded === 'function' ? loaded : (loaded as { default?: unknown } | null)?.default) as
+    PhreeqcModuleFactory | undefined
   if (typeof factory !== 'function') {
     throw new Error('RESOURCE_FAILED:phreeqc.js: 加载到的模块没有默认工厂函数。')
   }
@@ -82,12 +81,15 @@ async function initialise(): Promise<void> {
     printErr: (text: string) => {
       engineLogs.push(text)
       if (engineLogs.length > 200) engineLogs.shift()
-    },
+    }
   })
   const wasmInitMs = performance.now() - wasmInitStarted
 
   const detectedVersion = detectEmbeddedVersion(wasmBytes)
-  const [wasmSha256, databaseSha256] = await Promise.all([sha256Hex(wasmBytes), sha256Hex(new Uint8Array(databaseBuffer))])
+  const [wasmSha256, databaseSha256] = await Promise.all([
+    sha256Hex(wasmBytes),
+    sha256Hex(new Uint8Array(databaseBuffer))
+  ])
   const info: EngineInfo = {
     engineVersion: detectedVersion,
     detectedVersion,
@@ -103,7 +105,7 @@ async function initialise(): Promise<void> {
     wasmInitMs: Number(wasmInitMs.toFixed(3)),
     worker: true,
     sourceDisclosure:
-      'WebAssembly 二进制来自 npm phreeqc@0.1.0-alpha.1 的预编译 Emscripten 构建（包许可 MIT；运行时自报 IPhreeqc 3.8.6-17100）。它不是 USGS 官方发布的 WebAssembly 构建；本轮未独立重编，也未核验该预编译产物与官方源码的逐字节对应关系。热力学数据库取自 USGS 官方 phreeqc-3.8.6-17100 源码包。完整来源、许可与限制见 docs/PHREEQC_FEASIBILITY.md。',
+      'WebAssembly 二进制来自 npm phreeqc@0.1.0-alpha.1 的预编译 Emscripten 构建（包许可 MIT；运行时自报 IPhreeqc 3.8.6-17100）。它不是 USGS 官方发布的 WebAssembly 构建；本轮未独立重编，也未核验该预编译产物与官方源码的逐字节对应关系。热力学数据库取自 USGS 官方 phreeqc-3.8.6-17100 源码包。完整来源、许可与限制见 docs/PHREEQC_FEASIBILITY.md。'
   }
   scope.postMessage({ type: 'ready', info })
 }
@@ -115,7 +117,7 @@ scope.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
     scope.postMessage({
       type: 'failed',
       runId: request.runId,
-      error: { code: 'NO_SESSION', message: 'PHREEQC Worker 尚未完成初始化，请等待内核就绪后重试。' },
+      error: { code: 'NO_SESSION', message: 'PHREEQC Worker 尚未完成初始化，请等待内核就绪后重试。' }
     })
     return
   }
@@ -128,7 +130,7 @@ scope.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
         type: 'benchmarks',
         runId: request.runId,
         results,
-        wallMs: Number((performance.now() - started).toFixed(3)),
+        wallMs: Number((performance.now() - started).toFixed(3))
       })
     } catch (error) {
       scope.postMessage({
@@ -137,8 +139,8 @@ scope.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
         error: {
           code: 'WORKER_ERROR',
           message: '计算基准时发生未预期的 Worker 异常。',
-          detail: `${describeUnknown(error)}${engineLogs.length > 0 ? `；内核日志（尾部）：${engineLogs.slice(-5).join(' | ')}` : ''}`,
-        },
+          detail: `${describeUnknown(error)}${engineLogs.length > 0 ? `；内核日志（尾部）：${engineLogs.slice(-5).join(' | ')}` : ''}`
+        }
       })
     }
     return
@@ -151,7 +153,7 @@ scope.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
         type: 'errors',
         runId: request.runId,
         suite,
-        wallMs: Number((performance.now() - started).toFixed(3)),
+        wallMs: Number((performance.now() - started).toFixed(3))
       })
     } catch (error) {
       scope.postMessage({
@@ -160,8 +162,8 @@ scope.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
         error: {
           code: 'WORKER_ERROR',
           message: '运行错误探针时发生未预期的 Worker 异常。',
-          detail: `${describeUnknown(error)}${engineLogs.length > 0 ? `；内核日志（尾部）：${engineLogs.slice(-5).join(' | ')}` : ''}`,
-        },
+          detail: `${describeUnknown(error)}${engineLogs.length > 0 ? `；内核日志（尾部）：${engineLogs.slice(-5).join(' | ')}` : ''}`
+        }
       })
     }
   }
@@ -173,6 +175,6 @@ initialise().catch((error: unknown) => {
   progress({
     code: 'RESOURCE_FAILED',
     message: 'PHREEQC 资源加载或 WebAssembly 初始化失败；试件未运行。',
-    detail: message,
+    detail: message
   })
 })

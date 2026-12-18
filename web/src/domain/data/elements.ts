@@ -41,8 +41,7 @@ export const elements: readonly ElementRecord[] = [
   element('Cu', '铜', 63.546),
   element('Ag', '银', 107.87),
   element('S', '硫', 32.06),
-  element('Ba', '钡', 137.33),
-  element('Fe', '铁', 55.845)
+  element('Ba', '钡', 137.33)
 ]
 
 /** 元素符号 → 原子量（g/mol），供 molarMassOf 使用。 */

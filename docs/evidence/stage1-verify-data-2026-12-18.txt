@@ -1,0 +1,145 @@
+
+> web@0.6.0 verify:data
+> node scripts/verify-data.mjs --json ../docs/evidence/stage1-verify-data-2026-12-18.json
+
+
+== A. 校验器闸门与注册表清单 ==
+[PASS] validateRegistry(registry) 无问题
+[PASS] sources 数量 = 11 — 实际 11
+[PASS] elements 数量 = 12 — 实际 12
+[PASS] species 数量 = 24 — 实际 24
+[PASS] reagents 数量 = 13 — 实际 13
+[PASS] constants 数量 = 11 — 实际 11
+[PASS] benchmarks 数量 = 3 — 实际 3
+[PASS] guides 数量 = 19 — 实际 19
+[PASS] boundaries 数量 = 3 — 实际 3
+[PASS] sources 标识唯一且非空 — 11/11
+[PASS] elements 标识唯一且非空 — 12/12
+[PASS] species 标识唯一且非空 — 24/24
+[PASS] reagents 标识唯一且非空 — 13/13
+[PASS] constants 标识唯一且非空 — 11/11
+[PASS] benchmarks 标识唯一且非空 — 3/3
+[PASS] guides 标识唯一且非空 — 19/19
+[PASS] boundaries 标识唯一且非空 — 3/3
+
+== B. 来源登记 ==
+[PASS] 11 个登记来源全部存在
+[PASS] OpenStax Chemistry 2e 按 CC BY-NC-SA 4.0（非商业、相同方式共享）登记，不误标为开放许可 — noncommercial-sharealike / CC-BY-NC-SA-4.0
+[PASS] ICSC 许可未独立核实时保守登记为 citation-only — citation-only
+[PASS] 所有来源引用都能在来源登记表中解析
+
+== C. 元素原子量与物种 ==
+[PASS] 元素清单 = CIAAW 简略值覆盖的 12 种元素 — H, C, N, O, Na, Cl, K, Ca, Cu, Ag, S, Ba
+[PASS] H 原子量 = 1.008 g/mol — 记录 1.008 g/mol
+[PASS] C 原子量 = 12.011 g/mol — 记录 12.011 g/mol
+[PASS] N 原子量 = 14.007 g/mol — 记录 14.007 g/mol
+[PASS] O 原子量 = 15.999 g/mol — 记录 15.999 g/mol
+[PASS] Na 原子量 = 22.99 g/mol — 记录 22.99 g/mol
+[PASS] Cl 原子量 = 35.45 g/mol — 记录 35.45 g/mol
+[PASS] K 原子量 = 39.098 g/mol — 记录 39.098 g/mol
+[PASS] Ca 原子量 = 40.078 g/mol — 记录 40.078 g/mol
+[PASS] Cu 原子量 = 63.546 g/mol — 记录 63.546 g/mol
+[PASS] Ag 原子量 = 107.87 g/mol — 记录 107.87 g/mol
+[PASS] S 原子量 = 32.06 g/mol — 记录 32.06 g/mol
+[PASS] Ba 原子量 = 137.33 g/mol — 记录 137.33 g/mol
+[PASS] 24 个物种 id 与预登记清单一致 — 24 个
+[PASS] 物种 H2O(l)：H2O 组成/电荷/摩尔质量 — 组成 H2O1，电荷 0，M = 18.01500000 g/mol
+[PASS] 物种 H+(aq)：H 组成/电荷/摩尔质量 — 组成 H1，电荷 1，M = 1.008000000 g/mol
+[PASS] 物种 OH-(aq)：OH 组成/电荷/摩尔质量 — 组成 H1O1，电荷 -1，M = 17.00700000 g/mol
+[PASS] 物种 Na+(aq)：Na 组成/电荷/摩尔质量 — 组成 Na1，电荷 1，M = 22.99000000 g/mol
+[PASS] 物种 Cl-(aq)：Cl 组成/电荷/摩尔质量 — 组成 Cl1，电荷 -1，M = 35.45000000 g/mol
+[PASS] 物种 K+(aq)：K 组成/电荷/摩尔质量 — 组成 K1，电荷 1，M = 39.09800000 g/mol
+[PASS] 物种 Ca2+(aq)：Ca 组成/电荷/摩尔质量 — 组成 Ca1，电荷 2，M = 40.07800000 g/mol
+[PASS] 物种 Cu2+(aq)：Cu 组成/电荷/摩尔质量 — 组成 Cu1，电荷 2，M = 63.54600000 g/mol
+[PASS] 物种 Ag+(aq)：Ag 组成/电荷/摩尔质量 — 组成 Ag1，电荷 1，M = 107.8700000 g/mol
+[PASS] 物种 Ba2+(aq)：Ba 组成/电荷/摩尔质量 — 组成 Ba1，电荷 2，M = 137.3300000 g/mol
+[PASS] 物种 NH4+(aq)：NH4 组成/电荷/摩尔质量 — 组成 H4N1，电荷 1，M = 18.03900000 g/mol
+[PASS] 物种 NH3(aq)：NH3 组成/电荷/摩尔质量 — 组成 H3N1，电荷 0，M = 17.03100000 g/mol
+[PASS] 物种 NO3-(aq)：NO3 组成/电荷/摩尔质量 — 组成 N1O3，电荷 -1，M = 62.00400000 g/mol
+[PASS] 物种 SO4-2(aq)：SO4 组成/电荷/摩尔质量 — 组成 O4S1，电荷 -2，M = 96.05600000 g/mol
+[PASS] 物种 CH3COOH(aq)：CH3COOH 组成/电荷/摩尔质量 — 组成 C2H4O2，电荷 0，M = 60.05200000 g/mol
+[PASS] 物种 CH3COO-(aq)：CH3COO 组成/电荷/摩尔质量 — 组成 C2H3O2，电荷 -1，M = 59.04400000 g/mol
+[PASS] 物种 H2CO3(aq)：H2CO3 组成/电荷/摩尔质量 — 组成 C1H2O3，电荷 0，M = 62.02400000 g/mol
+[PASS] 物种 HCO3-(aq)：HCO3 组成/电荷/摩尔质量 — 组成 C1H1O3，电荷 -1，M = 61.01600000 g/mol
+[PASS] 物种 CO3-2(aq)：CO3 组成/电荷/摩尔质量 — 组成 C1O3，电荷 -2，M = 60.00800000 g/mol
+[PASS] 物种 CO2(g)：CO2 组成/电荷/摩尔质量 — 组成 C1O2，电荷 0，M = 44.00900000 g/mol
+[PASS] 物种 BaSO4(s)：BaSO4 组成/电荷/摩尔质量 — 组成 Ba1O4S1，电荷 0，M = 233.3860000 g/mol
+[PASS] 物种 AgCl(s)：AgCl 组成/电荷/摩尔质量 — 组成 Ag1Cl1，电荷 0，M = 143.3200000 g/mol
+[PASS] 物种 CaCO3(s)：CaCO3 组成/电荷/摩尔质量 — 组成 C1Ca1O3，电荷 0，M = 100.0860000 g/mol
+[PASS] 物种 Cu(OH)2(s)：Cu(OH)2 组成/电荷/摩尔质量 — 组成 Cu1H2O2，电荷 0，M = 97.56000000 g/mol
+
+== D. 试剂、分析组分与摩尔质量 ==
+[PASS] 13 种试剂 id 与实验台试剂清单一致 — hcl, naoh, h2so4, cuso4, nacl, na2co3, h2o, koh, cacl2, hac, nahco3, kcl, agno3
+[PASS] 试剂 hcl：HCl 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 Cl1H1；Σz·ν = 0；M = 36.45800000 g/mol（记录 36.458000000000006）
+[PASS] 试剂 naoh：NaOH 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 H1Na1O1；Σz·ν = 0；M = 39.99700000 g/mol（记录 39.997）
+[PASS] 试剂 h2so4：H2SO4 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 H2O4S1；Σz·ν = 0；M = 98.07200000 g/mol（记录 98.072）
+[PASS] 试剂 cuso4：CuSO4 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 Cu1O4S1；Σz·ν = 0；M = 159.6020000 g/mol（记录 159.602）
+[PASS] 试剂 nacl：NaCl 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 Cl1Na1；Σz·ν = 0；M = 58.44000000 g/mol（记录 58.44）
+[PASS] 试剂 na2co3：Na2CO3 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 C1Na2O3；Σz·ν = 0；M = 105.9880000 g/mol（记录 105.988）
+[PASS] 试剂 h2o：H2O 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 H2O1；Σz·ν = 0；M = 18.01500000 g/mol（记录 18.015）
+[PASS] 试剂 koh：KOH 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 H1K1O1；Σz·ν = 0；M = 56.10500000 g/mol（记录 56.105000000000004）
+[PASS] 试剂 cacl2：CaCl2 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 Ca1Cl2；Σz·ν = 0；M = 110.9780000 g/mol（记录 110.97800000000001）
+[PASS] 试剂 hac：CH3COOH 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 C2H4O2；Σz·ν = 0；M = 60.05200000 g/mol（记录 60.052）
+[PASS] 试剂 nahco3：NaHCO3 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 C1H1Na1O3；Σz·ν = 0；M = 84.00600000 g/mol（记录 84.006）
+[PASS] 试剂 kcl：KCl 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 Cl1K1；Σz·ν = 0；M = 74.54800000 g/mol（记录 74.548）
+[PASS] 试剂 agno3：AgNO3 组成、分析组分、电荷守恒、摩尔质量、条件范围与安全信息 — 组分 Ag1N1O3；Σz·ν = 0；M = 169.8740000 g/mol（记录 169.874）
+
+== E. 平衡常数与物理常数 ==
+[PASS] 11 个常数 id 与预登记清单一致 — kw, ka-nh4, ka-hac, ka1-h2co3, ka2-h2co3, ksp-baso4, ksp-agcl, ksp-caco3, ksp-cuoh2, henry-co2, gas-constant-r
+[PASS] 常数 kw = 1e-14 1 — 1.000000000e-14 1；T=298.15；P=1；备选 0
+[PASS] 常数 ka-nh4 = 5.6e-10 1 — 5.600000000e-10 1；T=298.15；P=1；备选 0
+[PASS] 常数 ka-hac = 0.000018 1 — 0.00001800000000 1；T=298.15；P=1；备选 0
+[PASS] 常数 ka1-h2co3 = 4.3e-7 1 — 4.300000000e-7 1；T=298.15；P=1；备选 0
+[PASS] 常数 ka2-h2co3 = 4.7e-11 1 — 4.700000000e-11 1；T=298.15；P=1；备选 1
+[PASS] 常数 ksp-baso4 = 1.1e-10 1 — 1.100000000e-10 1；T=298.15；P=1；备选 1
+[PASS] 常数 ksp-agcl = 1.6e-10 1 — 1.600000000e-10 1；T=298.15；P=1；备选 0
+[PASS] 常数 ksp-caco3 = 8.7e-9 1 — 8.700000000e-9 1；T=298.15；P=1；备选 0
+[PASS] 常数 ksp-cuoh2 = 2.2e-20 1 — 2.200000000e-20 1；T=298.15；P=1；备选 0
+[PASS] 常数 henry-co2 = 0.034061037478270446 mol/(kgw·atm) — 0.03406103748 mol/(kgw·atm)；T=298.15；P=1.01325；备选 0
+[PASS] 常数 gas-constant-r = 8.314462618 J/(mol·K) — 8.314462618 J/(mol·K)；T=—；P=—；备选 0
+[PASS] Weiss (1974) 淡水公式在 298.15 K 复算 K₀ = henry-co2 记录值 — 复算 0.034061037478270446 vs 记录 0.034061037478270446 mol/(kgw·atm)
+[PASS] R 换算：R(L·atm·mol⁻¹·K⁻¹) × 101.325 = R(J·mol⁻¹·K⁻¹) — R = 0.08205736607944733 L·atm·mol⁻¹·K⁻¹
+
+== F. 基准案例（守恒、参考复算、容差、阶段 0 证据） ==
+[PASS] 阶段 0 证据 JSON 存在且可读 — docs/evidence/feasibility-browser-evidence.json
+[PASS] 基准 A：输入组分净电荷为 0，气相初始物种与平衡固相均为电中性 — Σ(n·z) = 0 mol 电荷；水 1 kg；T 298.15 K；P 1 bar
+[PASS] 基准 A：25 °C、1 bar、分析组分仅引用已登记物种 — NH4+(aq) 0.01 mol + Cl-(aq) 0.01 mol
+[PASS] 基准 A：氮守恒 n(NH₄⁺) + n(NH₃) = 0.010 mol，电荷守恒 n(NH₄⁺) + n(H⁺) = n(Cl⁻) — n(NH₄⁺)+n(NH₃)=0.01；n(NH₄⁺)+n(H⁺)=0.01
+[PASS] 基准 A：参考 pH 独立复算 = 5.625957373 — 记录 5.625957372912866
+[PASS] 基准 A：参考物质的量独立复算一致（3 项） — ammonia=0.000002366151930；free-h=0.000002366151930；ammonium=0.009997633848
+[PASS] 基准 A：4 项阶段 0 实测值全部落在声明容差内（pH ±0.1；物质的量相对 5%） — ph: 实测 5.666039682804664 vs 参考 5.625957372912866（Δ=0.040082）；ammonia: 实测 0.0000023636640130239695 vs 参考 0.0000023661519298048697（Δ=-0.1051%）；free-h: 实测 0.000002362245153177312 vs 参考 0.0000023661519298048697（Δ=-0.1651%）；ammonium: 实测 0.009997636335986987 vs 参考 0.009997633848070194（Δ=0.0000%）
+[PASS] 基准 A：验证状态为 stage0-kernel-passed 且证据指向已存在文件
+[PASS] 基准 A：注册表实测值与阶段 0 证据 JSON 一致（证据 pass=true，ok=true） — ph=5.666039682804664；ammonia=0.0000023636640130239695；free-h=0.000002362245153177312；ammonium=0.009997636335986987
+[PASS] 基准 B：输入组分净电荷为 0，气相初始物种与平衡固相均为电中性 — Σ(n·z) = 0 mol 电荷；水 1 kg；T 298.15 K；P 1 bar
+[PASS] 基准 B：25 °C、1 bar、分析组分仅引用已登记物种 — Ba2+(aq) 0.005 mol + SO4-2(aq) 0.005 mol + Na+(aq) 0.01 mol + Cl-(aq) 0.01 mol
+[PASS] 基准 B：Ba、S 物料守恒 n(沉淀) + s = 0.005 mol，沉淀后电荷守恒 2s + n(Na⁺) = 2s + n(Cl⁻) — s=0.00001048808848；n(BaSO₄)=0.004989511912；s+n(BaSO₄)=0.005000000000
+[PASS] 基准 B：参考 pH 独立复算 = 7.000000000 — 记录 7
+[PASS] 基准 B：参考物质的量独立复算一致（1 项） — barite-precipitate=0.004989511912
+[PASS] 基准 B：2 项阶段 0 实测值全部落在声明容差内（pH ±0.1；物质的量相对 5%） — ph: 实测 6.966661048121973 vs 参考 7（Δ=-0.033339）；barite-precipitate: 实测 0.00498095435421363 vs 参考 0.004989511911518299（Δ=-0.1715%）
+[PASS] 基准 B：验证状态为 stage0-kernel-passed 且证据指向已存在文件
+[PASS] 基准 B：注册表实测值与阶段 0 证据 JSON 一致（证据 pass=true，ok=true） — ph=6.966661048121973；barite-precipitate=0.00498095435421363
+[PASS] 基准 C：输入组分净电荷为 0，气相初始物种与平衡固相均为电中性 — Σ(n·z) = 0 mol 电荷；水 1 kg；T 298.15 K；P 1 bar
+[PASS] 基准 C：25 °C、1 bar、分析组分仅引用已登记物种 — Na+(aq) 0.1 mol + H2CO3(aq) 0.1 mol + Cl-(aq) 0.1 mol
+[PASS] 基准 C：碳守恒 n(CO₂,aq) + n(CO₂,g) + n(HCO₃⁻) = 0.100 mol，电荷守恒 [Na⁺] + [H⁺] = [Cl⁻] + [HCO₃⁻] — 碳合计 0.1；电荷残差 -6.667843360785852e-18；β=1.2000234740473015；c=0.045390558126698524
+[PASS] 基准 C：参考 pH 独立复算 = 3.854783011 — 记录 3.8547830108734598
+[PASS] 基准 C：参考物质的量独立复算一致（2 项） — co2-gas=0.05446973525；co2-aq=0.04539055813
+[PASS] 基准 C：3 项阶段 0 实测值全部落在声明容差内（pH ±0.1；物质的量相对 5%） — ph: 实测 3.8323423715990566 vs 参考 3.8547830108734598（Δ=-0.022441）；co2-gas: 实测 0.055185909739518785 vs 参考 0.05446973527613802（Δ=1.3148%）；co2-aq: 实测 0.044558811511677586 vs 参考 0.045390558102744075（Δ=-1.8324%）
+[PASS] 基准 C：验证状态为 stage0-kernel-passed 且证据指向已存在文件
+[PASS] 基准 C：注册表实测值与阶段 0 证据 JSON 一致（证据 pass=true，ok=true） — ph=3.8323423715990566；co2-gas=0.055185909739518785；co2-aq=0.044558811511677586
+
+== G. 引导实验与模型边界 ==
+[PASS] qualitative-bench 引导 = 现有实验台 5 个引导，id 与 web/src/lab.ts 一一对应 — 数据层 dilution, acid-base, precipitation, copper, gas；实验台 dilution, acid-base, precipitation, copper, gas
+[PASS] planned 引导 = 3 个（待阶段 2 数据与规则） — carbonate-stepwise, weak-acid-base, salt-hydrolysis
+[PASS] outside-v1 引导 = 11 个（仅登记，不在 V1 范围） — 11 个
+[PASS] 所有引导引用的试剂 id 都已登记
+[PASS] 19 个引导均带教育部课程标准来源与课程位置
+[PASS] 5 个现有引导都含 ≥3 个可执行步骤，引用试剂的步骤指向已登记试剂且用量为正 — dilution:4 步；acid-base:5 步；precipitation:4 步；copper:3 步；gas:4 步
+[PASS] 现有定性引导只使用已登记试剂（8 种） — cacl2, cuso4, h2o, hcl, na2co3, nacl, nahco3, naoh
+[PASS] 13 个试剂记录的 id、名称与顺序与现有试剂库 web/src/catalog.ts 一一对应 — 13 个试剂；catalog 13 个
+[PASS] v1-qualitative-bench 边界：quantitativePrediction=false、engine=null、supportedGuides=5 个现有引导 — supportedGuides=["dilution","acid-base","precipitation","copper","gas"]
+[PASS] 全部 3 个模型边界均不声称定量预测（quantitativePrediction=false 且 engine=null），且没有任何计划/超范围引导被声明为已支持 — v1-qualitative-bench:5；phase1-data-layer:0；stage0-reference-models:0
+[PASS] 基准案例只作离线对比：基准不在任何模型边界的 supportedGuides 中，实验台仍不提供定量预测 — 阶段 0 实测仅在证据 JSON；界面无定量输出
+
+== 汇总 ==
+检查项：123；通过：123；失败：0
+JSON 报告已写入 ../docs/evidence/stage1-verify-data-2026-12-18.json

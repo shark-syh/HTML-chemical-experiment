@@ -1,0 +1,61 @@
+
+> web@0.6.0 test
+> node --test tests/lab.test.mjs tests/feasibility.test.mjs tests/domain.test.mjs tests/data.test.mjs
+
+✔ 注册表整体通过校验器；各集合数量、顺序与 id 与阶段 1 清单一致 (236.9526ms)
+✔ 12 种元素：采用 CIAAW 2024 简略原子量；铁未登记，任何含 Fe 的化学式都被拒绝 (1.3614ms)
+✔ 24 个物种：化学式可解析且与组成一致，电荷、相态与摩尔质量可由独立常量复算 (1.7732ms)
+✔ 13 种试剂：身份、摩尔质量与分析组分的元素/电荷/质量守恒 (4.392ms)
+✔ 13 种试剂：条件范围、数据状态、安全摘要与引用完整；水无分析浓度 (6.2535ms)
+✔ 来源登记：OpenStax 为非商业相同方式共享；ICSC、ECHA 保守按 citation-only；政府来源为公共领域 (1.6718ms)
+✔ 11 个常数：取值、单位与条件一致；CO₂ 亨利常数可按 Weiss 1974 公式独立复算 (5.4207ms)
+✔ BaSO₄ 与 HCO₃⁻ 的来源冲突保留为备选值，主值不被静默替换 (1.9349ms)
+✔ 基准 A/B/C：参考模型可由登记常数独立复算，输入电中性且限定在 25 °C/1 bar (9.0314ms)
+✔ 基准 A/B/C 的阶段 0 实测值在容差内，并与证据 JSON 逐项一致 (8.2774ms)
+✔ 19 个引导：5 个 live 与实验台一一对应，3 个 planned、11 个 outside-v1 不冒充已交付 (5.3043ms)
+✔ 3 个模型边界：均不声称定量预测，只有 v1-qualitative-bench 支持 5 个 live 引导 (1.7448ms)
+✔ 负向（试剂/物种）：错误摩尔质量、不守恒分析组分、缺安全信息或浓度不合法都会被拒绝 (95.0752ms)
+✔ 负向（常数/基准）：缺引用、重复 id、基准电荷不守恒或伪造实测/证据都会被拒绝 (113.0059ms)
+✔ 负向（来源/引导/边界）：许可说明缺失、未登记引用或引导与边界矛盾都会被拒绝 (114.8382ms)
+✔ 单位换算：同类量纲、温度仿射与非法输入 (23.237ms)
+✔ 同量纲求和与范围判断 (1.2029ms)
+✔ 化学式解析：元素、下标与括号 (6.0621ms)
+✔ 组成合并、比较与摩尔质量 (26.5525ms)
+✔ 原子守恒：配平反应通过，未配平反应失败 (22.155ms)
+✔ 电荷守恒：净离子反应通过，电荷不守恒失败 (21.239ms)
+✔ 守恒审计容差与输入检查 (0.8613ms)
+✔ 结果规则：verified 必须守恒通过且全部为 computed 数值 (105.1278ms)
+✔ 结果规则：estimated 必须带估算标签、假设、边界与可信度 (26.132ms)
+✔ 结果规则：no-reaction 不得夹带估算数值，且须说明范围/来源 (24.9252ms)
+✔ 结果规则：outside-model 与 invalid-input 不得输出定量数值 (4.8248ms)
+✔ 结果规则：数值、证据标签与不确定性必须自洽 (2.6619ms)
+✔ 实验记录：合法操作序列通过，输入越界与未知引用被拒绝 (4.0022ms)
+✔ vendor: binaries, database and licences match recorded SHA-256 and version (423.3661ms)
+✔ reference models: independently computed values are reproducible (9.8229ms)
+✔ benchmark definitions: three cases with explicit conditions, sources and tolerances (6.4648ms)
+✔ kernel: all three benchmarks pass against independent reference models and satisfy balances (709.175ms)
+✔ kernel: repeated runs return identical numbers (deterministic) (555.0409ms)
+✔ errors: probes map to stable codes, invalid database is rejected, worker session recovers (220.2139ms)
+✔ 按名称、下标和普通数字检索，分类在搜索时保持有效 (25.1114ms)
+✔ 累计 400 滴恰好达到 20 mL，拒绝溢出及换入太小的容器 (9.6702ms)
+✔ 拒绝空值、异常数值与超出界面精度的数据，蒸馏水不携带溶质浓度 (1.4393ms)
+✔ 温度设定与测量请求不会改变物料记录或产生读数 (3.5521ms)
+✔ 所有引导都可以逐步完成，撤销后恢复到前一步，错误用量不会推进 (3.9119ms)
+✔ 无法识别的模型、试剂、容器和损坏的历史记录不会被恢复 (1.9345ms)
+✔ 恢复最后一次执行的用量、浓度和测量选项，预置水量不会覆盖默认输入 (1.2021ms)
+✔ 不同试剂组合匹配对应的现象和净离子方程式 (1.6427ms)
+✔ 量少、过浓、过热及相互竞争的路径不绘制确定现象 (2.548ms)
+✔ 撤销或回放操作时可从历史记录重现或移除烧杯中的现象 (3.888ms)
+✔ 逐个加总所有净离子式两侧的原子和电荷，包含碳酸根第一次质子化 (7.8722ms)
+✔ 每个反应物分别限量，原液用量可换算到同一个计量基准 (3.3181ms)
+✔ 碳酸钠逐步加酸按两阶段分配，反向加料按酸余量处理 (2.4941ms)
+✔ 一滴一滴累计到演示门槛，过量试剂、加水与记录不重复触发气泡 (2.2383ms)
+✔ 加入未覆盖的第三种溶质、温度回调或浓度平均后也不能保留错误的沉淀 (0.846ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4841.1135

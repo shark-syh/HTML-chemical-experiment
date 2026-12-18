@@ -29,8 +29,13 @@ function overVessel(path: SVGPathElement | null, x: number, y: number) {
   return !!rim && y >= rim.top - 26 && y <= rim.bottom && x >= rim.left - 6 && x <= rim.right + 6
 }
 
-export function useBenchGestures(state: State, tool: Tool, params: Params,
-  run: (action: Action) => void, report: (problem: string) => void) {
+export function useBenchGestures(
+  state: State,
+  tool: Tool,
+  params: Params,
+  run: (action: Action) => void,
+  report: (problem: string) => void
+) {
   const target = useRef<SVGPathElement>(null)
   const pointer = useRef<Gesture | null>(null)
   const suppressClick = useRef(false)
@@ -69,8 +74,14 @@ export function useBenchGestures(state: State, tool: Tool, params: Params,
   function begin(action: Gesture['action'], event: ReactPointerEvent) {
     if (pointer.current || !event.isPrimary || event.button !== 0 || !target.current?.getClientRects().length) return
     event.currentTarget.setPointerCapture(event.pointerId)
-    pointer.current = { pointerId: event.pointerId, source: event.currentTarget, action,
-      x: event.clientX, y: event.clientY, moved: false }
+    pointer.current = {
+      pointerId: event.pointerId,
+      source: event.currentTarget,
+      action,
+      x: event.clientX,
+      y: event.clientY,
+      moved: false
+    }
   }
   function grab(id: string, event: ReactPointerEvent<HTMLButtonElement>) {
     begin(addition(tool === 'drop' ? 'drop' : 'pour', id, params), event)
@@ -89,7 +100,7 @@ export function useBenchGestures(state: State, tool: Tool, params: Params,
     const over = overVessel(target.current, x, y)
     if (origin.action.kind === 'stir') {
       const rect = target.current!.getBoundingClientRect()
-      const offset = 2 * (x - rect.left) / rect.width - 1
+      const offset = (2 * (x - rect.left)) / rect.width - 1
       setSwing(over ? Math.max(-1, Math.min(1, offset)) : null)
     } else {
       setDrag({ action: origin.action, x, y, over, problem: issue(origin.action, state) })
@@ -122,12 +133,19 @@ export function useBenchGestures(state: State, tool: Tool, params: Params,
   }
 
   return {
-    target, grab, stir, drag, swing,
+    target,
+    grab,
+    stir,
+    drag,
+    swing,
     handlers: {
       onPointerDownCapture: (event: ReactPointerEvent) => {
         if (event.isPrimary && !pointer.current) suppressClick.current = false
       },
-      onPointerMove: move, onPointerUp: end, onPointerCancel: abort, onLostPointerCapture: abort,
+      onPointerMove: move,
+      onPointerUp: end,
+      onPointerCancel: abort,
+      onLostPointerCapture: abort,
       onClickCapture: (event: MouseEvent) => {
         // Pointer capture dispatches a click on the source even after a drag.
         if (event.detail && suppressClick.current) {
@@ -135,7 +153,7 @@ export function useBenchGestures(state: State, tool: Tool, params: Params,
           event.stopPropagation()
           suppressClick.current = false
         }
-      },
-    },
+      }
+    }
   }
 }

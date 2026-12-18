@@ -12,12 +12,12 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(projectRoot, 'index.html'),
-        feasibility: resolve(projectRoot, 'feasibility.html'),
-      },
-    },
+        feasibility: resolve(projectRoot, 'feasibility.html')
+      }
+    }
   },
   // PHREEQC 的 Emscripten glue 是 ES module；Worker 也必须以 module 方式构建。
   worker: {
-    format: 'es',
-  },
+    format: 'es'
+  }
 })

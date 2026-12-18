@@ -1,0 +1,6 @@
+
+> web@0.6.0 format:check
+> prettier --check "src/**/*.{ts,tsx,css}" "tests/**/*.mjs" "scripts/**/*.mjs" package.json tsconfig*.json vite.config.ts .prettierrc.json
+
+Checking formatting...
+All matched files use Prettier code style!

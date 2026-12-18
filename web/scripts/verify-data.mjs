@@ -57,7 +57,7 @@ function money(value) {
 // 独立化学式解析（只处理本数据层出现的元素、下标与括号；不依赖 src/domain/formula.ts）
 // ---------------------------------------------------------------------------
 
-const TWO_LETTER_ELEMENTS = new Set(['Na', 'Cl', 'Ca', 'Cu', 'Ag', 'Ba', 'Fe'])
+const TWO_LETTER_ELEMENTS = new Set(['Na', 'Cl', 'Ca', 'Cu', 'Ag', 'Ba'])
 
 function parseFormula(formula) {
   let i = 0
@@ -137,8 +137,8 @@ function mapText(map) {
 // ---------------------------------------------------------------------------
 
 const EXPECTED_INVENTORY = {
-  sources: 10,
-  elements: 13,
+  sources: 11,
+  elements: 12,
   species: 24,
   reagents: 13,
   constants: 11,
@@ -159,8 +159,7 @@ const EXPECTED_ATOMIC_WEIGHTS = {
   Cu: 63.546,
   Ag: 107.87,
   S: 32.06,
-  Ba: 137.33,
-  Fe: 55.845
+  Ba: 137.33
 }
 
 /** 离子的电荷由常见价态独立给出：H⁺ +1；OH⁻ −1；Na/K/Ag +1；Ca/Cu/Ba +2；NH₄⁺ +1；NO₃⁻ −1；SO₄²⁻ −2；CH₃COO⁻ −1；HCO₃⁻ −1；CO₃²⁻ −2；中性分子/固体 0。 */
@@ -254,6 +253,7 @@ const REQUIRED_SOURCES = [
   'pubchem',
   'niosh-pocket-guide',
   'icsc',
+  'echa-clp-inventory',
   'moe-chemistry-curriculum-2020'
 ]
 
@@ -295,7 +295,7 @@ for (const collection of Object.keys(EXPECTED_INVENTORY)) {
 section('B. 来源登记')
 const sourceIds = new Set(registry.sources.map(source => source.id))
 const missingSources = REQUIRED_SOURCES.filter(id => !sourceIds.has(id))
-check('required', '10 个登记来源全部存在', missingSources.length === 0, missingSources.join(', '))
+check('required', '11 个登记来源全部存在', missingSources.length === 0, missingSources.join(', '))
 const openstax = registry.sources.find(source => source.id === 'openstax-chemistry-2e')
 check(
   'openstax-license',
@@ -342,7 +342,7 @@ section('C. 元素原子量与物种')
 const elementSymbols = registry.elements.map(entry => entry.symbol)
 check(
   'element-set',
-  '元素清单 = CIAAW 简略值覆盖的 13 种元素',
+  '元素清单 = CIAAW 简略值覆盖的 12 种元素',
   elementSymbols.length === Object.keys(EXPECTED_ATOMIC_WEIGHTS).length &&
     Object.keys(EXPECTED_ATOMIC_WEIGHTS).every(symbol => elementSymbols.includes(symbol)),
   elementSymbols.join(', ')

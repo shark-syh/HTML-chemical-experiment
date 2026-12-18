@@ -11,7 +11,7 @@ import {
   REFERENCE_SOURCES,
   referenceAcidBasePh,
   referenceBaritePrecipitation,
-  referenceCarbonateGas,
+  referenceCarbonateGas
 } from '../src/feasibility/benchmarks.ts'
 import { detectEmbeddedVersion, runBenchmarks, runErrorSuite } from '../src/feasibility/engine.ts'
 
@@ -29,7 +29,7 @@ const SHA256 = {
   'phreeqc.wasm': 'F942966FAFBB8DCDD73D65995CA2062D1D0E4A2436E187E859FCDA8C5CC3EC0B',
   'phreeqc.dat': '59373961D648DFBF68A40744060C1D64F57ECBEC98F4F5FB89F3A1B4213CCD10',
   'LICENSE.npm-phreeqc.txt': '6C6D34AC3BDD1EECE4883178371356E7CFC37729D303E9FFB4D9E88AC645EF95',
-  'NOTICE.txt': 'F5C97C1C0FEA8C27096D3E7B298A627264A71683DC2DEBB374D07BAAEA168B34',
+  'NOTICE.txt': 'F5C97C1C0FEA8C27096D3E7B298A627264A71683DC2DEBB374D07BAAEA168B34'
 }
 
 function sha256(buffer) {
@@ -39,7 +39,7 @@ function sha256(buffer) {
 function near(actual, expected, tolerance, label) {
   assert.ok(
     Math.abs(actual - expected) <= tolerance,
-    `${label}: actual ${actual}, expected ${expected}, tolerance ${tolerance}`,
+    `${label}: actual ${actual}, expected ${expected}, tolerance ${tolerance}`
   )
 }
 
@@ -79,8 +79,14 @@ test('reference models: independently computed values are reproducible', () => {
 })
 
 test('benchmark definitions: three cases with explicit conditions, sources and tolerances', () => {
-  assert.deepEqual(BENCHMARKS.map((item) => item.id), ['acid-base', 'precipitation', 'gas'])
-  assert.deepEqual(BENCHMARKS.map((item) => item.code), ['A', 'B', 'C'])
+  assert.deepEqual(
+    BENCHMARKS.map(item => item.id),
+    ['acid-base', 'precipitation', 'gas']
+  )
+  assert.deepEqual(
+    BENCHMARKS.map(item => item.code),
+    ['A', 'B', 'C']
+  )
   for (const item of BENCHMARKS) {
     assert.match(item.input, /SELECTED_OUTPUT/)
     assert.match(item.input, /END/)
@@ -101,7 +107,7 @@ test('benchmark definitions: three cases with explicit conditions, sources and t
 
 test('kernel: all three benchmarks pass against independent reference models and satisfy balances', () => {
   const results = runBenchmarks(phreeqc, databaseText)
-  const byId = Object.fromEntries(results.map((item) => [item.id, item]))
+  const byId = Object.fromEntries(results.map(item => [item.id, item]))
 
   for (const result of results) {
     assert.equal(result.ok, true, `${result.id} ok: ${JSON.stringify(result.error)}`)
@@ -126,13 +132,15 @@ test('kernel: all three benchmarks pass against independent reference models and
   near(acid.totals['N(-3)'], 0.01, 1e-12, 'A total N(-3)')
   near(acid.totals.Cl, 0.01, 1e-12, 'A total Cl')
   assert.deepEqual(Object.keys(acid.totals).sort(), ['Cl', 'N(-3)'])
-  assert.ok('NH4+' in acid.molalities && 'NH3' in acid.molalities && 'H+' in acid.molalities && 'OH-' in acid.molalities)
+  assert.ok(
+    'NH4+' in acid.molalities && 'NH3' in acid.molalities && 'H+' in acid.molalities && 'OH-' in acid.molalities
+  )
   near(acid.molalities['NH4+'] + acid.molalities.NH3, acid.totals['N(-3)'], 1e-9, 'A nitrogen balance')
   near(
     acid.molalities['NH4+'] + acid.molalities['H+'],
     acid.totals.Cl + acid.molalities['OH-'],
     1e-8,
-    'A charge balance',
+    'A charge balance'
   )
 
   // B: 重晶石沉淀
@@ -196,7 +204,7 @@ test('errors: probes map to stable codes, invalid database is rejected, worker s
   assert.match(RECOVERY_INPUT, /Cl 0\.010/)
   const suite = runErrorSuite(phreeqc, databaseText)
   assert.equal(suite.passed, true)
-  const byId = Object.fromEntries(suite.probes.map((probe) => [probe.id, probe]))
+  const byId = Object.fromEntries(suite.probes.map(probe => [probe.id, probe]))
   assert.deepEqual(Object.keys(byId).sort(), ['empty-input', 'invalid-database', 'unknown-element', 'unknown-phase'])
   assert.equal(byId['empty-input'].expectedCode, 'EMPTY_INPUT')
   assert.equal(byId['unknown-element'].expectedCode, 'INPUT_REJECTED')
@@ -217,5 +225,5 @@ test('errors: probes map to stable codes, invalid database is rejected, worker s
 
   // 异常之后同一模块仍然能继续运行三个基准，而不是只恢复一个简单输入。
   const after = runBenchmarks(phreeqc, databaseText)
-  assert.ok(after.every((item) => item.ok && item.pass))
+  assert.ok(after.every(item => item.ok && item.pass))
 })

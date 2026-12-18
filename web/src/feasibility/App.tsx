@@ -16,20 +16,10 @@ import {
   RotateCw,
   ShieldAlert,
   ShieldCheck,
-  TriangleAlert,
+  TriangleAlert
 } from 'lucide-react'
-import {
-  ACCESSED,
-  BENCHMARKS,
-  REFERENCE_SOURCES,
-  type BenchmarkDefinition,
-  type SourceRef,
-} from './benchmarks.ts'
-import type {
-  BenchmarkResult,
-  ErrorSuiteResult,
-  FeasibilitySnapshot,
-} from './contracts.ts'
+import { ACCESSED, BENCHMARKS, REFERENCE_SOURCES, type BenchmarkDefinition, type SourceRef } from './benchmarks.ts'
+import type { BenchmarkResult, ErrorSuiteResult, FeasibilitySnapshot } from './contracts.ts'
 import { buildEvidence } from './evidence.ts'
 import {
   formatMib,
@@ -38,7 +28,7 @@ import {
   formatRaw,
   formatSigned,
   formatSignedPercent,
-  formatValue,
+  formatValue
 } from './format.ts'
 import { useFeasibility } from './useFeasibility.ts'
 
@@ -50,7 +40,7 @@ function sourcesFor(definition: BenchmarkDefinition): SourceRef[] {
   const sources: SourceRef[] = [definition.reference.ph.source]
   if (definition.reference.amount) sources.push(definition.reference.amount.source)
   if (definition.id === 'gas') sources.push(REFERENCE_SOURCES.weissCompilation, REFERENCE_SOURCES.codataR)
-  return sources.filter((source, index) => sources.findIndex((item) => item.url === source.url) === index)
+  return sources.filter((source, index) => sources.findIndex(item => item.url === source.url) === index)
 }
 
 function errorRatio(definition: BenchmarkDefinition, result: BenchmarkResult | undefined): number | null {
@@ -79,7 +69,13 @@ function CopyButton({ text, label = '复制' }: { text: string; label?: string }
 
   return (
     <button type="button" className="fs-copy" onClick={() => void copy()}>
-      {state === 'copied' ? <ClipboardCheck size={14} aria-hidden="true" /> : state === 'failed' ? <CircleAlert size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+      {state === 'copied' ? (
+        <ClipboardCheck size={14} aria-hidden="true" />
+      ) : state === 'failed' ? (
+        <CircleAlert size={14} aria-hidden="true" />
+      ) : (
+        <Copy size={14} aria-hidden="true" />
+      )}
       <span aria-live="polite">{state === 'copied' ? '已复制' : state === 'failed' ? '复制失败' : label}</span>
     </button>
   )
@@ -94,16 +90,10 @@ function PassBadge({ pass, label }: { pass: boolean; label?: string }) {
   )
 }
 
-function InstrumentPanel({
-  snapshot,
-  allPass,
-}: {
-  snapshot: FeasibilitySnapshot
-  allPass: boolean
-}) {
+function InstrumentPanel({ snapshot, allPass }: { snapshot: FeasibilitySnapshot; allPass: boolean }) {
   const { info, results, errorSuite, wallMs, status } = snapshot
-  const passedBenchmarks = results.filter((result) => result.pass).length
-  const passedProbes = errorSuite ? errorSuite.probes.filter((probe) => probe.passed).length : 0
+  const passedBenchmarks = results.filter(result => result.pass).length
+  const passedProbes = errorSuite ? errorSuite.probes.filter(probe => probe.passed).length : 0
   const probeTotal = errorSuite ? errorSuite.probes.length : 4
   const recoveryPassed = errorSuite?.recovery.passed === true
   const initialisationMs = info ? info.resourceFetchMs + info.wasmInitMs : null
@@ -153,9 +143,7 @@ function InstrumentPanel({
           </div>
         </div>
         <div className="fs-count fs-count-small">
-          <strong data-testid="error-count">
-            {errorSuite ? `${passedProbes} / ${probeTotal}` : '—'}
-          </strong>
+          <strong data-testid="error-count">{errorSuite ? `${passedProbes} / ${probeTotal}` : '—'}</strong>
           <div>
             <span>错误探针拦截</span>
             <small>异常后恢复：{errorSuite ? (recoveryPassed ? '通过' : '未通过') : '待运行'}</small>
@@ -164,12 +152,15 @@ function InstrumentPanel({
       </div>
 
       <div className="fs-meters" aria-label="误差占容差比例">
-        {BENCHMARKS.map((definition) => {
-          const result = results.find((item) => item.id === definition.id)
+        {BENCHMARKS.map(definition => {
+          const result = results.find(item => item.id === definition.id)
           const ratio = errorRatio(definition, result)
           const width = ratio === null ? 0 : Math.min(100, ratio * 100)
           return (
-            <div className={cx('fs-meter', result && !result.pass && 'is-fail', ratio === null && 'is-waiting')} key={definition.id}>
+            <div
+              className={cx('fs-meter', result && !result.pass && 'is-fail', ratio === null && 'is-waiting')}
+              key={definition.id}
+            >
               <div className="fs-meter-head">
                 <span>
                   <b>{definition.code}</b> {definition.tag}
@@ -236,7 +227,7 @@ function RawOutputTable({ result }: { result: BenchmarkResult }) {
         <thead>
           <tr>
             <th scope="col">#</th>
-            {table.columns.map((column) => (
+            {table.columns.map(column => (
               <th scope="col" key={column}>
                 {column}
               </th>
@@ -247,7 +238,7 @@ function RawOutputTable({ result }: { result: BenchmarkResult }) {
           {table.rows.map((row, index) => (
             <tr key={index} className={index === table.rows.length - 1 ? 'is-final' : undefined}>
               <th scope="row">{index + 1}</th>
-              {table.columns.map((column) => (
+              {table.columns.map(column => (
                 <td key={column}>{formatRaw(row[column] ?? null)}</td>
               ))}
             </tr>
@@ -306,38 +297,39 @@ function TargetTable({ result }: { result: BenchmarkResult }) {
 }
 
 function SpeciesBlock({ definition, result }: { definition: BenchmarkDefinition; result: BenchmarkResult }) {
-  const extra = definition.focus === 'precipitate'
-    ? result.equilibriumPhases.Barite !== undefined && (
-        <div className="fs-extra-row">
-          <span>
-            <b>Barite 固相</b> {formatValue(result.equilibriumPhases.Barite, 7)} mol
-          </span>
-          <span>
-            <b>SI(Barite)</b> {formatValue(result.saturationIndices.Barite, 5)}
-          </span>
-          <span>
-            <b>残余总 Ba</b> {formatValue(result.totals.Ba, 6)} mol/kgw
-          </span>
-        </div>
-      )
-    : definition.focus === 'gas'
-      ? result.gas && (
+  const extra =
+    definition.focus === 'precipitate'
+      ? result.equilibriumPhases.Barite !== undefined && (
           <div className="fs-extra-row">
             <span>
-              <b>CO₂(g)</b> {formatValue(result.gas.co2Mol, 7)} mol
+              <b>Barite 固相</b> {formatValue(result.equilibriumPhases.Barite, 7)} mol
             </span>
             <span>
-              <b>分压</b> {formatValue(result.gas.pressureAtm, 6)} atm
+              <b>SI(Barite)</b> {formatValue(result.saturationIndices.Barite, 5)}
             </span>
             <span>
-              <b>顶空</b> {formatValue(result.gas.volumeL, 3)} L
-            </span>
-            <span>
-              <b>总溶解 C(4)</b> {formatValue(result.totals['C(4)'], 6)} mol/kgw
+              <b>残余总 Ba</b> {formatValue(result.totals.Ba, 6)} mol/kgw
             </span>
           </div>
         )
-      : null
+      : definition.focus === 'gas'
+        ? result.gas && (
+            <div className="fs-extra-row">
+              <span>
+                <b>CO₂(g)</b> {formatValue(result.gas.co2Mol, 7)} mol
+              </span>
+              <span>
+                <b>分压</b> {formatValue(result.gas.pressureAtm, 6)} atm
+              </span>
+              <span>
+                <b>顶空</b> {formatValue(result.gas.volumeL, 3)} L
+              </span>
+              <span>
+                <b>总溶解 C(4)</b> {formatValue(result.totals['C(4)'], 6)} mol/kgw
+              </span>
+            </div>
+          )
+        : null
 
   return (
     <div className="fs-species">
@@ -355,10 +347,11 @@ function SpeciesBlock({ definition, result }: { definition: BenchmarkDefinition;
             </tr>
           </thead>
           <tbody>
-            {definition.species.map((species) => {
-              const key = species.column.startsWith('m_') && species.column.endsWith('(mol/kgw)')
-                ? species.column.slice(2, -9)
-                : species.column
+            {definition.species.map(species => {
+              const key =
+                species.column.startsWith('m_') && species.column.endsWith('(mol/kgw)')
+                  ? species.column.slice(2, -9)
+                  : species.column
               const value = result.molalities[key]
               return (
                 <tr key={species.column}>
@@ -381,7 +374,7 @@ function SpeciesBlock({ definition, result }: { definition: BenchmarkDefinition;
 function BenchmarkCard({
   definition,
   result,
-  status,
+  status
 }: {
   definition: BenchmarkDefinition
   result?: BenchmarkResult
@@ -430,7 +423,7 @@ function BenchmarkCard({
       <p className="fs-benchmark-summary">{definition.summary}</p>
 
       <div className="fs-condition-row" aria-label="实验条件">
-        {definition.conditions.map((condition) => (
+        {definition.conditions.map(condition => (
           <span className="fs-condition" key={condition}>
             {condition}
           </span>
@@ -467,7 +460,11 @@ function BenchmarkCard({
                     ? `${formatValue(reference.amount.value, 7)} ${reference.amount.unit}`
                     : '—'}
               </strong>
-              <small>{definition.focus === 'ph' ? '独立理想近似；不是实验测量' : `${reference.amount?.label ?? ''} · 独立理想近似`}</small>
+              <small>
+                {definition.focus === 'ph'
+                  ? '独立理想近似；不是实验测量'
+                  : `${reference.amount?.label ?? ''} · 独立理想近似`}
+              </small>
             </div>
           </div>
 
@@ -488,7 +485,9 @@ function BenchmarkCard({
                 </p>
               </div>
             )}
-            <p className="fs-formula-note">误差定义：pH 为“实测 − 参考”；物质的量为“(实测 − 参考) ÷ 参考 × 100%”。判定使用未四舍五入的原始数值。</p>
+            <p className="fs-formula-note">
+              误差定义：pH 为“实测 − 参考”；物质的量为“(实测 − 参考) ÷ 参考 × 100%”。判定使用未四舍五入的原始数值。
+            </p>
           </div>
 
           <SpeciesBlock definition={definition} result={result} />
@@ -506,7 +505,7 @@ function BenchmarkCard({
       <div className="fs-sources">
         <span className="fs-sources-label">参考来源 · 访问日期 {ACCESSED}</span>
         <ul>
-          {sourcesFor(definition).map((source) => (
+          {sourcesFor(definition).map(source => (
             <li key={source.url}>
               <a href={source.url} target="_blank" rel="noreferrer noopener">
                 {source.label}
@@ -585,7 +584,7 @@ function BenchmarkCard({
 }
 
 function ErrorSection({ suite, status }: { suite: ErrorSuiteResult | null; status: FeasibilitySnapshot['status'] }) {
-  const passed = suite ? suite.probes.filter((probe) => probe.passed).length : 0
+  const passed = suite ? suite.probes.filter(probe => probe.passed).length : 0
   return (
     <section className="fs-panel" id="errors" aria-labelledby="errors-heading">
       <div className="fs-panel-head">
@@ -593,12 +592,15 @@ function ErrorSection({ suite, status }: { suite: ErrorSuiteResult | null; statu
           <p className="fs-eyebrow">04 · 错误路径与恢复</p>
           <h2 id="errors-heading">出错时，界面说清楚；修好后，Worker 还能继续。</h2>
           <p className="fs-panel-lede">
-            健康路径只证明“会算”。这一节专门送入四类坏输入，检查错误被映射成可读信息、不会被当成成功结果，并且异常之后同一个 Worker 仍能完成一组正常计算。
+            健康路径只证明“会算”。这一节专门送入四类坏输入，检查错误被映射成可读信息、不会被当成成功结果，并且异常之后同一个
+            Worker 仍能完成一组正常计算。
           </p>
         </div>
         {suite && (
           <div className={cx('fs-panel-score', suite.passed ? 'is-pass' : 'is-fail')} data-testid="error-suite-score">
-            <strong>{passed} / {suite.probes.length}</strong>
+            <strong>
+              {passed} / {suite.probes.length}
+            </strong>
             <span>探针被正确拦截</span>
             <small>异常后恢复：{suite.recovery.passed ? '通过' : '未通过'}</small>
           </div>
@@ -635,8 +637,15 @@ function ErrorSection({ suite, status }: { suite: ErrorSuiteResult | null; statu
             ))}
           </div>
 
-          <div className={cx('fs-recovery', suite.recovery.passed ? 'is-pass' : 'is-fail')} data-testid="recovery-result">
-            {suite.recovery.passed ? <ShieldCheck size={20} aria-hidden="true" /> : <ShieldAlert size={20} aria-hidden="true" />}
+          <div
+            className={cx('fs-recovery', suite.recovery.passed ? 'is-pass' : 'is-fail')}
+            data-testid="recovery-result"
+          >
+            {suite.recovery.passed ? (
+              <ShieldCheck size={20} aria-hidden="true" />
+            ) : (
+              <ShieldAlert size={20} aria-hidden="true" />
+            )}
             <div>
               <strong>异常后恢复验证：{suite.recovery.passed ? '通过' : '未通过'}</strong>
               <p>
@@ -649,7 +658,10 @@ function ErrorSection({ suite, status }: { suite: ErrorSuiteResult | null; statu
 
           <p className="fs-error-note">
             <Info size={15} aria-hidden="true" />
-            说明：预编译内核抛出的是数值型 embind 异常，没有稳定的可读错误文本或固定数字。因此探针只核对“错误类别被正确映射、Worker 未崩溃并能继续计算”，不把某次异常数字当作错误码承诺。未知元素探针的返回码为 0，但组分计数为 0（残留的 SELECTED_OUTPUT 表不可信），由应用层判为 INPUT_REJECTED；该启发式不保证覆盖所有非法输入。
+            说明：预编译内核抛出的是数值型 embind
+            异常，没有稳定的可读错误文本或固定数字。因此探针只核对“错误类别被正确映射、Worker
+            未崩溃并能继续计算”，不把某次异常数字当作错误码承诺。未知元素探针的返回码为 0，但组分计数为 0（残留的
+            SELECTED_OUTPUT 表不可信），由应用层判为 INPUT_REJECTED；该启发式不保证覆盖所有非法输入。
           </p>
         </>
       )}
@@ -665,7 +677,8 @@ function ProvenanceSection() {
           <p className="fs-eyebrow">05 · 来源、许可与边界</p>
           <h2 id="sources-heading">每个版本、每个常数、每条边界，都能回溯。</h2>
           <p className="fs-panel-lede">
-            这里区分三样东西：USGS 的数据库与规范、npm 上的第三方预编译内核、独立参考模型使用的教科书与文献常数。它们不是同一个来源，也不互相替代。
+            这里区分三样东西：USGS 的数据库与规范、npm
+            上的第三方预编译内核、独立参考模型使用的教科书与文献常数。它们不是同一个来源，也不互相替代。
           </p>
         </div>
       </div>
@@ -678,7 +691,8 @@ function ProvenanceSection() {
           <p className="fs-eyebrow">热力学数据库 · USGS 官方</p>
           <h3>phreeqc.dat</h3>
           <p>
-            取自 USGS 官方 <code>phreeqc-3.8.6-17100</code> 源码包，随包保留 USGS User Rights Notice。该声明允许使用、复制、修改和分发；分发时须附声明、标明修改、致谢 USGS，且不得暗示 USGS 背书。
+            取自 USGS 官方 <code>phreeqc-3.8.6-17100</code> 源码包，随包保留 USGS User Rights
+            Notice。该声明允许使用、复制、修改和分发；分发时须附声明、标明修改、致谢 USGS，且不得暗示 USGS 背书。
           </p>
           <div className="fs-provenance-links">
             <a href="/third_party/phreeqc/NOTICE.txt" target="_blank" rel="noreferrer noopener">
@@ -697,7 +711,9 @@ function ProvenanceSection() {
           <p className="fs-eyebrow">WASM 内核 · 第三方预编译</p>
           <h3>phreeqc@0.1.0-alpha.1</h3>
           <p>
-            来自 npm 包 <code>phreeqc</code>（MIT；随包 NOTICE 含 SUNDIALS/CVODE 的 BSD 声明），运行后自报 IPhreeqc <code>3.8.6-17100</code>。它是第三方预编译产物，不是 USGS 官方发布的 WASM；本轮未从官方源码独立重编，不能把二进制完整性等同于官方源码的可复现构建。
+            来自 npm 包 <code>phreeqc</code>（MIT；随包 NOTICE 含 SUNDIALS/CVODE 的 BSD 声明），运行后自报 IPhreeqc{' '}
+            <code>3.8.6-17100</code>。它是第三方预编译产物，不是 USGS 官方发布的
+            WASM；本轮未从官方源码独立重编，不能把二进制完整性等同于官方源码的可复现构建。
           </p>
           <div className="fs-provenance-links">
             <a href="/third_party/phreeqc/LICENSE.npm-phreeqc.txt" target="_blank" rel="noreferrer noopener">
@@ -706,7 +722,11 @@ function ProvenanceSection() {
             <a href="/third_party/phreeqc/NOTICE.txt" target="_blank" rel="noreferrer noopener">
               第三方声明 <ExternalLink size={13} aria-hidden="true" />
             </a>
-            <a href="https://github.com/shark-syh/HTML-chemical-experiment/blob/main/docs/PHREEQC_FEASIBILITY.md" target="_blank" rel="noreferrer noopener">
+            <a
+              href="https://github.com/shark-syh/HTML-chemical-experiment/blob/main/docs/PHREEQC_FEASIBILITY.md"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               完整证据文档 <ExternalLink size={13} aria-hidden="true" />
             </a>
           </div>
@@ -719,13 +739,23 @@ function ProvenanceSection() {
           <p className="fs-eyebrow">独立参考 · 常数与公式</p>
           <h3>不拿内核输出去证明它自己</h3>
           <p>
-            三组参考值分别来自 OpenStax Chemistry 2e 的 Ka/Kw 数据、IUPAC DIDAC E16 的 BaSO₄ 溶度积、Weiss (1974) 淡水 K₀ 参数化、NIST CODATA 气体常数，以及 Dickson &amp; Goyet (1991) 的汇编。仅引用单个常数、公式与事实数据并逐项标注；参考推导故意简化，差异在每张卡中解释。
+            三组参考值分别来自 OpenStax Chemistry 2e 的 Ka/Kw 数据、IUPAC DIDAC E16 的 BaSO₄ 溶度积、Weiss (1974) 淡水
+            K₀ 参数化、NIST CODATA 气体常数，以及 Dickson &amp; Goyet (1991)
+            的汇编。仅引用单个常数、公式与事实数据并逐项标注；参考推导故意简化，差异在每张卡中解释。
           </p>
           <div className="fs-provenance-links">
-            <a href="https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids" target="_blank" rel="noreferrer noopener">
+            <a
+              href="https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               OpenStax 数据表 <ExternalLink size={13} aria-hidden="true" />
             </a>
-            <a href="https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm" target="_blank" rel="noreferrer noopener">
+            <a
+              href="https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               IUPAC DIDAC E16 <ExternalLink size={13} aria-hidden="true" />
             </a>
           </div>
@@ -744,19 +774,24 @@ function ProvenanceSection() {
         </div>
         <ul>
           <li>
-            <strong>不是官方构建：</strong>使用的是 npm 上的第三方预编译 WASM；官方源码与数据库可以获取并有明确许可，但“从官方源码独立重编并逐项比对”尚未完成。
+            <strong>不是官方构建：</strong>使用的是 npm 上的第三方预编译
+            WASM；官方源码与数据库可以获取并有明确许可，但“从官方源码独立重编并逐项比对”尚未完成。
           </li>
           <li>
-            <strong>不是完整适用域：</strong>只实测了当前包、当前 <code>phreeqc.dat</code> 和三组 25 °C 案例；不能外推到高温、高盐、氧化还原、其他数据库或动力学。
+            <strong>不是完整适用域：</strong>只实测了当前包、当前 <code>phreeqc.dat</code> 和三组 25 °C
+            案例；不能外推到高温、高盐、氧化还原、其他数据库或动力学。
           </li>
           <li>
-            <strong>不是实验标定：</strong>三组参考值是独立理想近似；在容差内说明模型与这些近似自洽，不说明它已与真实实验数据核验。
+            <strong>不是实验标定：</strong>
+            三组参考值是独立理想近似；在容差内说明模型与这些近似自洽，不说明它已与真实实验数据核验。
           </li>
           <li>
-            <strong>不是完整产品：</strong>试件未接入主实验台，v0.3.0 的实验台仍是定性演示，不会调用这里的 PHREEQC 内核。
+            <strong>不是完整产品：</strong>试件未接入主实验台，v0.3.0 的实验台仍是定性演示，不会调用这里的 PHREEQC
+            内核。
           </li>
           <li>
-            <strong>不是穷尽错误覆盖：</strong>应用层只对已测试的四类坏输入与恢复路径负责；实验台接入前仍需处理超时、取消、并发与更多非法输入，并补做其他浏览器验证。
+            <strong>不是穷尽错误覆盖：</strong>
+            应用层只对已测试的四类坏输入与恢复路径负责；实验台接入前仍需处理超时、取消、并发与更多非法输入，并补做其他浏览器验证。
           </li>
         </ul>
       </div>
@@ -769,7 +804,8 @@ export default function App() {
   const [exportNote, setExportNote] = useState('')
   const results = snapshot.results
   const errorSuite = snapshot.errorSuite
-  const allPass = results.length === BENCHMARKS.length && results.every((result) => result.pass) && errorSuite?.passed === true
+  const allPass =
+    results.length === BENCHMARKS.length && results.every(result => result.pass) && errorSuite?.passed === true
   const canExport = snapshot.status === 'done' && snapshot.info !== null
 
   function handleExport() {
@@ -782,9 +818,9 @@ export default function App() {
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         viewport: { width: window.innerWidth, height: window.innerHeight },
         pageUrl: window.location.href,
-        origin: window.location.origin,
+        origin: window.location.origin
       },
-      exportedAt,
+      exportedAt
     )
     const blob = new Blob([JSON.stringify(evidence, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
@@ -795,7 +831,9 @@ export default function App() {
     link.click()
     link.remove()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setExportNote(`已生成证据 JSON（${new Date(exportedAt).toLocaleTimeString('zh-CN', { hour12: false })}）：只含本次运行与原始输出，未上传网络。`)
+    setExportNote(
+      `已生成证据 JSON（${new Date(exportedAt).toLocaleTimeString('zh-CN', { hour12: false })}）：只含本次运行与原始输出，未上传网络。`
+    )
   }
 
   return (
@@ -829,14 +867,27 @@ export default function App() {
               <em>再谈实验台。</em>
             </h1>
             <p className="fs-lede">
-              这是阶段 0 的最小可审查试件：把 USGS 的 <code>phreeqc.dat</code> 与预编译 PHREEQC WASM 放进浏览器 Worker，在本地跑三组有独立参考值的化学平衡。这里不展示动画，只展示输入、输出、误差、错误路径和耗时。
+              这是阶段 0 的最小可审查试件：把 USGS 的 <code>phreeqc.dat</code> 与预编译 PHREEQC WASM 放进浏览器
+              Worker，在本地跑三组有独立参考值的化学平衡。这里不展示动画，只展示输入、输出、误差、错误路径和耗时。
             </p>
             <div className="fs-actions">
-              <button type="button" className="fs-button fs-button-primary" onClick={runAll} disabled={isRunning} data-testid="run-all">
+              <button
+                type="button"
+                className="fs-button fs-button-primary"
+                onClick={runAll}
+                disabled={isRunning}
+                data-testid="run-all"
+              >
                 <RotateCw size={17} className={isRunning ? 'fs-spin' : undefined} aria-hidden="true" />
                 {isRunning ? '正在验证…' : '运行全部验证'}
               </button>
-              <button type="button" className="fs-button fs-button-ghost" onClick={handleExport} disabled={!canExport} data-testid="export-evidence">
+              <button
+                type="button"
+                className="fs-button fs-button-ghost"
+                onClick={handleExport}
+                disabled={!canExport}
+                data-testid="export-evidence"
+              >
                 <Download size={17} aria-hidden="true" />
                 导出证据 JSON
               </button>
@@ -873,7 +924,9 @@ export default function App() {
                   <code>{snapshot.fatalError.detail}</code>
                 </pre>
               )}
-              <p className="fs-fatal-hint">失败不会被当作通过。请检查本地资源后点击“运行全部验证”重试；本页不会回退到估算或预填数字。</p>
+              <p className="fs-fatal-hint">
+                失败不会被当作通过。请检查本地资源后点击“运行全部验证”重试；本页不会回退到估算或预填数字。
+              </p>
             </div>
           </section>
         )}
@@ -885,7 +938,8 @@ export default function App() {
               <h2 id="benchmarks-heading">三组可复算的平衡，三套不来自内核的参考。</h2>
             </div>
             <p className="fs-section-note">
-              条件统一为 25 °C、1 kg 水、<code>phreeqc.dat</code>；每组都保存完整输入、原始 SELECTED_OUTPUT、物种浓度与误差。实测值只来自本次运行。
+              条件统一为 25 °C、1 kg 水、<code>phreeqc.dat</code>；每组都保存完整输入、原始
+              SELECTED_OUTPUT、物种浓度与误差。实测值只来自本次运行。
             </p>
           </div>
 
@@ -902,11 +956,11 @@ export default function App() {
           </div>
 
           <div className="fs-benchmark-list">
-            {BENCHMARKS.map((definition) => (
+            {BENCHMARKS.map(definition => (
               <BenchmarkCard
                 definition={definition}
                 key={definition.id}
-                result={results.find((result) => result.id === definition.id)}
+                result={results.find(result => result.id === definition.id)}
                 status={snapshot.status}
               />
             ))}
@@ -924,7 +978,8 @@ export default function App() {
           <span>化学内核可行性试件 · 2026-12-17</span>
         </div>
         <p>
-          审阅路径：本页 → <code>docs/PHREEQC_FEASIBILITY.md</code> → <code>web/tests/</code> 与 <code>web/scripts/</code> 的可复现验证 → <code>docs/evidence/</code> 原始记录。
+          审阅路径：本页 → <code>docs/PHREEQC_FEASIBILITY.md</code> → <code>web/tests/</code> 与{' '}
+          <code>web/scripts/</code> 的可复现验证 → <code>docs/evidence/</code> 原始记录。
         </p>
       </footer>
     </div>

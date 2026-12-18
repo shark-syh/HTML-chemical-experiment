@@ -2,7 +2,9 @@
 
 中文版二维实验台，可在浏览器里自由选择试剂，或跟着实验库的步骤练习。免登录，实验记录只在本机保存。
 
-当前 v0.5.0。主实验台保留 v0.3.0 的拖动试剂瓶、杯内搅拌和六组定性反应演示：试剂库有 13 种试剂，实验库有五项引导；pH、物种浓度、沉淀量和气体量在主实验台中仍只记录测量请求。阶段 1 新增了独立的化学数据层（带单位、来源、条件与验证状态的试剂、物种、常数、基准与课程引导记录）和校验/测试脚本，**尚未接入界面或任何定量计算**。阶段 0 另提供独立的 PHREEQC WebAssembly 可行性试件，只在三组固定基准上验证内核；它没有接入主实验台，也不改变上述测量请求。阶段 0 结论见 [PHREEQC 可行性报告](docs/PHREEQC_FEASIBILITY.md)；数据层见 [数据模型与验证说明](docs/DATA_MODEL.md)。
+当前 v0.6.0。主实验台保留 v0.3.0 的拖动试剂瓶、杯内搅拌和六组定性反应演示：试剂库有 13 种试剂，实验库有五项引导；pH、物种浓度、沉淀量和气体量在主实验台中仍只记录测量请求。v0.6.0 是阶段 1 的验收修订：把化学数据层以只读「数据与来源」接入主实验台，可查看 13 种试剂的摩尔质量、适用条件、安全提示、引用与核对范围，11 个常数及来源冲突备选，11 个来源与许可，13 行元素/电荷记账审计和 16 条未决边界。**它是只读数据与记账，不是定量预测**：主实验台不显示 pH、物种浓度、沉淀量或气体量，数据面板也不改变反应规则、记录或 localStorage。Fe 占位已移除，元素表为 12 种（H、C、N、O、Na、Cl、K、Ca、Cu、Ag、S、Ba）。
+
+阶段 0 另提供独立的 PHREEQC WebAssembly 可行性试件，只在三组固定基准上验证内核；它没有接入主实验台，也不改变上述测量请求。2026-12-18 已从官方 `v3.8.6` 源码重建 Node CLI WASM，并与官方同版原生 PHREEQC 完成三组基准交叉验证；**浏览器试件仍加载 npm 预编译件**，数据库汇编权与教师复核仍未关闭。阶段 0 结论与验收修订见 [PHREEQC 可行性报告](docs/PHREEQC_FEASIBILITY.md)；数据层与核对见 [数据模型与验证说明](docs/DATA_MODEL.md)、[数据来源与许可](docs/DATA_SOURCES.md)。
 
 ## 本地验收
 
@@ -29,6 +31,16 @@ npm.cmd run verify:feasibility
 
 `verify:feasibility` 使用本机 Chrome 或 Edge 驱动的无头浏览器，自动完成 88 项检查并把原始证据写入 `docs/evidence/`；也可以 `npm.cmd run dev` 后手工打开 `http://127.0.0.1:5173/feasibility.html`。该试件只验证可行性，不是已核验的学生用定量计算功能。
 
+数据与来源界面的验收：开发服务器下打开 [本地实验台](http://127.0.0.1:5173/)，点顶部「数据与来源」，或在右侧「实验观察」点「查看试剂数据与来源」。自动核验先构建再运行：
+
+```powershell
+Set-Location web
+npm.cmd run build
+npm.cmd run verify:data-ui
+```
+
+`verify:data-ui` 使用本机 Chrome 或 Edge 无头浏览器，完成 134 项检查（13 种试剂、11 个常数、13 行审计、11 个来源、16 条边界、关闭后实验状态保持、桌面与 390×844 移动端、无外部请求/无 console 错误），截图与 JSON 证据写入 `docs/evidence/`。它验证界面接线与数据展示，不是化学教师复核、真实实验标定或阶段 2 定量计算。
+
 1. 电脑可直接从左栏拖瓶，手机可点操作台上的试剂瓶换试剂，再拖向容器。液体按下方设定体积和浓度加入一次。选择「滴加」时，每次拖入只加一滴。拖出容器、按 Esc 或切出窗口可取消。也可以使用操作栏按钮。
 2. 选「加入」，保持 25 °C、0.1 mol/L。各组实验之间点「重置」。在烧杯中按住划动可搅拌，右上方的回转箭头可重播现象。重播不改变用量和记录。
 3. 试试撤销和重做，再添加笔记并「保存实验」。刷新检查草稿，从「我的实验」恢复命名存档。请始终用同一浏览器和同一地址，切换域名或端口会使用不同的本地存储。
@@ -44,10 +56,10 @@ npm.cmd run verify:feasibility
 
 原液浓度 0.08 至 0.12 mol/L，演示温度 25 °C。沉淀和气泡按 0.05 mmol 的计量上限门槛显示。用量、颜色与动画仅供虚拟练习，未标定真实反应速率或产量。未覆盖的组合不作判断。详见 [定性现象规则与来源](docs/QUALITATIVE_REACTIONS.md)。
 
-在 `web/` 中运行 `npm.cmd test`（49 项）、`npm.cmd run lint`、`npm.cmd run format:check` 和 `npm.cmd run build`；数据层另可运行 `npm.cmd run test:data`（28 项）与 `npm.cmd run verify:data`（124 项独立核验）；阶段 0 再运行 `npm.cmd run verify:feasibility`。证据见 [docs/evidence](docs/evidence/)，数据来源与许可见 [数据来源与许可](docs/DATA_SOURCES.md)、[课程与教材梳理](docs/CURRICULUM_EXPERIMENTS.md)，PHREEQC 第三方许可见 [PHREEQC 第三方资产说明](web/public/third_party/phreeqc/README.md) 与 [第三方声明](web/public/THIRD_PARTY_NOTICES.txt)。
+在 `web/` 中运行 `npm.cmd test`（49 项）、`npm.cmd run lint`、`npm.cmd run format:check` 和 `npm.cmd run build`；数据层另可运行 `npm.cmd run test:data`（28 项）与 `npm.cmd run verify:data`（123 项独立核验）；界面再运行 `npm.cmd run verify:data-ui`（134 项）；阶段 0 再运行 `npm.cmd run verify:feasibility`（88 项）。本轮 `format:check` 已覆盖 `src/**`、`tests/**`、`scripts/**` 与配置文件，不再只限新增文件。证据见 [docs/evidence](docs/evidence/)，数据来源与许可见 [数据来源与许可](docs/DATA_SOURCES.md)、[课程与教材梳理](docs/CURRICULUM_EXPERIMENTS.md)，PHREEQC 第三方许可见 [PHREEQC 第三方资产说明](web/public/third_party/phreeqc/README.md) 与 [第三方声明](web/public/THIRD_PARTY_NOTICES.txt)。
 
 ## 后续开发
 
-在 DeepSeek Harness 中打开项目根目录，使用 DeepSeek V4.1 Flash 1214。先读 [项目指令](AGENTS.md)、[开发计划](开发计划.md) 和 [开发状态](开发状态.md)。阶段 0 已完成可行性验证并有条件通过；阶段 1 已交付化学数据层与验证，当前等待本地验收，收到继续指令后从阶段 2「反应规则与可复现计算」开始。保留已有界面、本地存档、阶段 0 证据和阶段 1 数据契约。阶段 0 的原始任务要求见 [首轮任务](DeepSeek_Harness_首轮任务.md)；该文件写于 v0.2.0 时期，其中版本号与交付顺序已被实际版本记录覆盖，当前状态以 [开发状态](开发状态.md) 和 [VERSION](VERSION) 为准。
+在 DeepSeek Harness 中打开项目根目录，使用 DeepSeek V4.1 Flash 1214。先读 [项目指令](AGENTS.md)、[开发计划](开发计划.md) 和 [开发状态](开发状态.md)。阶段 0 已完成可行性验证并有条件通过；阶段 1 的数据层与 v0.6.0 的来源界面接入均已交付，当前等待本地验收，收到明确继续指令后才从阶段 2「反应规则与可复现计算」开始。阶段 2 接入前须处理 `开发状态.md` 列出的高优先未关闭项（浏览器包仍为 npm 预编译件、`phreeqc.dat` 第三方汇编权、专业复核等）。保留已有界面、本地存档、阶段 0 证据和阶段 1 数据契约。阶段 0 的原始任务要求见 [首轮任务](DeepSeek_Harness_首轮任务.md)；该文件写于 v0.2.0 时期，其中版本号与交付顺序已被实际版本记录覆盖，当前状态以 [开发状态](开发状态.md) 和 [VERSION](VERSION) 为准。
 
 [版本号](VERSION) · [变更记录](CHANGELOG.md) · [GitHub 仓库](https://github.com/shark-syh/HTML-chemical-experiment)

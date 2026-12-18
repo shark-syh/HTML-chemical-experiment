@@ -10,7 +10,11 @@
  * - NIST CODATA、PubChem、NIOSH Pocket Guide 属美国政府来源（public-domain）；
  * - ILO/WHO ICSC 经 PubChem 记录的 LicenseNote 标为 CC BY 4.0，但 ILO 条款页
  *   直连 403 未能独立核实，本层保守按 citation-only 处理：只改写 GHS 危害要点
- *   并标注卡号，不逐字抄录或整卡再分发；
+ *   并标注卡号，不逐字抄录或整卡再分发；2026-12-18 已通过 IPCS 官方联合出版
+ *   平台 INCHEM 的镜像全文逐字核对，ILO 当前站点仍未打开；
+ * - ECHA C&L Inventory 为 2026-12-18 额外直接核对来源（ECHA 自有 JSON API 的
+ *   协调分类与业界通报聚合，非逐份原始通知）；许可未独立确认，保守按
+ *   citation-only 只作差异核对，不把分类统计当作“通知份数”或安全保证；
  * - phreeqc.dat / npm phreeqc 的第三方汇编未列入本层可核验数据来源（见
  *   docs/PHREEQC_FEASIBILITY.md 中的未决许可风险）。
  *
@@ -37,7 +41,7 @@ export const sources: readonly SourceRecord[] = [
       redistribution: 'citation-only',
       attribution:
         'CIAAW — Commission on Isotopic Abundances and Atomic Weights, Standard Atomic Weights 2024, https://ciaaw.org/atomic-weights.htm',
-      note: 'CIAAW 页面未见允许再分发整表的开放许可。本项目只记录 13 种元素各一个原子量数值并注明版本与出处，属于事实数据引用，不复制原表排版；若需再分发整表须另行确认授权。'
+      note: 'CIAAW 页面未见允许再分发整表的开放许可。本项目只记录 12 种登记元素各一个原子量数值并注明版本与出处，属于事实数据引用，不复制原表排版；若需再分发整表须另行确认授权。'
     },
     notes:
       '采用 2024 简略（abridged）值，5 位左右有效数字；H 的简略值 1.0080 在本层记为 1.008（数值相同）。选简略值是为了与高中化学常用周期表数值一致。全值与区间值不在本层存储；OpenStax §2.5 周期表数值与本表简略值交叉一致。'
@@ -170,7 +174,7 @@ export const sources: readonly SourceRecord[] = [
       'Centers for Disease Control and Prevention (CDC) / National Institute for Occupational Safety and Health (NIOSH)',
     version: '在线版（访问日期见 accessedOn）',
     url: 'https://www.cdc.gov/niosh/npg/default.html',
-    accessedOn: ACCESSED_ON,
+    accessedOn: '2026-12-18',
     kind: 'safety-database',
     license: {
       name: 'Public domain（美国联邦政府作品）',
@@ -182,15 +186,35 @@ export const sources: readonly SourceRecord[] = [
       note: 'CDC/NIOSH 为美国联邦机构，其作品一般不受版权保护；本项目只作安全要点简述并注明出处。'
     },
     notes:
-      '备用核实来源，本轮未逐条引用：用于强酸、强碱等试剂的职业接触限值/防护要点（如 HCl、H₂SO₄、NaOH、KOH 等）。虚拟实验安全提示为教学性简化，不替代真实 SDS 与现场风险评估。'
+      '2026-12-18 直接打开 cdc.gov 原条目并逐条核对 6 条：NPG 0002 乙酸、0332 氯化氢、0523 氢氧化钾、0557 银（金属粉尘与可溶化合物，以 Ag 计）、0565 氢氧化钠、0577 硫酸。其余 7 种试剂（CuSO₄、Na₂CO₃、CaCl₂、NaHCO₃、KCl、NaCl、H₂O）与 AgNO₃ 在 CAS 索引中无专页；AgNO₃ 只引用银的通用条目 0557。NPG 的 REL/IDLH 与 ICSC 的 TLV 属不同限值体系，引用时须带“来源 + 限值类型”，不能混用；虚拟实验安全提示为教学性简化，不替代真实 SDS 与现场风险评估。'
+  },
+  {
+    id: 'echa-clp-inventory',
+    title: 'Classification and Labelling (C&L) Inventory',
+    publisher: 'European Chemicals Agency (ECHA)',
+    version: '在线库存（ECHA 自有 JSON API；协调分类与业界通报聚合，访问 2026-12-18）',
+    url: 'https://echa.europa.eu/information-on-chemicals/cl-inventory-database',
+    accessedOn: '2026-12-18',
+    kind: 'database',
+    license: {
+      name: '事实/分类数据核对（ECHA 公开数据；再分发许可未独立确认，保守按 citation-only）',
+      url: null,
+      spdx: null,
+      redistribution: 'citation-only',
+      attribution:
+        'European Chemicals Agency (ECHA), Classification and Labelling (C&L) Inventory, https://echa.europa.eu/information-on-chemicals/cl-inventory-database',
+      note: 'ECHA 公众网页直连返回 403；本轮通过 ECHA 自有 JSON API 取得 13 种试剂的协调分类、特定浓度限值与业界通报分类组聚合，属官方结构化数据而非第三方镜像。许可与转载条款未独立确认，保守按 citation-only：仅用于核对危害口径、披露与教学改写，不复制原始卷宗或逐份通知。业界通报“组”不是通知份数；所有企业原始通知/卷宗均未打开。'
+    },
+    notes:
+      '2026-12-18 核对 13/13 种试剂：9 种有协调分类（HCl 气体/盐酸%、NaOH、H₂SO₄、CuSO₄、Na₂CO₃、KOH、CaCl₂、HAc、AgNO₃），4 种无协调分类（NaHCO₃、KCl、NaCl、H₂O）。关键冲突：1 mol/L 的 HCl（约 3.6%）与 H₂SO₄（约 9.8%）、HAc（约 6%）按 CLP 浓度档并非腐蚀分类，1 M 仍属腐蚀档的只有 NaOH（1B）与 KOH（1A）；CaCl₂ 的协调分类仅 Eye Irrit. 2，而 ICSC 1184 为无水物 UN GHS 严重灼伤口径。证据见 docs/evidence/safety-direct-audit-2026-12-18.md §4。'
   },
   {
     id: 'icsc',
-    title: 'International Chemical Safety Cards (ICSC)',
+    title: 'International Chemical Safety Cards (ICSC) — INCHEM 镜像全文',
     publisher: 'International Labour Organization (ILO) / World Health Organization (WHO)',
-    version: '在线卡片（卡号经 PubChem 记录核对；访问日期见 accessedOn）',
-    url: 'https://chemicalsafety.ilo.org/dyn/icsc/showcard.home',
-    accessedOn: ACCESSED_ON,
+    version: '卡面版本日期见证据表（INCHEM 镜像全文，访问 2026-12-18）',
+    url: 'https://inchem.org/documents/icsc/icsc/eics0163.htm',
+    accessedOn: '2026-12-18',
     kind: 'safety-database',
     license: {
       name: '事实引用（保守；PubChem 记录中 ICSC 来源的 LicenseNote 标为 CC BY 4.0，但 ILO 条款页未独立核实）',
@@ -199,10 +223,10 @@ export const sources: readonly SourceRecord[] = [
       redistribution: 'citation-only',
       attribution:
         'International Chemical Safety Cards (ICSC), International Labour Organization / World Health Organization, https://chemicalsafety.ilo.org/dyn/icsc/showcard.home',
-      note: 'ILO/WHO 的 ICSC 卡片在 PubChem 记录中的 LicenseNote 标为 CC BY 4.0，但 ILO 条款页本次核查返回 403，未能独立确认，故保守按 citation-only 处理：只改写单张卡片对应的 GHS 危害要点并注明卡片编号，不逐字抄录整卡内容，中文为再表述而非官方译文。直接抓取 ILO 站点返回 403，卡号经 PubChem 的来源映射核对，未逐字核对卡片正文；若日后人工确认 CC BY 4.0 可升级为 open-license。'
+      note: 'ILO/WHO 的 ICSC 卡片在 PubChem 记录中的 LicenseNote 标为 CC BY 4.0，但 ILO 条款页本次核查返回 403，未能独立确认，故保守按 citation-only 处理：只用中文再表述卡片对应的 GHS 危害要点并注明卡片编号，不逐字抄录或整卡再分发。2026-12-18 已通过 IPCS 官方联合出版平台 INCHEM 的镜像全文逐字核对，但 ILO 当前站点仍 403、INCHEM 版本是否最新未证；若日后人工确认 CC BY 4.0 可升级为 open-license。'
     },
     notes:
-      '用于部分试剂的安全要点交叉核对（卡片编号见 reagent 的 safety.citations；NaCl、H₂O、AgCl、Cu(OH)₂ 无 ICSC 链接，仅依据 PubChem）。ICSC 直连 403，卡号来自 PubChem 的来源映射；许可判断保守按 citation-only，未打开 ILO 版权页确认。'
+      '2026-12-18：ILO 官网 chemicalsafety.ilo.org 对 16 张卡均返回 403，未取得当前站点正文；改由 IPCS 官方联合出版平台 INCHEM 的镜像全文逐字核对（16/16 HTTP 200），当前 11 张试剂卡为 0163、0360、0362、0751、1135、0357、1184、0363、1044、1450、1116。需注意物质形态：0163 是氯化氢气体卡（不是盐酸溶液专卡）、0751 是无水硫酸铜、1184 是无水氯化钙、0362 是 >51% 浓硫酸、0363 是冰乙酸/高浓度档；NaCl、H₂O 无 ICSC 卡。INCHEM 镜像版本是否与 ILO 最新一致未证；中文摘要仍为教学改写，不逐字抄录整卡。证据见 docs/evidence/safety-direct-audit-2026-12-18.md §2。'
   },
   {
     id: 'moe-chemistry-curriculum-2020',

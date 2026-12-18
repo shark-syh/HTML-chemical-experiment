@@ -4,7 +4,7 @@ import {
   INVALID_DATABASE_PROBE,
   RECOVERY_INPUT,
   benchmarkById,
-  type BenchmarkDefinition,
+  type BenchmarkDefinition
 } from './benchmarks.ts'
 import type {
   AmountTarget,
@@ -16,7 +16,7 @@ import type {
   ErrorSuiteResult,
   PhTarget,
   RecoveryResult,
-  SelectedTable,
+  SelectedTable
 } from './contracts.ts'
 import type { PhreeqcInstance, PhreeqcModule } from './phreeqcTypes.ts'
 
@@ -68,7 +68,7 @@ function emptyDiagnostics(): RawDiagnostics {
     selectedColumnCount: 0,
     databaseReturnCode: null,
     runReturnCode: null,
-    logs: [],
+    logs: []
   }
 }
 
@@ -110,11 +110,15 @@ export function runRawInput(
   module: PhreeqcModule,
   databaseText: string,
   input: string,
-  options: { requireSelectedOutput: boolean } = { requireSelectedOutput: true },
+  options: { requireSelectedOutput: boolean } = { requireSelectedOutput: true }
 ): RawRunOutcome {
   const started = performance.now()
   const diagnostics = emptyDiagnostics()
-  const fail = (error: EngineError, table: SelectedTable | null = null, finalRow: Row | null = null): RawRunOutcome => ({
+  const fail = (
+    error: EngineError,
+    table: SelectedTable | null = null,
+    finalRow: Row | null = null
+  ): RawRunOutcome => ({
     ok: false,
     error,
     table,
@@ -123,9 +127,9 @@ export function runRawInput(
       databaseLoadMs: 0,
       runMs: 0,
       parseMs: 0,
-      totalMs: elapsed(started),
+      totalMs: elapsed(started)
     },
-    diagnostics,
+    diagnostics
   })
 
   if (input.trim().length === 0) {
@@ -139,7 +143,7 @@ export function runRawInput(
     return fail({
       code: 'ENGINE_EXCEPTION',
       message: '无法创建 PHREEQC 实例。',
-      detail: describeException(error),
+      detail: describeException(error)
     })
   }
 
@@ -152,14 +156,14 @@ export function runRawInput(
     return fail({
       code: 'DATABASE_REJECTED',
       message: 'PHREEQC 数据库加载失败。',
-      detail: describeException(error),
+      detail: describeException(error)
     })
   }
   const databaseLoadMs = elapsed(databaseStarted)
   if (diagnostics.databaseReturnCode !== 0) {
     return fail({
       code: 'DATABASE_REJECTED',
-      message: `PHREEQC 数据库加载返回非零值 ${diagnostics.databaseReturnCode}。`,
+      message: `PHREEQC 数据库加载返回非零值 ${diagnostics.databaseReturnCode}。`
     })
   }
 
@@ -174,12 +178,12 @@ export function runRawInput(
       error: {
         code: 'ENGINE_EXCEPTION',
         message: 'PHREEQC 内核在计算时抛出异常。',
-        detail: describeException(error),
+        detail: describeException(error)
       },
       table: null,
       finalRow: null,
       timing: { databaseLoadMs, runMs, parseMs: 0, totalMs: elapsed(started) },
-      diagnostics,
+      diagnostics
     }
   }
   const runMs = elapsed(runStarted)
@@ -189,12 +193,12 @@ export function runRawInput(
       ok: false,
       error: {
         code: 'KERNEL_RETURN_CODE',
-        message: `PHREEQC runString 返回非零值 ${diagnostics.runReturnCode}。`,
+        message: `PHREEQC runString 返回非零值 ${diagnostics.runReturnCode}。`
       },
       table: null,
       finalRow: null,
       timing: { databaseLoadMs, runMs, parseMs: 0, totalMs: elapsed(started) },
-      diagnostics,
+      diagnostics
     }
   }
 
@@ -209,12 +213,12 @@ export function runRawInput(
         error: {
           code: 'INPUT_REJECTED',
           message: '内核返回 0 个组分；输入可能包含未知元素或关键字，残留的 SELECTED_OUTPUT 表不可信。',
-          detail: `components=${diagnostics.componentCount}, selectedRows=${diagnostics.selectedRowCount}, selectedColumns=${diagnostics.selectedColumnCount}, runString=${diagnostics.runReturnCode}。该预编译内核不会为非致命解析问题返回非零错误码，也不提供可读诊断文本。`,
+          detail: `components=${diagnostics.componentCount}, selectedRows=${diagnostics.selectedRowCount}, selectedColumns=${diagnostics.selectedColumnCount}, runString=${diagnostics.runReturnCode}。该预编译内核不会为非致命解析问题返回非零错误码，也不提供可读诊断文本。`
         },
         table: null,
         finalRow: null,
         timing: { databaseLoadMs, runMs, parseMs: 0, totalMs: elapsed(started) },
-        diagnostics,
+        diagnostics
       }
     }
     if (diagnostics.selectedRowCount === 0 || diagnostics.selectedColumnCount === 0) {
@@ -223,12 +227,12 @@ export function runRawInput(
         error: {
           code: 'OUTPUT_MISSING',
           message: '内核没有返回 SELECTED_OUTPUT；应用层要求至少一行表头和一行结果。',
-          detail: `selectedRows=${diagnostics.selectedRowCount}, selectedColumns=${diagnostics.selectedColumnCount}`,
+          detail: `selectedRows=${diagnostics.selectedRowCount}, selectedColumns=${diagnostics.selectedColumnCount}`
         },
         table: null,
         finalRow: null,
         timing: { databaseLoadMs, runMs, parseMs: 0, totalMs: elapsed(started) },
-        diagnostics,
+        diagnostics
       }
     }
   }
@@ -238,7 +242,7 @@ export function runRawInput(
   const parseMs = elapsed(parseStarted)
   let finalRow: Row | null = null
   if (table && table.rows.length > 0) {
-    const reactRows = table.rows.filter((row) => row.state === 'react')
+    const reactRows = table.rows.filter(row => row.state === 'react')
     finalRow = reactRows.length > 0 ? reactRows[reactRows.length - 1] : table.rows[table.rows.length - 1]
   }
   return {
@@ -246,11 +250,13 @@ export function runRawInput(
     table,
     finalRow,
     timing: { databaseLoadMs, runMs, parseMs, totalMs: elapsed(started) },
-    diagnostics,
+    diagnostics
   }
 }
 
-function baseResult(id: BenchmarkId): Omit<BenchmarkResult, 'ok' | 'error' | 'selectedOutput' | 'timing' | 'diagnostics'> {
+function baseResult(
+  id: BenchmarkId
+): Omit<BenchmarkResult, 'ok' | 'error' | 'selectedOutput' | 'timing' | 'diagnostics'> {
   return {
     id,
     totals: {},
@@ -258,11 +264,13 @@ function baseResult(id: BenchmarkId): Omit<BenchmarkResult, 'ok' | 'error' | 'se
     saturationIndices: {},
     equilibriumPhases: {},
     targets: {},
-    pass: false,
+    pass: false
   }
 }
 
-function readSpecies(row: Row): Pick<BenchmarkResult, 'totals' | 'molalities' | 'saturationIndices' | 'equilibriumPhases'> {
+function readSpecies(
+  row: Row
+): Pick<BenchmarkResult, 'totals' | 'molalities' | 'saturationIndices' | 'equilibriumPhases'> {
   const totals: Record<string, number> = {}
   const molalities: Record<string, number> = {}
   const saturationIndices: Record<string, number> = {}
@@ -283,18 +291,14 @@ function readSpecies(row: Row): Pick<BenchmarkResult, 'totals' | 'molalities' | 
   return { totals, molalities, saturationIndices, equilibriumPhases }
 }
 
-function failedBenchmark(
-  def: BenchmarkDefinition,
-  raw: RawRunOutcome,
-  error: EngineError,
-): BenchmarkResult {
+function failedBenchmark(def: BenchmarkDefinition, raw: RawRunOutcome, error: EngineError): BenchmarkResult {
   return {
     ...baseResult(def.id),
     ok: false,
     error,
     selectedOutput: raw.table,
     timing: raw.timing,
-    diagnostics: raw.diagnostics,
+    diagnostics: raw.diagnostics
   }
 }
 
@@ -302,7 +306,7 @@ function missingOutput(def: BenchmarkDefinition, raw: RawRunOutcome, field: stri
   return failedBenchmark(def, raw, {
     code: 'OUTPUT_MISSING',
     message: `SELECTED_OUTPUT 缺少基准 ${def.code} 必需的数值列：${field}。`,
-    detail: raw.table ? `columns=${raw.table.columns.join(', ')}` : '没有可用的 SELECTED_OUTPUT 表。',
+    detail: raw.table ? `columns=${raw.table.columns.join(', ')}` : '没有可用的 SELECTED_OUTPUT 表。'
   })
 }
 
@@ -325,7 +329,7 @@ export function runBenchmark(module: PhreeqcModule, databaseText: string, def: B
     waterKg: toNumber(row.mass_H2O),
     selectedOutput: raw.table,
     timing: raw.timing,
-    diagnostics: raw.diagnostics,
+    diagnostics: raw.diagnostics
   }
 
   const phTarget: PhTarget = {
@@ -333,7 +337,7 @@ export function runBenchmark(module: PhreeqcModule, databaseText: string, def: B
     reference: def.reference.ph.value,
     absoluteError: round(ph - def.reference.ph.value, 9),
     tolerance: def.tolerance.phAbs,
-    pass: Math.abs(ph - def.reference.ph.value) <= def.tolerance.phAbs,
+    pass: Math.abs(ph - def.reference.ph.value) <= def.tolerance.phAbs
   }
   result.targets.ph = phTarget
 
@@ -353,7 +357,7 @@ export function runBenchmark(module: PhreeqcModule, databaseText: string, def: B
       unit: referenceAmount.unit,
       relativeErrorPct: round(relativeErrorPct, 6),
       tolerancePct: def.tolerance.amountRelative * 100,
-      pass: Math.abs(relativeErrorPct) <= def.tolerance.amountRelative * 100,
+      pass: Math.abs(relativeErrorPct) <= def.tolerance.amountRelative * 100
     }
     result.targets.amount = amountTarget
     result.primary = { label: referenceAmount.label, value: amountValue, unit: referenceAmount.unit }
@@ -373,7 +377,7 @@ export function runBenchmark(module: PhreeqcModule, databaseText: string, def: B
 }
 
 export function runBenchmarks(module: PhreeqcModule, databaseText: string): BenchmarkResult[] {
-  return BENCHMARKS.map((def) => runBenchmark(module, databaseText, def))
+  return BENCHMARKS.map(def => runBenchmark(module, databaseText, def))
 }
 
 function probeOutcome(
@@ -381,7 +385,7 @@ function probeOutcome(
   title: string,
   description: string,
   expectedCode: EngineErrorCode,
-  raw: RawRunOutcome,
+  raw: RawRunOutcome
 ): ErrorProbeResult {
   const actualCode = raw.error?.code
   const passed = !raw.ok && actualCode === expectedCode
@@ -393,7 +397,7 @@ function probeOutcome(
     outcome: raw.ok ? 'unexpected-success' : passed ? 'rejected' : 'wrong-code',
     passed,
     error: raw.error,
-    elapsedMs: raw.timing.totalMs,
+    elapsedMs: raw.timing.totalMs
   }
 }
 
@@ -408,7 +412,7 @@ export function probeInvalidDatabase(module: PhreeqcModule): ErrorProbeResult {
     error = {
       code: 'DATABASE_REJECTED',
       message: 'loadDatabaseString 拒绝了无效数据库文本。',
-      detail: describeException(caught),
+      detail: describeException(caught)
     }
   }
   const passed = error?.code === INVALID_DATABASE_PROBE.expectedCode
@@ -420,7 +424,7 @@ export function probeInvalidDatabase(module: PhreeqcModule): ErrorProbeResult {
     outcome: error ? (passed ? 'rejected' : 'wrong-code') : 'unexpected-success',
     passed,
     error: error ?? { code: 'WORKER_ERROR', message: '无效数据库意外加载成功。' },
-    elapsedMs: elapsed(started),
+    elapsedMs: elapsed(started)
   }
 }
 
@@ -445,12 +449,12 @@ export function runErrorSuite(module: PhreeqcModule, databaseText: string): Erro
         ? '在全部错误探针之后，新的 PHREEQC 实例仍能返回正常的 NaCl 溶液结果；Worker 未终止。'
         : `恢复输入返回了异常 pH：${String(ph)}。`
       : `恢复输入失败：${raw.error?.message ?? '未知错误'}`,
-    elapsedMs: elapsed(recoveryStarted),
+    elapsedMs: elapsed(recoveryStarted)
   }
   return {
     probes,
     recovery,
-    passed: probes.every((probe) => probe.passed) && recovery.passed,
+    passed: probes.every(probe => probe.passed) && recovery.passed
   }
 }
 

@@ -1,0 +1,412 @@
+{
+  "schema": "native-386-vs-native-388@1",
+  "generatedAt": "2026-12-18T04:59:42.780Z",
+  "cases": [
+    {
+      "code": "A",
+      "rows": [
+        {
+          "column": "sim",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "soln",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "dist_x",
+          "native386": -99,
+          "native388": -99,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "time",
+          "native386": -99,
+          "native388": -99,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "step",
+          "native386": -99,
+          "native388": -99,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "pH",
+          "native386": 5.666039682805,
+          "native388": 5.666039682805,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "pe",
+          "native386": 4,
+          "native388": 4,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "mass_H2O",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "N(-3)",
+          "native386": 0.01,
+          "native388": 0.01,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "Cl",
+          "native386": 0.01,
+          "native388": 0.01,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_NH4+",
+          "native386": 0.009997636335987,
+          "native388": 0.009997636335987,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_NH3",
+          "native386": 0.000002363664013024,
+          "native388": 0.000002363664013024,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_H+",
+          "native386": 0.000002362245153177,
+          "native388": 0.000002362245153177,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_OH-",
+          "native386": 5.210551931307e-9,
+          "native388": 5.210551931307e-9,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0
+    },
+    {
+      "code": "B",
+      "rows": [
+        {
+          "column": "sim",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "soln",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "dist_x",
+          "native386": -99,
+          "native388": -99,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "time",
+          "native386": 0,
+          "native388": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "step",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "pH",
+          "native386": 6.966661048108,
+          "native388": 6.966661048108,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "pe",
+          "native386": 10.92366708959,
+          "native388": 10.92366708959,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "mass_H2O",
+          "native386": 1.000000000257,
+          "native388": 1.000000000257,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "Ba",
+          "native386": 0.0000190456457831,
+          "native388": 0.0000190456457831,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "S(6)",
+          "native386": 0.0000190456457825,
+          "native388": 0.0000190456457825,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "Na",
+          "native386": 0.009999999997426,
+          "native388": 0.009999999997426,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "Cl",
+          "native386": 0.009999999997426,
+          "native388": 0.009999999997426,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_Ba+2",
+          "native386": 0.00001897400280987,
+          "native388": 0.00001897400280987,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_SO4-2",
+          "native386": 0.00001712068961461,
+          "native388": 0.00001712068961461,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_BaSO4",
+          "native386": 7.163861546456e-8,
+          "native388": 7.163861546456e-8,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_H+",
+          "native386": 1.182532671394e-7,
+          "native388": 1.182532671394e-7,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_OH-",
+          "native386": 1.041484557654e-7,
+          "native388": 1.041484557654e-7,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "Barite",
+          "native386": 0.004980954354214,
+          "native388": 0.004980954354214,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "d_Barite",
+          "native386": 0.004980954354214,
+          "native388": 0.004980954354214,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "si_Barite",
+          "native386": 0,
+          "native388": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0
+    },
+    {
+      "code": "C",
+      "rows": [
+        {
+          "column": "sim",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "soln",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "dist_x",
+          "native386": -99,
+          "native388": -99,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "time",
+          "native386": 0,
+          "native388": 0,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "step",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "pH",
+          "native386": 3.832342378487,
+          "native388": 3.832342378487,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "pe",
+          "native386": 1.560680941269,
+          "native388": 1.560680941269,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "mass_H2O",
+          "native386": 1.00000161255,
+          "native388": 1.00000161255,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "C(4)",
+          "native386": 0.04481401750798,
+          "native388": 0.04481401750798,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "Na",
+          "native386": 0.09999983874524,
+          "native388": 0.09999983874524,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "Cl",
+          "native386": 0.09999983874524,
+          "native388": 0.09999983874524,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_CO2",
+          "native386": 0.04455881011207,
+          "native388": 0.04455881011207,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_HCO3-",
+          "native386": 0.0001728846386838,
+          "native388": 0.0001728846386838,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_CO3-2",
+          "native386": 1.126027718652e-10,
+          "native388": 1.126027718652e-10,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_H+",
+          "native386": 0.0001782575113689,
+          "native388": 0.0001782575113689,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "m_OH-",
+          "native386": 9.000405405628e-11,
+          "native388": 9.000405405628e-11,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "si_CO2(g)",
+          "native386": 0.123918892046,
+          "native388": 0.123918892046,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "pressure",
+          "native386": 1.340129904119,
+          "native388": 1.340129904119,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "total mol",
+          "native386": 0.05518591022723,
+          "native388": 0.05518591022723,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "volume",
+          "native386": 1,
+          "native388": 1,
+          "absDiff": 0,
+          "relDiff": 0
+        },
+        {
+          "column": "g_CO2(g)",
+          "native386": 0.05518591022723,
+          "native388": 0.05518591022723,
+          "absDiff": 0,
+          "relDiff": 0
+        }
+      ],
+      "maxAbsDiff": 0,
+      "maxRelDiff": 0
+    }
+  ]
+}

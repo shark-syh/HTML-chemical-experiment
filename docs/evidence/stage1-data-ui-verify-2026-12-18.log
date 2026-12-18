@@ -1,0 +1,155 @@
+
+> web@0.6.0 verify:data-ui
+> node scripts/verify-data-ui.mjs
+
+浏览器：C:\Program Files\Google\Chrome\Application\chrome.exe
+节点：v26.7.0；平台：win32 x64
+
+[桌面 1440×1000] 从实验台进入数据面板…
+  [ok] 初始不显示数据面板（非预加载弹窗）
+  [ok] 初始 pH 读数仍为“—”，不因数据面板存在而出现定量值
+  [ok] 实验台标题保持不变
+  [ok] 顶部主导航新增「数据与来源」入口
+  [ok] 货架仍显示 13 种试剂
+  [ok] 观察区入口打开唯一的数据面板弹窗
+  [ok] 数据面板默认打开「试剂与安全」分区
+  [ok] 从 CuSO₄ 的入口打开时定位到 CuSO₄，而不是固定写死 HCl 或 H₂O
+  [ok] 弹窗标题为「数据与来源」
+  [ok] 概览统计：13 试剂、11 常数、0 结构问题
+  [ok] 试剂选择器列出预期的 13 种试剂（无 Fe 占位）
+  [ok] 试剂 hcl 详情切换正确
+  [ok] 试剂 hcl 显示安全摘要与至少两条来源引用
+  [ok] 试剂 hcl 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 hcl 的元素/电荷记账审计通过
+  [ok] 试剂 naoh 详情切换正确
+  [ok] 试剂 naoh 显示安全摘要与至少两条来源引用
+  [ok] 试剂 naoh 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 naoh 的元素/电荷记账审计通过
+  [ok] 试剂 h2so4 详情切换正确
+  [ok] 试剂 h2so4 显示安全摘要与至少两条来源引用
+  [ok] 试剂 h2so4 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 h2so4 的元素/电荷记账审计通过
+  [ok] 试剂 cuso4 详情切换正确
+  [ok] 试剂 cuso4 显示安全摘要与至少两条来源引用
+  [ok] 试剂 cuso4 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 cuso4 的元素/电荷记账审计通过
+  [ok] 试剂 nacl 详情切换正确
+  [ok] 试剂 nacl 显示安全摘要与至少两条来源引用
+  [ok] 试剂 nacl 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 nacl 的元素/电荷记账审计通过
+  [ok] 试剂 na2co3 详情切换正确
+  [ok] 试剂 na2co3 显示安全摘要与至少两条来源引用
+  [ok] 试剂 na2co3 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 na2co3 的元素/电荷记账审计通过
+  [ok] 试剂 h2o 详情切换正确
+  [ok] 试剂 h2o 显示安全摘要与至少两条来源引用
+  [ok] 试剂 h2o 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 h2o 的元素/电荷记账审计通过
+  [ok] 试剂 koh 详情切换正确
+  [ok] 试剂 koh 显示安全摘要与至少两条来源引用
+  [ok] 试剂 koh 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 koh 的元素/电荷记账审计通过
+  [ok] 试剂 cacl2 详情切换正确
+  [ok] 试剂 cacl2 显示安全摘要与至少两条来源引用
+  [ok] 试剂 cacl2 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 cacl2 的元素/电荷记账审计通过
+  [ok] 试剂 hac 详情切换正确
+  [ok] 试剂 hac 显示安全摘要与至少两条来源引用
+  [ok] 试剂 hac 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 hac 的元素/电荷记账审计通过
+  [ok] 试剂 nahco3 详情切换正确
+  [ok] 试剂 nahco3 显示安全摘要与至少两条来源引用
+  [ok] 试剂 nahco3 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 nahco3 的元素/电荷记账审计通过
+  [ok] 试剂 kcl 详情切换正确
+  [ok] 试剂 kcl 显示安全摘要与至少两条来源引用
+  [ok] 试剂 kcl 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 kcl 的元素/电荷记账审计通过
+  [ok] 试剂 agno3 详情切换正确
+  [ok] 试剂 agno3 显示安全摘要与至少两条来源引用
+  [ok] 试剂 agno3 显示安全资料直接核对日期、来源与范围
+  [ok] 试剂 agno3 的元素/电荷记账审计通过
+  [ok] CuSO₄ 的安全摘要确为对应试剂内容（非占位符）
+  [ok] HCl 的安全摘要含盐酸/氯化氢口径说明
+  [ok] 假设与边界默认折叠
+  [ok] 可展开 HCl 的假设与边界，条数 > 3
+  [ok] 切换试剂后假设折叠状态复位
+
+[常数] 检查 11 个常数、来源引用与两处冲突备选…
+  [ok] 常数页显示 11 张常数卡
+  [ok] BaSO₄ 卡同时展示主值 IUPAC 1.1×10⁻¹⁰ 与 OpenStax 备选 2.3×10⁻⁸
+  [ok] BaSO₄ 备选值明确标注来源分歧且不参与计算
+  [ok] Ka₂(H₂CO₃) 卡同时展示 4.7×10⁻¹¹ 与 5.6×10⁻¹¹ 备选
+  [ok] 仅 BaSO₄ 与 Ka₂(H₂CO₃) 两张卡带冲突备选，共 2 张
+  [ok] BaSO₄ 卡主值引用指向 IUPAC、备选值引用指向 OpenStax，可逐项追溯
+
+[审计] 检查 24 物种、13 试剂与结果 0 条…
+  [ok] 守恒审计表逐行列出来 13 种试剂
+  [ok] 13 行试剂记账审计全部通过
+  [ok] 审计表行顺序与 13 种试剂一致
+  [ok] 结构校验显示 0 项问题
+  [ok] 24 / 24 个物种化学式核对通过
+  [ok] 13 / 13 个试剂分析组分审计通过
+  [ok] 结果审计为 0 条，且明确主实验台尚无阶段 2 计算
+  [ok] H₂O 的审计行展示逐元素账目 H 2→2、O 1→1
+  [ok] 展开后 24 个物种逐项显示通过
+  [ok] 审计页保留“这些通过没有证明什么”与阶段 2 待接入说明
+
+[来源] 检查来源卡、非商业许可与引用链接…
+  [ok] 来源与许可页完整列出 11 个来源
+  [ok] OpenStax 卡明确标注非商业许可 CC BY-NC-SA 4.0
+  [ok] OpenStax 许可文本链接指向 CC BY-NC-SA 4.0 原文
+  [ok] 所有来源链接都是显式 https 外链，不以隐藏请求加载
+  [ok] 来源清单包含 IUPAC DIDAC E16（BaSO₄ 主值来源）
+  [ok] 来源清单包含 ICSC 安全卡并注明 INCHEM 镜像全文
+  [ok] 来源清单包含 ECHA C&L Inventory，保守按 citation-only 展示
+  [ok] 来源页提示同步了 ICSC/ECHA 的 2026-12-18 核对进展与剩余权利缺口
+
+[边界与未决] 检查 caveat 状态与关键风险披露…
+  [ok] 边界与未决逐条列出 ≥14 个事项
+  [ok] 关键风险与验收反馈均有对应 caveat（含 id 可审计）
+  [ok] caveat wasm-provenance 有说明文字
+  [ok] caveat phreeqc-database-rights 有说明文字
+  [ok] caveat teacher-review 有说明文字
+  [ok] caveat openstax-license 有说明文字
+  [ok] caveat iupac-baso4 有说明文字
+  [ok] caveat icsc-niosh 有说明文字
+  [ok] caveat echa-notifications 有说明文字
+  [ok] caveat textbook-pages 有说明文字
+  [ok] caveat baso4-conflict 有说明文字
+  [ok] caveat ka2-conflict 有说明文字
+  [ok] caveat data-ui 有说明文字
+  [ok] caveat quantitative 有说明文字
+  [ok] caveat temperature-range 有说明文字
+  [ok] caveat real-lab 有说明文字
+  [ok] caveat browser-e2e 有说明文字
+  [ok] caveat format-scope 有说明文字
+  [ok] Fe 占位描述已移除，边界说明不再写 13 种元素
+  [ok] 边界页仍保留注册表模型边界原文
+  [ok] Escape 可关闭数据面板
+  [ok] 关闭后观察区读数与打开前完全一致（仍为“—”，未写入 pH）
+  [ok] 只读浏览没有改变已加试剂/实验用量
+  [ok] 从顶部「数据与来源」再次打开时仍定位到实验台当前试剂 CuSO₄
+  [ok] 桌面端整个流程没有外部网络请求（仅本地 origin）
+  [ok] 桌面端无 console.error
+  [ok] 桌面端无未捕获异常（pageerror）
+  [ok] 桌面端无失败的资源请求
+  [ok] 桌面端没有被触发的浏览器原生对话框
+
+[移动端 390×844] 检查响应式布局与底部导航入口…
+  [ok] 移动端主实验台无横向溢出
+  [ok] 移动端顶部数据图标可见（文字折叠）
+  [ok] 移动端底部导航含「观察与记录」
+  [ok] 移动端数据弹窗完整落在 390 px 视口内
+  [ok] 移动端打开数据弹窗后页面无横向溢出
+  [ok] 数据弹窗内容自身无横向溢出
+  [ok] 移动端常数页同样加载 11 张卡
+  [ok] 移动端边界页同样加载 caveat 列表
+  [ok] 移动端关闭按钮可关闭数据弹窗
+  [ok] 移动端可从「观察与记录」看到数据面板入口
+  [ok] 移动端从观察区入口打开数据面板并定位到当前试剂 HCl
+  [ok] 移动端流程没有外部网络请求
+  [ok] 移动端无 console.error 或 pageerror
+
+全部 134 项数据面板 E2E 检查通过。
+已保存：D:\chem-stage\release-0.6.0\docs\evidence\stage1-data-ui-verification.json

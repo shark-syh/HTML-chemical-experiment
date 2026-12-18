@@ -109,9 +109,7 @@ export interface EngineInfo {
   sourceDisclosure: string
 }
 
-export type WorkerRequest =
-  | { type: 'run-benchmarks'; runId: number }
-  | { type: 'run-errors'; runId: number }
+export type WorkerRequest = { type: 'run-benchmarks'; runId: number } | { type: 'run-errors'; runId: number }
 
 export type WorkerResponse =
   | { type: 'ready'; info: EngineInfo }

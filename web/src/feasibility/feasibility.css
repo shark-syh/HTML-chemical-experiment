@@ -155,7 +155,9 @@ pre,
   font-weight: 500;
   text-decoration: none;
   color: var(--ink-soft);
-  transition: color 0.15s, transform 0.15s;
+  transition:
+    color 0.15s,
+    transform 0.15s;
 }
 
 .fs-back:hover {
@@ -246,7 +248,12 @@ pre,
 .fs-hero h1 em {
   font-style: normal;
   color: var(--teal);
-  background: linear-gradient(transparent 78%, rgba(26, 139, 122, 0.2) 78%, rgba(26, 139, 122, 0.2) 94%, transparent 94%);
+  background: linear-gradient(
+    transparent 78%,
+    rgba(26, 139, 122, 0.2) 78%,
+    rgba(26, 139, 122, 0.2) 94%,
+    transparent 94%
+  );
 }
 
 .fs-lede {
@@ -284,7 +291,12 @@ pre,
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  transition: transform 0.16s, background 0.16s, border-color 0.16s, color 0.16s, opacity 0.16s;
+  transition:
+    transform 0.16s,
+    background 0.16s,
+    border-color 0.16s,
+    color 0.16s,
+    opacity 0.16s;
 }
 
 .fs-button:active:not(:disabled) {
@@ -934,8 +946,7 @@ pre,
   padding: 17px 20px;
   border: 1px solid #dbe4dd;
   border-radius: 8px;
-  background:
-    linear-gradient(120deg, rgba(234, 243, 239, 0.95), rgba(247, 246, 239, 0.8));
+  background: linear-gradient(120deg, rgba(234, 243, 239, 0.95), rgba(247, 246, 239, 0.8));
 }
 
 .fs-result-label {
@@ -1254,7 +1265,9 @@ pre,
   text-decoration: underline;
   text-decoration-color: #b9cdc4;
   text-underline-offset: 3px;
-  transition: color 0.14s, text-decoration-color 0.14s;
+  transition:
+    color 0.14s,
+    text-decoration-color 0.14s;
 }
 
 .fs-sources a:hover {
@@ -1351,7 +1364,10 @@ pre,
   background: #fdfcf8;
   font-size: 10.5px;
   color: #52675e;
-  transition: background 0.14s, border-color 0.14s, color 0.14s;
+  transition:
+    background 0.14s,
+    border-color 0.14s,
+    color 0.14s;
 }
 
 .fs-copy:hover {
@@ -1501,8 +1517,7 @@ pre,
   padding: 38px 36px 34px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background:
-    linear-gradient(180deg, rgba(251, 250, 246, 0.96), rgba(247, 245, 238, 0.94));
+  background: linear-gradient(180deg, rgba(251, 250, 246, 0.96), rgba(247, 245, 238, 0.94));
   box-shadow: 0 20px 40px -38px rgba(24, 43, 39, 0.6);
 }
 
@@ -1808,9 +1823,7 @@ pre,
   margin-top: 25px;
   padding: 22px 23px 21px;
   border-radius: 9px;
-  background:
-    radial-gradient(600px 240px at 100% 0%, rgba(55, 123, 107, 0.22), transparent 70%),
-    #132a24;
+  background: radial-gradient(600px 240px at 100% 0%, rgba(55, 123, 107, 0.22), transparent 70%), #132a24;
   color: #e7f0eb;
 }
 

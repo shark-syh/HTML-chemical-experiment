@@ -9,7 +9,7 @@ function initialSnapshot(): FeasibilitySnapshot {
     errorSuite: null,
     wallMs: null,
     fatalError: null,
-    userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent,
+    userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent
   }
 }
 
@@ -29,7 +29,7 @@ export function useFeasibility(): { snapshot: FeasibilitySnapshot; isRunning: bo
   const runAll = useCallback(() => {
     // 重置发生在用户事件中，effect 只负责创建 Worker 与同步外部系统。
     setSnapshot(initialSnapshot())
-    setEpoch((value) => value + 1)
+    setEpoch(value => value + 1)
   }, [])
   const isRunning = snapshot.status === 'loading' || snapshot.status === 'running'
 
@@ -43,7 +43,7 @@ export function useFeasibility(): { snapshot: FeasibilitySnapshot; isRunning: bo
       const fatalError: EngineError = {
         code: 'WORKER_ERROR',
         message: '浏览器无法创建 module Worker；试件未运行。',
-        detail: error instanceof Error ? error.message : String(error),
+        detail: error instanceof Error ? error.message : String(error)
       }
       setSnapshot({ ...initialSnapshot(), status: 'error', fatalError })
       return
@@ -58,19 +58,19 @@ export function useFeasibility(): { snapshot: FeasibilitySnapshot; isRunning: bo
       if (message.type === 'ready') {
         runId += 1
         pending = { benchmarksDone: false, errorsDone: false, elapsedMs: 0 }
-        setSnapshot((previous) => ({ ...previous, status: 'running', info: message.info, fatalError: null }))
+        setSnapshot(previous => ({ ...previous, status: 'running', info: message.info, fatalError: null }))
         worker.postMessage({ type: 'run-benchmarks', runId })
         worker.postMessage({ type: 'run-errors', runId })
         return
       }
       if (message.type === 'fatal') {
-        setSnapshot((previous) => ({ ...previous, status: 'error', fatalError: message.error }))
+        setSnapshot(previous => ({ ...previous, status: 'error', fatalError: message.error }))
         return
       }
       if (message.type === 'failed') {
         if (!pending || message.runId !== runId) return
         pending = null
-        setSnapshot((previous) => ({ ...previous, status: 'error', fatalError: message.error }))
+        setSnapshot(previous => ({ ...previous, status: 'error', fatalError: message.error }))
         return
       }
       if (message.type === 'benchmarks' || message.type === 'errors') {
@@ -80,26 +80,26 @@ export function useFeasibility(): { snapshot: FeasibilitySnapshot; isRunning: bo
         pending.elapsedMs += message.wallMs
         const done = pending.benchmarksDone && pending.errorsDone
         const elapsed = Number(pending.elapsedMs.toFixed(3))
-        setSnapshot((previous) => ({
+        setSnapshot(previous => ({
           ...previous,
           results: message.type === 'benchmarks' ? message.results : previous.results,
           errorSuite: message.type === 'errors' ? message.suite : previous.errorSuite,
           status: done ? 'done' : previous.status,
-          wallMs: done ? elapsed : previous.wallMs,
+          wallMs: done ? elapsed : previous.wallMs
         }))
       }
     }
 
     const handleError = (event: ErrorEvent) => {
       if (cancelled) return
-      setSnapshot((previous) => ({
+      setSnapshot(previous => ({
         ...previous,
         status: 'error',
         fatalError: {
           code: 'WORKER_ERROR',
           message: 'PHREEQC Worker 启动失败或脚本异常；试件未完成运行。',
-          detail: event.message || '浏览器未提供错误文本（可能是浏览器不支持 module Worker，或打包后的脚本路径失效）。',
-        },
+          detail: event.message || '浏览器未提供错误文本（可能是浏览器不支持 module Worker，或打包后的脚本路径失效）。'
+        }
       }))
     }
 

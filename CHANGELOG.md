@@ -2,6 +2,17 @@
 
 项目版本遵循 `0.MINOR.PATCH`。每完成一个开发阶段或扩展功能范围递增次版本。单阶段验收修订递增补丁版本。完成的开发阶段记录提交哈希和 Git 标签。
 
+## [0.6.0] - 2026-12-18
+
+### 阶段 1 验收修订：数据与来源界面、来源/安全复核与官方内核重建证据
+
+- 新增只读「数据与来源」弹窗（`web/src/DataCenter.tsx`、`data-center.css`、`dataAudit.ts`、`dataCaveats.ts`），可从顶部导航、实验观察区或移动端观察区打开。五个页签分别展示 13 种试剂的用量/条件/安全/来源/核对范围、11 个常数及冲突备选、24 个化学式与 13 行试剂记账守恒审计、11 条来源与许可、16 条边界与未决；审计直接调用域层 `validateRegistry`/`checkMassAndChargeBalance`/`auditConservation`，不复制公式。**只读，不是定量预测**：关闭后主实验台仍不显示 pH、物种浓度、沉淀量或气体量，存档与操作记录不变。
+- 数据层更新：元素表移除未使用的 Fe 占位（**12 种元素**，13 种试剂、24 个物种不变）；来源增至 **11 条**（新增 `echa-clp-inventory`）；为全部 13 种试剂补充 ICSC/NIOSH/ECHA 直接核对结果、`reviewScope`/`reviewedOn`、`niosh`/`echa` 字段与引用，修正六处无直接依据的安全表述。独立来源/安全审计证据见 `docs/evidence/source-audit-2026-12-18.md` 与 `safety-direct-audit-2026-12-18.md`。**常数主值未更换**：BaSO₄ Ksp 仍为 1.1×10⁻¹⁰（OpenStax 2.3×10⁻⁸ 保留为备选；高度疑似串值但无官方 errata 确认），Ka₂(H₂CO₃) 仍为 4.7×10⁻¹¹（5.6×10⁻¹¹ 保留为备选）；USGS 一手数据库差异单独披露，不静默切换。
+- 阶段 0 高优先证据补强：从官方 `phreeqc-dev/iphreeqc` `v3.8.6`（commit `47ce8e0a…753eb`）源码用 Emscripten 7.0.5 重建 Node CLI WASM，并与官方同版原生 3.8.6 高精度结果对照：三组基准的验收量差在 0–1.4e-11、全部通过；与 npm 预编译件差异在 8.84e-9 相对误差以内。报告、哈希与原始输出入 `docs/evidence/wasm-rebuild/`、`native-cross-validation/`；大体积工具链留在本机不入仓。**浏览器试件仍使用 npm 预编译 `phreeqc.wasm`**，本次没有替换浏览器包；`phreeqc.dat` 第三方汇编权、教师/专业人员复核与真实实验标定仍未完成。
+- 新增 `web/scripts/verify-data-ui.mjs`（桌面 1440×1000 + 移动 390×844，共 **134 项** E2E）。最终验证：`npm test` 49/49、`test:data` 28/28、`verify:data` 123/123、`verify:data-ui` 134/134、`verify:feasibility` 88/88、`format:check` 通过、`lint` 0 error / 101 warning、`build` 通过（Vite 2.89 s）。`format`/`format:check` 现覆盖全部 `src/`、`tests/`、`scripts/` 与配置，历史文件一并统一格式；Markdown、vendor、evidence 不在范围。证据见 `docs/evidence/stage1-*`、`feasibility-browser-*`。
+- 更新 [README](README.md)、[数据模型与验证说明](docs/DATA_MODEL.md)、[数据来源与许可](docs/DATA_SOURCES.md)、[PHREEQC 可行性报告](docs/PHREEQC_FEASIBILITY.md) 与 [开发状态](开发状态.md)；完整未关闭项列在开发状态与界面「边界与未决」。
+- 版本标签 [v0.6.0](https://github.com/shark-syh/HTML-chemical-experiment/tree/v0.6.0) 指向本次提交，上版为 [9d73c0a](https://github.com/shark-syh/HTML-chemical-experiment/commit/9d73c0af5996c1ed7f69a74a5cba32a528d42d62)。
+
 ## [0.5.0] - 2026-12-17
 
 ### 阶段 1 项目骨架与化学数据层
