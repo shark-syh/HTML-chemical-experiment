@@ -3,7 +3,7 @@ import { measures, reagent, tools, vessels, type Measure, type Tool } from './ca
 import { addition, issue, type Params, type Action, type Experiment, type State } from './lab.ts'
 
 const icons = { pour: Beaker, drop: Pipette, stir: Tornado, heat: Flame, measure: ScanLine }
-const labels = { pour: '加入试剂', drop: '滴加一滴', stir: '开始搅拌', heat: '设定温度', measure: '记录请求' }
+const labels = { pour: '加入试剂', drop: '滴加一滴', stir: '开始搅拌', heat: '设定温度', measure: '测量' }
 
 function Numeric({
   label,
@@ -148,7 +148,9 @@ export function Controls({
                 max={90}
                 change={v => setParams({ ...params, heat: v })}
               />
-              <div className="explain">仅记录目标温度，暂不模拟传热与反应。</div>
+              <div className="explain">
+                记录目标温度。定量计算只支持 25 °C，其他目标温度会标为超出模型范围；不模拟传热或反应速率。
+              </div>
             </>
           )}
           {tool === 'measure' && (
@@ -165,7 +167,9 @@ export function Controls({
                   ))}
                 </select>
               </label>
-              <div className="explain">本次仅记录测量请求，暂不提供读数。</div>
+              <div className="explain">
+                记录一次测量请求，指标读数由右侧「定量计算」按当前状态更新，不模拟测量时间或仪器误差。
+              </div>
             </>
           )}
           {tool === 'stir' && (

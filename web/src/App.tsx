@@ -46,6 +46,8 @@ import { Bottle, Glassware, Scene, type Motion } from './Glassware.tsx'
 import { GuideBar, History, Inspector, Shelf } from './Panels.tsx'
 import { Controls } from './Controls.tsx'
 import { DataCenter } from './DataCenter.tsx'
+import { useBenchCalculation } from './useBenchCalculation.ts'
+import { RESULT_STATUS_LABEL } from './benchModel.ts'
 import './App.css'
 
 const titles = {
@@ -142,6 +144,7 @@ function App() {
   const toolTimer = useRef<number | undefined>(undefined)
   const motionTimer = useRef<number | undefined>(undefined)
   const state = useMemo(() => stateOf(exp), [exp])
+  const calculation = useBenchCalculation(exp)
   const { target, grab, stir, drag, swing, handlers } = useBenchGestures(state, exp.tool, params, run, message =>
     toast(message, true)
   )
@@ -294,12 +297,13 @@ function App() {
       return
     }
     const named = { ...exp, title: formText.trim() }
-    if (!saveSnapshot(named)) {
+    const snapshot = calculation.phase === 'ready' ? calculation.result : null
+    if (!saveSnapshot(named, snapshot)) {
       setSaveError(true)
       return
     }
     setExp(named)
-    toast('实验已保存到本机')
+    toast(snapshot ? '实验与保存时的计算状态已保存到本机' : '实验已保存到本机（当前无定量结果）')
     close()
   }
   const confirmation = (label: string) => (
@@ -523,6 +527,7 @@ function App() {
           <Inspector
             experiment={exp}
             state={state}
+            calculation={calculation}
             onNote={() => open('note')}
             onHistory={() => open('log')}
             onHelp={() => open('help')}
@@ -548,7 +553,12 @@ function App() {
       </div>
       {view && (
         <Dialog view={view} key={view} close={close} wide={view === 'data'}>
-          {view === 'data' && <DataCenter initialReagentId={dataReagent} />}
+          {view === 'data' && (
+            <DataCenter
+              initialReagentId={dataReagent}
+              calculation={calculation.phase === 'ready' ? calculation.result : null}
+            />
+          )}
           {(view === 'save' || view === 'note') && (
             <form
               onSubmit={e => {
@@ -562,7 +572,9 @@ function App() {
                     实验名称
                     <input maxLength={40} value={formText} onChange={e => setFormText(e.target.value)} />
                   </label>
-                  <p className="hint">每次保存都会在本浏览器的「我的实验」中新增一份独立记录。</p>
+                  <p className="hint">
+                    每次保存都会在本浏览器的「我的实验」中新增一份独立记录，并附上保存时的计算状态与模型版本；重新打开后按当前模型重新计算。
+                  </p>
                   {saveError && (
                     <p role="alert" className="error">
                       保存失败，请检查浏览器存储空间和权限。
@@ -619,6 +631,13 @@ function App() {
                       <small>
                         {new Date(snap.at).toLocaleString('zh-CN')} · {snap.experiment.entries.length} 条记录
                       </small>
+                      {snap.calculation && (
+                        <small>
+                          保存时：{RESULT_STATUS_LABEL[snap.calculation.status]} · 模型{' '}
+                          {snap.calculation.model.boundaryId} v{snap.calculation.model.boundaryVersion} · 数据 v
+                          {snap.calculation.model.dataVersion}
+                        </small>
+                      )}
                     </span>
                     <ChevronRight />
                   </button>
@@ -662,7 +681,9 @@ function App() {
                   <ChevronRight />
                 </button>
               ))}
-              <p className="hint">杯中现象为定性示意。测量工具暂时只记录请求。</p>
+              <p className="hint">
+                杯中现象为定性示意。选择测量指标后，右侧「定量计算」会给出当前状态的读数、模型状态与守恒账目。
+              </p>
             </>
           )}
           {view === 'guide' && pending && 'steps' in pending && (
@@ -736,25 +757,34 @@ function App() {
               </p>
               <h3>杯中现象</h3>
               <p>
-                现阶段仅在 25 °C、0.08 至 0.12 mol/L
-                的水溶液范围内展示少量已列明规则的定性现象，包括氯化银、氢氧化铜、碳酸钙沉淀，盐酸与碳酸盐或碳酸氢盐产生二氧化碳，以及盐酸与氢氧化钠中和。每条匹配结果显示净离子方程式和依据。
+                杯中动画与定性现象是按已列明规则绘制的示意，只覆盖已登记的少量组合，包括氯化银、氢氧化铜、碳酸钙、硫酸钡沉淀，
+                以及产气或中和等已审核现象；每条匹配结果显示净离子方程式和依据。动画不参与定量计算，也不表示真实反应速率。
               </p>
               <p>
-                沉淀数量、颜色深浅、气体体积和反应速率没有按实验数据定标。重叠的反应路径、过热、过稀或未收录的组合会说明超出范围，不画猜测结果。气泡仅在产气或重播时短暂出现。沉淀和产气的演示门槛为计量上限
+                颜色深浅、气体体积和反应速率没有按实验数据定标，不能从动画推断。气泡仅在产气或重播时短暂出现；沉淀和产气的演示门槛为计量上限
                 0.05 mmol，未达到时可继续累计。
+              </p>
+              <h3>定量计算与模型状态</h3>
+              <p>
+                右侧「定量计算」在每次操作后按当前条件重新计算。V1 加热结果只在温度相关数据覆盖范围（25
+                °C）内给出平衡结果；其他目标温度、超界浓度、未登记组合或 PHREEQC
+                内核失败会明确标为「超出模型范围」「未登记反应」或「计算失败」，不显示数值或旧读数，也不外推速率。
+              </p>
+              <p>
+                结果区分已核验、估算与未登记反应：估算结果单独标注假设、限制与可信度。每个定量结果都带元素与净电荷守恒审计；核验不等于真实实验测量。pH、沉淀量和气体量来自模型输出；物质的量浓度不是当前输出量，选择该指标时只说明模型没有提供对应读数，不显示
+                0 或猜测值。数据与来源中会说明每个模型的边界与未关闭事项。
               </p>
               <h3>记录用量</h3>
               <p>
                 「滴加一滴」沿用当前试剂，用量为 0.01 至 0.1
-                mL。加热只记录目标温度，pH、物种浓度、沉淀量和气体量只记录测量请求。
+                mL。「设定温度」只记录目标温度，不模拟传热；「测量」为实时读数选择指标，不模拟测量耗时或仪器误差。
               </p>
               <h3>数据与依据</h3>
               <p>
-                顶部「数据与来源」或右侧观察栏的「查看试剂数据与来源」会打开只读数据中心：可核对 13
-                种试剂的摩尔质量、适用条件、安全要点、直接核对日期与来源，并查看 11 项参考常数（含两处冲突备选）、13
-                种试剂的元素/电荷记账审计、11
-                条来源与许可，以及仍未关闭的边界。这些内容不会改变杯中显示，也不会自动套用到当前操作记录；主实验台仍不输出
-                pH、沉淀量或气体量等定量结果。数据中心里“已核对”不等于教师复核或真实实验标定，尚未完成的事项会明确标注。
+                顶部「数据与来源」或右侧观察栏的「查看试剂数据与来源」会打开只读数据中心：可核对 15
+                种试剂的摩尔质量、适用条件、安全要点、直接核对日期与来源，并查看 11 项参考常数（含两处冲突备选）、15
+                种试剂的元素/电荷记账审计、12
+                条来源与许可，以及尚未关闭的边界。数据中心还会显示当前实验台结果的状态、模型边界与守恒审计；静态数据核验不等于教师复核或真实实验标定，尚未完成的事项会明确标注。
               </p>
               <h3>如何看数据</h3>
               <p>
@@ -763,11 +793,11 @@ function App() {
               </p>
               <h3>实验记录</h3>
               <p>
-                当前草稿在本浏览器自动保存。点击「保存实验」可另存一份记录，在「我的实验」中恢复。清除网站数据会移除本机记录。
+                当前草稿在本浏览器自动保存。点击「保存实验」可另存一份记录及保存时的计算状态与模型版本；在「我的实验」中恢复后，界面会按当前模型重新计算并更新读数。清除网站数据会移除本机记录。
               </p>
               <h3>虚拟实验安全</h3>
               <p>
-                所列试剂和操作仅供屏幕中的模拟与规则验收，未对现实中的配伍和风险作完整审核。请勿按模拟操作在现实中混合或加热试剂。
+                所列试剂和操作仅供屏幕中的模拟与规则验收。每种试剂的安全摘要与注意事项可在右侧「定量计算」的安全提示及数据中心核对；这些摘要不替代真实实验室的风险评估，未对现实中的配伍作完整审核。请勿按模拟操作在现实中混合或加热试剂。
               </p>
             </div>
           )}

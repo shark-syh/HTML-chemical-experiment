@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * 阶段 1 数据面板浏览器 E2E：在真实 Chrome/Edge 里打开已构建的实验台，验证：
+ * 数据面板浏览器 E2E（阶段 3 接入后更新）：在真实 Chrome/Edge 里打开已构建的实验台，验证：
  * - 从货架选中试剂 → 观察区「查看试剂数据与来源」→ 弹窗初始定位到该试剂；
- * - 13 种试剂的安全摘要、引用、审计判定都可逐项查看；
- * - 11 个常数（含 BaSO4 / Ka2 冲突备选）、13 行审计、来源与许可、边界与未决都可切换；
+ * - 15 种试剂（基础 13 + 阶段 2 追加的 NH₄Cl、BaCl₂）的安全摘要、引用、审计判定都可逐项查看；
+ * - 11 个常数（含 BaSO4 / Ka2 冲突备选）、15 行审计、12 个来源、边界与未决都可切换；
+ * - 当前实验台定量结果的守恒账目与登记账目分开呈现；
  * - 关闭后主实验台不产生定量读数、不改变已加试剂；
  * - 390 px 移动端无横向溢出，可从底部导航打开面板；
  * - 页面运行期间没有外部网络请求、没有 console.error / pageerror。
@@ -38,8 +39,12 @@ const REAGENT_IDS = [
   'hac',
   'nahco3',
   'kcl',
-  'agno3'
+  'agno3',
+  'nh4cl',
+  'bacl2'
 ]
+// 阶段 2 追加的两试剂只直接核对 PubChem，安全记录口径与基础 13 种不同。
+const ADDED_REAGENT_IDS = new Set(['nh4cl', 'bacl2'])
 const EXPECTED_CONSTANTS = 11
 const EXPECTED_SPECIES = 24
 
@@ -189,7 +194,7 @@ async function desktopChecks(browser, record) {
     '顶部主导航新增「数据与来源」入口',
     JSON.stringify(navInfo.nav)
   )
-  check(navInfo.shelfCount === 13, '货架仍显示 13 种试剂', `count=${navInfo.shelfCount}`)
+  check(navInfo.shelfCount === 15, '货架显示 15 种试剂（基础 13 + 阶段 2 追加 2）', `count=${navInfo.shelfCount}`)
   await page.screenshot({ path: join(EVIDENCE_DIR, 'stage1-lab-entry.png') })
 
   // 从货架选 CuSO4 → 观察区入口 → 数据面板应定位到 CuSO4
@@ -216,21 +221,21 @@ async function desktopChecks(browser, record) {
   )
   check(normalize(opened.dialogHeader).includes('数据与来源'), '弹窗标题为「数据与来源」', opened.dialogHeader)
   check(
-    opened.statReagents === '13' &&
+    opened.statReagents === '15' &&
       opened.statConstants === String(EXPECTED_CONSTANTS) &&
       String(opened.statIssues) === '0',
-    '概览统计：13 试剂、11 常数、0 结构问题',
+    '概览统计：15 试剂、11 常数、0 结构问题',
     JSON.stringify({ r: opened.statReagents, c: opened.statConstants, i: opened.statIssues })
   )
 
-  // 逐项检查 13 种试剂
+  // 逐项检查 15 种试剂
   const reagentIds = await page
     .locator('.dc-reagent-choice')
     .evaluateAll(elements => elements.map(element => element.getAttribute('data-reagent-id')))
   record.desktop.reagentIds = reagentIds
   check(
     JSON.stringify(reagentIds) === JSON.stringify(REAGENT_IDS),
-    '试剂选择器列出预期的 13 种试剂（无 Fe 占位）',
+    '试剂选择器列出预期的 15 种试剂（无 Fe 占位）',
     JSON.stringify(reagentIds)
   )
   record.desktop.reagentDetails = []
@@ -266,15 +271,16 @@ async function desktopChecks(browser, record) {
     counts.reagentDetails += 1
     check(item.id === id, `试剂 ${id} 详情切换正确`, `detail=${item.id}`)
     check(
-      item.safetyText.length > 30 && item.safetyCitationCount >= 2,
-      `试剂 ${id} 显示安全摘要与至少两条来源引用`,
+      item.safetyText.length > 30 && item.safetyCitationCount >= (ADDED_REAGENT_IDS.has(id) ? 1 : 2),
+      `试剂 ${id} 显示安全摘要与对应来源引用`,
       `len=${item.safetyText.length}, citations=${item.safetyCitationCount}`
     )
     check(
       Boolean(
         item.safetyReview?.includes('直接核对 · 2026-12-18') &&
-        item.safetyReview?.includes('ICSC') &&
-        item.safetyReview?.includes('ECHA')
+        (ADDED_REAGENT_IDS.has(id)
+          ? item.safetyReview?.includes('PubChem')
+          : item.safetyReview?.includes('ICSC') && item.safetyReview?.includes('ECHA'))
       ),
       `试剂 ${id} 显示安全资料直接核对日期、来源与范围`,
       item.safetyReview?.slice(0, 100)
@@ -398,15 +404,15 @@ async function desktopChecks(browser, record) {
   })
   counts.auditRows = audit.rows.length
   record.desktop.audit = audit
-  check(audit.rows.length === 13, '守恒审计表逐行列出来 13 种试剂', `rows=${audit.rows.length}`)
+  check(audit.rows.length === 15, '守恒审计表逐行列出来 15 种试剂', `rows=${audit.rows.length}`)
   check(
     audit.rows.every(row => row.pass === 'true'),
-    '13 行试剂记账审计全部通过',
+    '15 行试剂记账审计全部通过',
     JSON.stringify(audit.rows.filter(row => row.pass !== 'true'))
   )
   check(
     JSON.stringify(audit.rows.map(row => row.reagentId)) === JSON.stringify(REAGENT_IDS),
-    '审计表行顺序与 13 种试剂一致'
+    '审计表行顺序与 15 种试剂一致'
   )
   check(Boolean(audit.registry?.includes('validateRegistry 未报告问题')), '结构校验显示 0 项问题', audit.registry)
   check(
@@ -414,10 +420,10 @@ async function desktopChecks(browser, record) {
     '24 / 24 个物种化学式核对通过',
     audit.species
   )
-  check(Boolean(audit.reagents?.includes('13 / 13')), '13 / 13 个试剂分析组分审计通过', audit.reagents)
+  check(Boolean(audit.reagents?.includes('15 / 15')), '15 / 15 个试剂分析组分审计通过', audit.reagents)
   check(
-    audit.results === '0' && Boolean(audit.resultsNote?.includes('暂无结果可审计')),
-    '结果审计为 0 条，且明确主实验台尚无阶段 2 计算',
+    audit.results === '0' && Boolean(audit.resultsNote?.includes('当前实验台定量结果 0 条')),
+    '初始无加料时结果审计为 0 条，并区分登记反应结果与当前实验台结果',
     `${audit.results} / ${audit.resultsNote}`
   )
   check(
@@ -431,8 +437,8 @@ async function desktopChecks(browser, record) {
   const speciesPassing = await page.locator('.dc-species-grid span.pass').count()
   check(speciesPassing === EXPECTED_SPECIES, '展开后 24 个物种逐项显示通过', `count=${speciesPassing}`)
   check(
-    audit.bodyText.includes('这些通过没有证明什么') && audit.bodyText.includes('阶段 2 要接入的审计'),
-    '审计页保留“这些通过没有证明什么”与阶段 2 待接入说明'
+    audit.bodyText.includes('这些通过没有证明什么') && audit.bodyText.includes('阶段 3 接入实验台的守恒审计'),
+    '审计页保留“这些通过没有证明什么”与阶段 3 接入审计说明'
   )
   await page.screenshot({ path: join(EVIDENCE_DIR, 'stage1-data-audit.png') })
 
@@ -450,7 +456,7 @@ async function desktopChecks(browser, record) {
   counts.sourceCards = sources.length
   record.desktop.sources = sources
   record.desktop.sourceCount = sources.length
-  check(sources.length === 11, '来源与许可页完整列出 11 个来源', `count=${sources.length}`)
+  check(sources.length === 12, '来源与许可页完整列出 12 个来源', `count=${sources.length}`)
   const openstax = sources.find(source => source.id === 'openstax-chemistry-2e')
   check(
     Boolean(openstax?.text.includes('非商业') && openstax?.text.includes('CC-BY-NC-SA-4.0')),

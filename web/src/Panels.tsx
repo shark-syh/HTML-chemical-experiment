@@ -21,6 +21,9 @@ import { Bottle, Glassware } from './Glassware.tsx'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { groups, reagent, searchCatalog, vessels, type Group, type Vessel } from './catalog.ts'
 import { describe, nextStep, type Entry, type Experiment, type Guide, type State } from './lab.ts'
+import { CalculationPanel } from './CalculationPanel.tsx'
+import { readMetric } from './benchModel.ts'
+import type { BenchCalculation } from './useBenchCalculation.ts'
 
 export function Shelf({
   experiment,
@@ -163,7 +166,7 @@ function details(entry: Entry) {
     case 'note':
       return entry.text
     case 'measure':
-      return '暂未计算'
+      return '读数由当前状态定量计算'
     default:
       return null
   }
@@ -202,6 +205,7 @@ export function History({ entries, expanded = false }: { entries: Entry[]; expan
 export function Inspector({
   experiment,
   state,
+  calculation,
   onNote,
   onHistory,
   onHelp,
@@ -209,6 +213,7 @@ export function Inspector({
 }: {
   experiment: Experiment
   state: State
+  calculation: BenchCalculation
   onNote: () => void
   onHistory: () => void
   onHelp: () => void
@@ -219,6 +224,7 @@ export function Inspector({
   state.additions.forEach(a => added.set(a.reagentId, Number(((added.get(a.reagentId) ?? 0) + a.volumeMl).toFixed(2))))
   const lastMeasure = experiment.entries.findLast(e => e.kind === 'measure')
   const metric = lastMeasure?.kind === 'measure' ? lastMeasure.metric : 'pH'
+  const reading = readMetric(metric, calculation.phase === 'ready' ? calculation.result : null)
   return (
     <aside className="inspector" aria-label="实验观察与记录">
       <div className="observation">
@@ -243,11 +249,22 @@ export function Inspector({
             {state.targetC} <small>°C</small>
           </span>
         </div>
-        <div className="reading">
+        <div className="reading reading-metric" title={reading.detail}>
           <FlaskConical />
           {metric}
           {metric === 'pH' && ' 值'}
-          <span className="absent">—</span>
+          <span
+            className={
+              reading.availability === 'value'
+                ? 'metric-value'
+                : reading.availability === 'not-in-output'
+                  ? 'metric-note'
+                  : 'absent'
+            }
+            data-testid="metric-reading"
+          >
+            {reading.text}
+          </span>
         </div>
         <button className="model" onClick={onHelp}>
           <span />
@@ -280,6 +297,7 @@ export function Inspector({
           </a>
         ))}
       </section>
+      <CalculationPanel experiment={experiment} state={state} calculation={calculation} />
       <section className="contents">
         <h3>
           已加试剂 <small>{added.size}</small>

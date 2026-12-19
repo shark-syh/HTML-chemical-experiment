@@ -399,7 +399,8 @@ section('1. 注册表、规则表与模型边界（不调用内核）')
     Boolean(equilibrium) &&
       equilibrium.quantitativePrediction === true &&
       equilibrium.version === BOUNDARY_VERSION &&
-      equilibrium.stage === '阶段 2：反应规则与可复现计算（v0.7.0）；独立领域服务，未接入实验台界面',
+      equilibrium.stage.includes('阶段 3 接入实验台') &&
+      equilibrium.stage.includes('科学数值、假设与边界不变'),
     `${BOUNDARY_ID}@${BOUNDARY_VERSION}`
   )
   const families = new Set(equilibrium?.supportedReactionFamilies ?? [])
@@ -411,8 +412,10 @@ section('1. 注册表、规则表与模型边界（不调用内核）')
   )
   check(
     '1.08',
-    '平衡边界不宣称任何引导实验可由定量预测（supportedGuides 为空；界面仍未接入计算）',
-    Array.isArray(equilibrium?.supportedGuides) && equilibrium.supportedGuides.length === 0
+    '平衡边界只接入三条引导终点（acid-base、gas、precipitation），其余引导仍不标为可定量预测',
+    Array.isArray(equilibrium?.supportedGuides) &&
+      equilibrium.supportedGuides.length === 3 &&
+      equilibrium.supportedGuides.join(',') === 'acid-base,gas,precipitation'
   )
   const qualitative = stage2Registry.boundaries.find(boundary => boundary.id === 'v1-qualitative-bench')
   check(

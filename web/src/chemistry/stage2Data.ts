@@ -1,4 +1,4 @@
-﻿/**
+/**
  * 阶段 2 对阶段 1 数据注册表的**附加层**（不修改阶段 1 的共享记录）。
  *
  * 阶段 1 的风险整改由另一条工作线在 `web/src/domain/data/` 中同步进行；为使阶段 2
@@ -117,9 +117,9 @@ export const ammoniumChloride: ReagentRecord = {
   ],
   safety: NH4CL_SAFETY,
   assumptions: [
-    '阶段 2 为 NH₄Cl 水解（hydrolysis-nh4cl）与 NH₄Cl + NaOH（neutralization-nh4cl-naoh）规则新增的试剂；尚未接入界面 catalog.ts / phenomena.ts，不能从实验台直接取用。',
+    '阶段 2 为 NH₄Cl 水解（hydrolysis-nh4cl）与 NH₄Cl + NaOH（neutralization-nh4cl-naoh）规则新增的试剂；阶段 3 起可从实验台试剂库取用并进入定量计算。杯中定性现象仍不由本记录生成，不能从动画、颜色或界面现象推断定量结果。',
     '分析组分按强电解质完全电离记账：NH₄⁺ 1、Cl⁻ 1；NH₄⁺ 的水解由定量规则另算，不在记账形式中体现。',
-    '本记录的浓度范围沿用既有试剂的 0.001–1 mol/L（供对称登记与界面接入时参考）；阶段 2 计算服务按加入的物质的量（mol）与水量（kg）计量，不按体积摩尔浓度换算，实际允许条件由模型边界 v1-equilibrium-0.7.0 约束。',
+    '本记录的浓度范围沿用既有试剂的 0.001–1 mol/L（供登记与界面默认量参考）；定量计算按加入的物质的量（mol）与水量（kg）计量，不按体积摩尔浓度换算，实际允许条件由模型边界 v1-equilibrium-0.7.0 约束。',
     '温度/压力范围写成 25 °C（298.15 K）、1 bar 的点区间：只登记该参考条件，不代表加热、蒸浓或减压后仍适用。',
     '安全摘要描述纯物质/粉尘的危害要点及相应的水溶液操作提示，不替代真实实验室风险评估。'
   ],
@@ -166,7 +166,7 @@ export const bariumChloride: ReagentRecord = {
   ],
   safety: BACL2_SAFETY,
   assumptions: [
-    '阶段 2 为 BaCl₂ + H₂SO₄ 沉淀规则新增的试剂；尚未接入界面 catalog.ts / phenomena.ts，不能从实验台直接取用。',
+    '阶段 2 为 BaCl₂ + H₂SO₄ 沉淀规则新增的试剂；阶段 3 起可从实验台试剂库取用并进入定量计算。杯中定性现象仍不由本记录生成，不能从动画、颜色或界面现象推断定量结果。',
     '分析组分按强电解质完全电离记账：Ba²⁺ 1、Cl⁻ 2；BaSO₄ 沉淀由定量规则另算，不在记账形式中体现。',
     '本记录的浓度范围 0.003–0.1 mol/L 是阶段 2 沉淀规则适用浓度（与模型边界中“每种沉淀反应物 ≤ 0.1 mol/kg 水”一致）的登记；阶段 2 计算服务按加入的物质的量（mol）与水量（kg）计量，不按体积摩尔浓度换算，实际允许条件由模型边界 v1-equilibrium-0.7.0 约束。',
     '温度/压力范围写成 25 °C（298.15 K）、1 bar 的点区间：只登记该参考条件，不代表加热、蒸浓或减压后仍适用。',
@@ -182,14 +182,14 @@ export const bariumChloride: ReagentRecord = {
 export const equilibriumBoundary: ModelBoundaryRecord = {
   id: BOUNDARY_ID,
   version: BOUNDARY_VERSION,
-  stage: '阶段 2：反应规则与可复现计算（v0.7.0）；独立领域服务，未接入实验台界面',
+  stage: '阶段 2 建立（v0.7.0）；阶段 3 接入实验台与引导实验流程（v0.8.0），科学数值、假设与边界不变',
   quantitativePrediction: true,
   engine: ENGINE,
   engineVersion: ENGINE_VERSION,
   temperatureRange: { min: quantity(298.15, 'K'), max: quantity(298.15, 'K') },
   pressureRange: { min: quantity(1, 'bar'), max: quantity(1, 'bar') },
   supportedReactionFamilies: ['acid-base', 'carbonate-gas', 'precipitation', 'salt-hydrolysis'],
-  supportedGuides: [],
+  supportedGuides: ['acid-base', 'gas', 'precipitation'],
   assumptions: [
     '只在 25 °C（298.15 K）、1 bar 下计算：温度和压力必须等于该参考条件，否则返回 outside-model，不做温度/压力外推。',
     '输入是“向一定质量的水中加入若干种已登记试剂，各加入指定物质的量（mol）”。试剂按分析组分（强电解质完全电离、弱酸/水按分子）折算为元素总量，用质量摩尔浓度（mol/kg 水）求解；不按体积摩尔浓度换算，不计混合体积变化、溶解热与蒸发。',
@@ -207,7 +207,7 @@ export const equilibriumBoundary: ModelBoundaryRecord = {
     '核验口径：verified 表示在模型边界内、规则/数据有审核覆盖且守恒审计通过（契约定义），不等于实验测量。与阶段 0 基准同口径的规则（NH₄Cl 水解 ↔ 基准 A；NaHCO₃ + HCl ↔ 基准 C）实测值在容差内（pH 绝对差 ≤0.10，物质的量相对差 ≤5%）；Na₂CO₃ + HCl 与基准 C 终态同族（背景 NaCl 浓度不同），结果也落在基准 C 容差内；BaSO₄ 的 Barite 常数与基准 B 同源。其余 verified 规则（强酸强碱中和、NH₄Cl + NaOH、BaCl₂ + H₂SO₄）依据审核过的化学计量、酸碱平衡常数与守恒审计，不声称有同浓度直接基准，在中高离子强度下与理想近似可有超过 0.1 pH 的偏差。PHREEQC 数据库是第三方汇编、WASM 为预构建，不是对真实溶液的实验测量承诺。',
     '只做平衡终态，不给速率、时间、温度依赖，也不覆盖开放体系气体交换、蒸发、非理想高浓度、活度系数 Davies 有效范围之外的外推、络合/氧化还原副反应（除内核已含的物种外）等。',
     'NaHCO₃ 单溶质、乙酸单溶质等虽可被内核计算，但本轮没有登记对应规则，返回 outside-model；不是“无反应”。',
-    '本版是独立领域服务：未接入实验台界面与引导实验（supportedGuides 为空），不能从动画、颜色或界面现象推断定量结果。'
+    '阶段 3 起已接入实验台与引导实验：仅 acid-base、gas、precipitation 三条引导的最终状态由模型边界覆盖并可显示定量结果；copper 引导因 phreeqc.dat 缺少 Cu(OH)₂(s) 物种而标为 outside-model，dilution 引导为 no-reaction 且不给数值。引导步骤完成只核对操作记录，不代表模型核验；不能从动画、颜色或界面现象推断定量结果。'
   ],
   effectiveFrom: '2026-12-18',
   citations: [

@@ -1,8 +1,8 @@
-# 阶段 2 反应规则与可复现计算：模型、结果语义与验证（v0.7.0）
+# 阶段 2 反应规则与可复现计算：模型、结果语义与验证（v0.7.0 交付；v0.8.0 接入）
 
 本文件记录 **阶段 2「反应规则与可复现计算」** 的交付内容：9 条定量反应规则、4 类结果状态、守恒审计、模型边界、与阶段 0 基准的对照以及验证结果。配套阅读：[开发计划](开发计划.md)、[开发状态](../开发状态.md)、[阶段 1 数据模型](DATA_MODEL.md)、[阶段 0 PHREEQC 可行性报告](PHREEQC_FEASIBILITY.md)、[数据来源与许可](DATA_SOURCES.md)。
 
-> **一句话结论**：在 25 °C、1 bar 的有限条件下，独立的领域服务 `web/src/chemistry/` 能用已登记的数据与 PHREEQC WebAssembly 内核，对 **9 条已审核反应规则** 给出可复现的定量结果，并把 **7 条标为 `verified`、2 条标为 `estimated`**；另有显式的 `no-reaction`、`outside-model`、`invalid-input` 判定。**本轮没有把任何计算接入实验台界面或引导实验**：主实验台行为、六组定性现象、存档与 `localStorage` 均未改动。
+> **一句话结论**：在 25 °C、1 bar 的有限条件下，领域服务 `web/src/chemistry/` 能用已登记的数据与 PHREEQC WebAssembly 内核，对 **9 条已审核反应规则** 给出可复现的定量结果，并把 **7 条标为 `verified`、2 条标为 `estimated`**；另有显式的 `no-reaction`、`outside-model`、`invalid-input` 判定。**v0.7.0 交付时只做了独立领域服务，没有接入界面；v0.8.0 阶段 3 已通过浏览器 Worker 将其接入主实验台、观察区与保存流程，并限定 `supportedGuides`，详见 §13。** 下文 §1–§12 保留了阶段 2 的历史交付与验证记录；当前界面接入状态以 §13 与 [开发状态](../开发状态.md) 为准。
 
 ## 1. 入口、文件与命令
 
@@ -17,16 +17,24 @@
 | `web/tests/helpers/phreeqc-kernel.mjs` | Node 侧 `ChemistryKernel` 适配器：加载 `web/public/third_party/phreeqc/` 的 WASM 与 `phreeqc.dat`，每实例最多运行 10 次后重建 |
 | `web/tests/chemistry.test.mjs` | 阶段 2 单元/回归测试（9 项） |
 | `web/scripts/verify-chemistry.mjs` | 独立核验脚本（118 项检查）：真实内核端到端、独立守恒复算、基准对照、状态标注、失败路径、可复现性 |
+| `web/src/benchModel.ts` | **v0.8.0**：实验台记录 → `CalculationRequest` 的纯映射、观察区指标读取与请求键 |
+| `web/src/useBenchCalculation.ts` | **v0.8.0**：React Hook，管理 Worker、请求序号、过期响应过滤与 `idle/pending/ready/error` |
+| `web/src/chemistry/chemistryWorker.ts`、`workerMessages.ts` | **v0.8.0**：浏览器 module Worker，用同源资产加载 PHREEQC 并调用 `calculate()`；请求/响应契约 |
+| `web/src/CalculationPanel.tsx`、`calculation.css` | **v0.8.0**：定量计算面板，按状态门控展示结果、依据与守恒 |
+| `web/tests/storage.test.mjs` | **v0.8.0**：4 项存档/兼容测试 |
+| `web/scripts/verify-stage3.mjs` | **v0.8.0**：381 项阶段 3 E2E（真实浏览器 Worker、各状态、存档、失败与移动端） |
 
 命令（在 `web/` 下）：
 
 ```powershell
 npm.cmd run test:chemistry        # 9 项测试
 npm.cmd run verify:chemistry      # 118 项独立核验；可加 -- --json <输出文件>
-npm.cmd test                      # 全仓测试（含本阶段 9 项）
+npm.cmd test                      # 全仓测试（v0.8.0 为 62 项，含本阶段 9 项）
+npm.cmd run build                 # 生成产物；随后：
+npm.cmd run verify:stage3         # 381 项浏览器 E2E（v0.8.0）
 ```
 
-**本阶段是领域服务，没有接入界面**：`web/src/App.tsx` 等 UI 未导入 `src/chemistry`；`vite build` 产物大小与 v0.6.0 相同（main JS 226.93 kB，无新增计算 chunk）。界面「数据与来源」面板仍只展示阶段 1 数据层的登记与记账，不显示定量读数。
+**截至 v0.7.0 交付时**，本阶段是独立领域服务，没有接入界面；当时 `App.tsx` 未导入 `src/chemistry`，`vite build` 产物无计算 chunk，数据面板只展示阶段 1 登记与记账。这些是历史事实，**v0.8.0 已改变**：主实验台与 Worker 已接入，数据面板同步到 `stage2Registry`；见 §13。
 
 ## 2. 调用契约
 
@@ -138,7 +146,7 @@ const result = await calculate(
 
 ## 9. 内核生命周期与失败路径
 
-- **生命周期**：阶段 2 实测同一个 PHREEQC WASM 实例每运行一次都加载数据库并占用内存，连续约 20 次后在 `loadDatabaseString` 以 Aborted(OOM) 失败（第 21 次）。因此 Node 适配器 `tests/helpers/phreeqc-kernel.mjs` 每 `MAX_RUNS_PER_INSTANCE = 10` 次运行后丢弃旧实例并重建（保留一半余量）；`verify:chemistry` 用同一内核对象连续 12 次运行断言仍成功，测试与验证脚本的全部调用共用适配器。**阶段 3 接入界面/Worker 时必须按同样方式管理实例生命周期**；本轮没有改动浏览器 Worker。
+- **生命周期**：阶段 2 实测同一个 PHREEQC WASM 实例每运行一次都加载数据库并占用内存，连续约 20 次后在 `loadDatabaseString` 以 Aborted(OOM) 失败（第 21 次）。因此 Node 适配器 `tests/helpers/phreeqc-kernel.mjs` 每 `MAX_RUNS_PER_INSTANCE = 10` 次运行后丢弃旧实例并重建（保留一半余量）；`verify:chemistry` 用同一内核对象连续 12 次运行断言仍成功，测试与验证脚本的全部调用共用适配器。**v0.8.0 的浏览器 Worker 已按同样策略实现**：`chemistryWorker.ts` 每实例运行满 10 次后释放并从同源资产重建，响应 `diagnostics` 保留 `worker runsOnInstance`；参见 §13。
 - **失败路径**：内核返回 `ok=false`、抛出异常、或结果行缺失时，`calculate()` 抛 `KernelCalculationError`（不返回部分结果、不降级为估算或 `outside-model`）；守恒审计未通过抛 `ConservationAuditError`；`verified`/`estimated` 结果若未通过 `validateCalculationResult` 属于实现缺陷（测试与 `verify:chemistry` 都断言 0 问题）。错误信息包含原因与规则 id，便于复现与排查。
 - **输入/构建**：`buildKernelInput` 对不在映射表中的分析组分抛 `UnsupportedAnalyteError`；输入范围校验在规则匹配之后、调用内核之前，因此超限输入不消耗内核运行次数。
 
@@ -161,13 +169,26 @@ const result = await calculate(
 
 ## 11. 未解决问题与明确不做
 
-1. **未接入界面/引导**：阶段 2 是独立领域服务；主实验台仍不显示 pH、物种浓度、沉淀量或气体量，`supportedGuides` 为空（`v1-equilibrium-0.7.0`）。接入是阶段 3「二维实验台与教学流程」的工作，本轮未开始。
+1. **界面接入（已在 v0.8.0 完成，原文为 v0.7.0 状态）**：阶段 2 交付时是独立领域服务，主实验台不显示数值，`supportedGuides` 为空。v0.8.0 阶段 3 已接入浏览器 Worker、观察区与保存流程，并把 `supportedGuides` 限定为 `acid-base`、`gas`、`precipitation`；`copper` 为 `outside-model`，`dilution` 为 `no-reaction`，引导步骤完成不是模型核验。接入细节、门控与仍开放项见 §13。
 2. **模型/数据限制仍开放**：只覆盖 9 条规则与 4 类状态；AgCl、Cu(OH)₂、乙酸、Fe、Na₂SO₄ 介质、H₂SO₄+NaOH 等均 `outside-model`；只支持 25 °C / 1 bar；只做平衡终态，不含速率、时间、温度依赖、开放气体交换、多晶型或真实实验标定。
 3. **两条估算规则**依赖的数据库常数/活度模型不确定（见 §8），仍标 `estimated/medium`；后续是否扩充或替换数据库必须单独立项并重新验证基准，不能静默改主值。
 4. **内核与来源风险（用户已于 2026-12-18 在对话中接受在风险存续下继续阶段 2）**：浏览器 WASM 仍是 npm 预编译 `phreeqc@0.1.0-alpha.1`（非官方源码重建的浏览器模块）；`phreeqc.dat` 第三方汇编权未逐项清权；教师/专业人员复核与真实实验标定未做。阶段 0 的官方源码重建只覆盖 Node CLI WASM，未替换浏览器资产。这些问题没有被阶段 2 关闭，接入界面前仍应关闭或继续显式接受。
 5. **`verify:chemistry` 的碳加和容差**（0.5%）与基准 B 不在规则层复现是模型/覆盖的诚实边界，不应在后续文档或界面里被读成“逐物种全闭”或“三组基准全部由规则层复现”。
-6. **未做浏览器端到端**：本轮没有新增 UI，因此未跑 `verify:data-ui` / `verify:feasibility`（资产与界面未改；`verify:data` 与全量 Node 测试作为回归已通过）。`verify:chemistry` 只在 Node 中用真实 WASM 运行，不是浏览器 Worker 集成测试。
+6. **浏览器端到端（v0.8.0 已补做，原文为 v0.7.0 状态）**：v0.7.0 无新增 UI，只在 Node 中用真实 WASM 跑 `verify:chemistry`。v0.8.0 新增并运行 `verify:stage3`（381 项，真实浏览器 Worker），同时重跑 `verify:data-ui`（142 项）与 `verify:feasibility`（88 项）；浏览器覆盖仍限本机 Chrome 无头，未测 Firefox/Safari 或真实移动设备，未做完整可访问性/性能审计。见 §13。
 
 ## 12. 建议的下一项工作
 
-**阶段 3「二维实验台与教学流程」**（需用户明确继续后开始）：在现有实验台接入经验证的计算、现象、方程式、依据与安全说明，把实验步骤、定量变化、依据与安全提示整合到页面，加入实验记录/本地存储与实验库入口；接入时须按 `MAX_RUNS_PER_INSTANCE` 管理内核生命周期、对 `estimated`/`outside-model`/`invalid-input` 做清晰不同的状态展示，并保证动画与现象不被用来推断未标定的速率或定量结果。**本轮不执行阶段 3 或任何其它未指派里程碑。**
+**阶段 3「二维实验台与教学流程」已在 v0.8.0 交付**（用户本轮明确指派后完成接入、测试与文档）。按 [开发计划](开发计划.md)，下一项是 **阶段 4「复核与发布准备」**：课内/课外案例端到端验收、教师或专业人员复核、许可/可访问性/浏览器兼容/加载性能检查与公开部署审查。当前暂停在 v0.8.0 本地验收点，未开始阶段 4。接入细节与未关闭风险见 §13。
+
+## 13. 阶段 3 接入更新（v0.8.0，2026-12-19）
+
+本节覆盖 §1–§12 中“未接入界面/未做浏览器集成”的历史表述；阶段 2 的规则、常数、状态语义与守恒公式未改动。
+
+- **请求映射（`benchModel.ts`）**：只读取 `entries` 中 `kind` 为 `pour`/`drop` 的加入记录，以 0.01 mL、0.001 mol/L 的定点整数计数计算 `n = Σ(c × V)`（`AMOUNT_UNITS_PER_MOL = 100_000_000`，避免浮点累加误差），合并同种试剂；`h2o` 或 `molPerL === null` 的记录不加入溶质。**所有加入液体的体积都按 `1.00 mL ≈ 1.00 g 水` 折算为 `waterMass`**（`WATER_UNITS_PER_KG = 100_000`）；这份近似明确写入 `BENCH_ASSUMPTIONS`，不是 PHREEQC 输出，忽略溶质质量、密度与混合体积变化。温度 `K = targetC + 273.15`，压力取 `experiment.pressureBar`。没有任何溶质时返回 `null`，界面为 `idle`（等待加入溶质），不调用内核。`benchRequestKey` 仅用于 memo；搅拌、笔记、测量请求不改变请求键。`readMetric()` 只从当前结果取读数，`no-reaction`/`outside-model`/`invalid-input` 或缺某项输出时返回 `—` 与原因，不补 0；pH 只在结果带定量容差时附加，估算不加缺省容差；`物质的量浓度` 明确为 `not-in-output`。
+- **Worker 与生命周期**：`useBenchCalculation(experiment)` 在挂载时创建同源 module Worker（`new Worker(new URL('./chemistry/chemistryWorker.ts', import.meta.url), { type: 'module' })`），`postMessage({ type: 'calculate', id, request })`；响应类型为 `result` 或 `error`。`chemistryWorker.ts` 加载 `public/third_party/phreeqc/` 的 PHREEQC WASM 与数据库后调用领域层 `calculate()`；每个内核实例运行满 `MAX_RUNS_PER_INSTANCE = 10` 次即释放并重建。Worker 脚本加载失败、`error`、`messageerror`、发送异常均转为显式错误态；失败后同一页面不自动重建 Worker（需刷新），后续请求直接报既有错误而非一直等待。过期响应按 `id`、`seq` 与请求键丢弃；组件卸载时移除监听并 `terminate()`。
+- **状态门控**：`BenchCalculation` 为 `idle`（无请求）/`pending`/`ready`（含结果）/`error`（含消息）。渲染阶段以 `useMemo` 按当前请求键过滤：输入一变，即使 effect 尚未发送新请求，旧 `ready` 或旧 `error` 也不会被当作新状态，先显示 `pending`。`CalculationPanel.tsx` 只有 `ready` 且 `status` 为 `verified`/`estimated` 才显示定量表、守恒账与科学说明；等待中、失败、`no-reaction`、`outside-model`、`invalid-input` 均不显示数值、旧读数或守恒行；无反应/超边界只说明原因，不把缺定量结果改写成确认不反应。估算保持独立徽标、`estimated/medium`、假设与限制、`not-quantified` 不确定度；`verified` 徽标旁明确“模型核验，不是实验测量”。模型/边界/数据版本、条件、假设（含实验台水量假设与温度）、限制、未决不确定性、各项依据、引用、诊断与安全提示随结果展示。守恒审计直接使用 `calculate()` 的 `conservation`（元素/净电荷、容差 1e-7 mol），不重复实现公式。
+- **界面与数据同步**：`catalog.ts` 与 `DataCenter.tsx` 改用 `stage2Registry`（15 种试剂、11 个常数、24 个物种、12 条来源、19 项引导、4 条边界）；守恒审计页增加当前实验台的实时状态与账目，计数单列，不混入静态登记审计。`v1-equilibrium-0.7.0` 的 `supportedGuides` 设为 `acid-base`、`gas`、`precipitation`；`copper` 因 `phreeqc.dat` 缺 Cu(OH)₂(s) 返回 `outside-model`，`dilution` 返回 `no-reaction`，六组定性现象仍仅作示意、不能用动画推断速率或数值。加热控件只设置目标温度，不模拟传热；非 25 °C 时计算为 `outside-model`、不显示旧值，回到 25 °C 后恢复。
+- **存档**：`storage.ts` 的命名 `Snapshot` 可带可选 `calculation`，保存时仅当 `phase === 'ready'` 写入保存时的结果、模型/边界/数据版本，**不写观察区读数或守恒摘要作为恢复依据**；无结果或 `idle` 时不写该字段。自动草稿仍只保存 `Experiment`；命名存档或草稿恢复后总是用当前模型按恢复状态重算，界面不直接信任存档结果。旧存档缺字段可读；计算快照被篡改/不合法时不进入界面，并在重算后使用当前结果；损坏存档不被静默覆盖。`verify-stage3` 与 `storage.test.mjs` 覆盖这些路径。
+- **v0.8.0 验证（2026-12-19）**：`npm test` **62/62**（新增 storage 4 项）；`verify:chemistry` **118/118**（9 条规则与基准/失败路径未变，独立复算）；`verify:data` **123/123**；`verify:data-ui` **142 项通过**（15 试剂/11 常数/12 来源/4 边界/实时账目/桌面与 390×844 移动端）；`verify:feasibility` **88 项通过**；`verify:stage3` **381 项通过**；`npm run build` 通过（Vite 8.4.4，约 0.7 s；main JS 263.10 kB、main CSS 57.73 kB、chemistryWorker JS 166.88 kB）；`npm run lint` 0 error / 103 warning（新增 1 条 `src/useBenchCalculation.ts:83` 的 `react(set-state-in-effect)`）；`npm run format:check` 通过。证据：`docs/evidence/stage3-verification.json`（`counts.checks = 381`，含 `record.estimated`）、`stage3-verify-2026-12-19.log`、`stage3-*.png`（`stage3-verified-desktop.png`、`stage3-estimated-desktop.png`、`stage3-pending.png`、`stage3-worker-error.png`、`stage3-mobile-verified.png` 等）；历史阶段 2 证据保留在 `docs/evidence/stage2-*`。
+- **阶段 3 E2E 覆盖摘要**：初始 `idle`；单溶质 HCl 为 `no-reaction`；HCl+NaOH 为 `verified`（25 °C/1 bar、pH 7.00 ±0.1、5 个量、守恒、模型/条件/依据/假设/限制/引用/诊断/安全）；CaCl₂+Na₂CO₃ 为 `estimated`（独立徽标、估算 CaCO₃ 量、`not-quantified`、不虚构 pH 容差）；三溶质与 50 °C 为 `outside-model` 且丢弃旧读数；物质的量浓度缺输出不为 0；撤销/重做/搅拌不改变结果；草稿、命名保存、旧存档与被篡改快照恢复重算；数据中心实时账目；Worker 延迟 2500 ms 时 `pending` 门控与旧响应丢弃；Worker 脚本失败显式 `error`；390×844 移动端无横向溢出；无外部请求、console 错误或失败请求。估算场景（0.1 mol/L CaCl₂ 10 mL + 0.1 mol/L Na₂CO₃ 10 mL，预置水 100 mL → 模型水量 0.12 kg）观测到估算 pH 9.93 与 CaCO₃(s) ≈ 9.81e-4 mol，均标明为模型估算值而非标定结果。
+- **仍未解决的阶段 3 问题**：两条估算规则（CaCO₃ 沉淀与 Na₂CO₃ 水解）仍为 `estimated/medium`，理由见 §8；阶段 0 三项风险未关闭（浏览器仍用 npm 预编译 WASM、`phreeqc.dat` 第三方汇编权未逐项清权、教师/专业复核与真实实验标定未做）；来源缺口与 BaSO₄/Ka₂ 冲突主值未变；模型仅 25 °C/1 bar、平衡终态、9 条规则、3 类定量引导，实验台 1.00 mL≈1.00 g 水的水量假设会改变定量值，H/O 不单列账；未测 Firefox/Safari/真实移动设备，未做完整可访问性/性能审计；Worker 失败同页不自动重试；lint 仍有 103 条 warning。**本轮未执行阶段 4，也未新增规则、常数、模型边界或温度外推。**

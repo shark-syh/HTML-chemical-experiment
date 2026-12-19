@@ -1,4 +1,4 @@
-﻿// 阶段 2「反应规则与可复现计算」自动化验证。
+// 阶段 2「反应规则与可复现计算」自动化验证。
 // 使用与阶段 0 相同的预构建 PHREEQC WASM 内核（真实内核）+ 注射替身，逐项检查：
 // 规则表/模型边界自洽、9 条定量规则的守恒与契约、基准容差与化学计量、估算标注、
 // no-reaction / outside-model / invalid-input 的边界，以及内核异常与守恒审计失败时的“不输出数值”。
@@ -292,7 +292,7 @@ test('注册表、规则表与模型边界自洽：9 条规则、审核引用、
     }
   }
 
-  // 平衡边界：只覆盖 25 °C / 1 bar，量化声明为真，且不把任何界面引导标成已量化。
+  // 平衡边界：只覆盖 25 °C / 1 bar；阶段 3 接入三条引导终点，仍不把其他引导标成已量化。
   assert.equal(equilibriumBoundary.id, BOUNDARY_ID)
   assert.equal(equilibriumBoundary.version, BOUNDARY_VERSION)
   assert.equal(equilibriumBoundary.quantitativePrediction, true)
@@ -304,7 +304,7 @@ test('注册表、规则表与模型边界自洽：9 条规则、审核引用、
     'precipitation',
     'salt-hydrolysis'
   ])
-  assert.deepEqual(equilibriumBoundary.supportedGuides, [])
+  assert.deepEqual(equilibriumBoundary.supportedGuides, ['acid-base', 'gas', 'precipitation'])
   assert.equal(equilibriumBoundary.temperatureRange.min.value, 298.15)
   assert.equal(equilibriumBoundary.temperatureRange.max.value, 298.15)
   assert.equal(equilibriumBoundary.pressureRange.min.value, 1)

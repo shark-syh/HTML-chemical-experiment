@@ -1,6 +1,6 @@
 {
   "schema": "phreeqc-feasibility-browser-verification@1",
-  "verifiedAt": "2026-12-18T05:38:12.526Z",
+  "verifiedAt": "2026-12-19T07:09:13.089Z",
   "environment": {
     "browserVersion": "159.0.8154.58",
     "browserExecutable": "chrome.exe",
@@ -15,21 +15,21 @@
     "status": "done",
     "benchmarkCount": "3 / 3",
     "errorCount": "4 / 4",
-    "recoveryResult": "异常后恢复验证：通过在全部错误探针之后，新的 PHREEQC 实例仍能返回正常的 NaCl 溶液结果；Worker 未终止。 恢复计算 pH = 7.000000。45.10 ms",
-    "workerWallMs": 722.1,
-    "wasmInitMs": 334.5,
-    "resourceFetchMs": 1057.7,
+    "recoveryResult": "异常后恢复验证：通过在全部错误探针之后，新的 PHREEQC 实例仍能返回正常的 NaCl 溶液结果；Worker 未终止。 恢复计算 pH = 7.000000。19.00 ms",
+    "workerWallMs": 219.4,
+    "wasmInitMs": 29.9,
+    "resourceFetchMs": 106.3,
     "engineVersion": "3.8.6-17100",
     "detectedVersion": "3.8.6-17100",
     "benchmarkRunMs": {
-      "acid-base": 29.5,
-      "precipitation": 17.5,
-      "gas": 18.1
+      "acid-base": 4.6,
+      "precipitation": 12.6,
+      "gas": 3.8
     },
     "benchmarkTotalMs": {
-      "acid-base": 310.8,
-      "precipitation": 147.7,
-      "gas": 141.1
+      "acid-base": 96.5,
+      "precipitation": 35.7,
+      "gas": 24.3
     },
     "acidBasePh": 5.666039682804664,
     "baritePrecipitateMol": 0.00498095435421363,
@@ -51,10 +51,10 @@
       "http://127.0.0.1:4173/flask.svg",
       "http://127.0.0.1:4173/third_party/phreeqc/phreeqc.wasm",
       "http://127.0.0.1:4173/third_party/phreeqc/phreeqc.dat",
+      "http://127.0.0.1:4173/third_party/phreeqc/phreeqc.js",
       "http://127.0.0.1:4173/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
       "http://127.0.0.1:4173/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
-      "http://127.0.0.1:4173/assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2",
-      "http://127.0.0.1:4173/third_party/phreeqc/phreeqc.js"
+      "http://127.0.0.1:4173/assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2"
     ],
     "externalRequests": [],
     "failedRequests": []
@@ -67,10 +67,10 @@
   "exportedEvidence": {
     "file": "docs/evidence/feasibility-browser-evidence.json",
     "schema": "phreeqc-feasibility-evidence@1",
-    "exportedAt": "2026-12-18T05:37:53.119Z",
-    "bytes": 29615,
-    "sha256": "6c1f8a0447bab008a739644cda7d20d82444cc6bab5fefbdd4f120376d746d40",
-    "suggestedFilename": "phreeqc-feasibility-evidence-2026-12-18T05-37-53-119Z.json"
+    "exportedAt": "2026-12-19T07:09:04.884Z",
+    "bytes": 29603,
+    "sha256": "2824942b0398a3095a40ba4001b0792f2baa4be2fa9a4c132b34fca06e469feb",
+    "suggestedFilename": "phreeqc-feasibility-evidence-2026-12-19T07-09-04-884Z.json"
   },
   "errorState": {
     "status": "error",

@@ -8,6 +8,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { registry } from '../src/domain/data/registry.ts'
+import { stage2Registry } from '../src/chemistry/stage2Data.ts'
 import { guideById, liveGuideIds } from '../src/domain/data/guides.ts'
 import { elementWeights } from '../src/domain/data/elements.ts'
 import { molarMassOf, parseFormula, sameComposition } from '../src/domain/formula.ts'
@@ -276,7 +277,9 @@ const EXPECTED_ANALYTES = {
   hac: ['CH3COOH(aq):1'],
   nahco3: ['Na+(aq):1', 'HCO3-(aq):1'],
   kcl: ['K+(aq):1', 'Cl-(aq):1'],
-  agno3: ['Ag+(aq):1', 'NO3-(aq):1']
+  agno3: ['Ag+(aq):1', 'NO3-(aq):1'],
+  nh4cl: ['NH4+(aq):1', 'Cl-(aq):1'],
+  bacl2: ['Ba2+(aq):1', 'Cl-(aq):2']
 }
 const EXPECTED_REAGENT_FORMULAS = {
   hcl: 'HCl',
@@ -291,7 +294,9 @@ const EXPECTED_REAGENT_FORMULAS = {
   hac: 'CH3COOH',
   nahco3: 'NaHCO3',
   kcl: 'KCl',
-  agno3: 'AgNO3'
+  agno3: 'AgNO3',
+  nh4cl: 'NH4Cl',
+  bacl2: 'BaCl2'
 }
 // 由 EXPECTED_WEIGHTS 与化学式手算/独立求和得到的摩尔质量（g/mol，保留三位小数）
 const EXPECTED_REAGENT_MOLAR_MASS = {
@@ -307,12 +312,14 @@ const EXPECTED_REAGENT_MOLAR_MASS = {
   hac: 60.052,
   nahco3: 84.006,
   kcl: 74.548,
-  agno3: 169.874
+  agno3: 169.874,
+  nh4cl: 53.489,
+  bacl2: 208.23
 }
 
-test('13 种试剂：身份、摩尔质量与分析组分的元素/电荷/质量守恒', () => {
-  assert.equal(registry.reagents.length, 13)
-  for (const reagent of registry.reagents) {
+test('15 种试剂：身份、摩尔质量与分析组分的元素/电荷/质量守恒', () => {
+  assert.equal(stage2Registry.reagents.length, 15)
+  for (const reagent of stage2Registry.reagents) {
     assert.equal(reagent.formula, EXPECTED_REAGENT_FORMULAS[reagent.id], `${reagent.id} 的化学式`)
     const parsed = parseFormula(reagent.formula)
     assert.equal(parsed.ok, true, `${reagent.id} 的化学式应可解析`)
@@ -329,7 +336,7 @@ test('13 种试剂：身份、摩尔质量与分析组分的元素/电荷/质量
     let netCharge = 0
     let analyteMass = 0
     for (const analyte of reagent.analytes) {
-      const species = byId(registry.species, analyte.speciesId)
+      const species = byId(stage2Registry.species, analyte.speciesId)
       assert.ok(species, `${reagent.id} 的分析组分 ${analyte.speciesId} 未登记`)
       for (const { element, count } of species.composition) {
         elementTotals.set(element, (elementTotals.get(element) ?? 0) + count * analyte.coefficient)
@@ -346,24 +353,24 @@ test('13 种试剂：身份、摩尔质量与分析组分的元素/电荷/质量
   }
   // 三个需要写明的约定：H2SO4 按两级完全电离记账（不含 HSO4-）；乙酸按分子记账；水为纯溶剂
   assert.deepEqual(
-    byId(registry.reagents, 'h2so4')
+    byId(stage2Registry.reagents, 'h2so4')
       .analytes.map(a => a.speciesId)
       .sort(),
     ['H+(aq)', 'SO4-2(aq)']
   )
   assert.deepEqual(
-    byId(registry.reagents, 'hac').analytes.map(a => a.speciesId),
+    byId(stage2Registry.reagents, 'hac').analytes.map(a => a.speciesId),
     ['CH3COOH(aq)']
   )
-  assert.equal(byId(registry.reagents, 'h2o').kind, 'solvent')
-  // 与现有实验台试剂库的 id、名称、顺序一一对应：数据层不改动界面试剂标识，后续接入可直接按 id 关联
+  assert.equal(byId(stage2Registry.reagents, 'h2o').kind, 'solvent')
+  // 阶段 3 起实验台试剂库与阶段 2 追加试剂后的注册表一一对应：新增两试剂使用同一 id 与名称。
   assert.deepEqual(
-    registry.reagents.map(reagent => [reagent.id, reagent.name]),
+    stage2Registry.reagents.map(reagent => [reagent.id, reagent.name]),
     catalogReagents.map(reagent => [reagent.id, reagent.name])
   )
 })
 
-test('13 种试剂：条件范围、数据状态、安全摘要与引用完整；水无分析浓度', () => {
+test('基础 13 种试剂：条件范围、数据状态、安全摘要与引用完整；水无分析浓度', () => {
   for (const reagent of registry.reagents) {
     assert.equal(reagent.dataStatus, 'verified', `${reagent.id} 应为已核验`)
     assert.ok(reagent.citations.length > 0, `${reagent.id} 缺来源引用`)

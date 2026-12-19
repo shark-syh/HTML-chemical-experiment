@@ -2,6 +2,18 @@
 
 项目版本遵循 `0.MINOR.PATCH`。每完成一个开发阶段或扩展功能范围递增次版本。单阶段验收修订递增补丁版本。完成的开发阶段记录提交哈希和 Git 标签。
 
+## [0.8.0] - 2026-12-19
+
+### 阶段 3 二维实验台与教学流程
+
+- 新增实验台计算桥接：`web/src/benchModel.ts` 从加入/滴加记录以 `n = c × V` 得到投料并合并同种试剂，把所有加入液体的体积按 1.00 mL ≈ 1.00 g 水折算为水量（H₂O 只计入水量、不当作溶质），读取当前结果生成观察区读数；`web/src/useBenchCalculation.ts` 在用量、温度或压力变化后请求浏览器 Worker，并按请求键/递增 id 丢弃过期响应，等待或错误时不沿用旧读数；`web/src/chemistry/chemistryWorker.ts` 与 `workerMessages.ts` 用同源 `public/third_party/phreeqc/` 资产调用阶段 2 的 `calculate()`，延续 `MAX_RUNS_PER_INSTANCE = 10` 实例重建，加载/运行/过期分别显式处理。计算不复制化学公式，不发起外部请求。
+- 新增 `CalculationPanel.tsx`、`calculation.css` 并接入 `Panels.tsx`/`App.tsx`：区分 `idle`、`pending`、`ready`、`error` 与结果状态 `verified`/`estimated`/`no-reaction`/`outside-model`/`invalid-input`。只有 `verified` 与 `estimated` 显示带单位的定量表、状态依据、模型边界/条件/数据版本、假设、限制、未决不确定性、各项依据、引用、诊断、安全提示与元素/净电荷守恒账目；等待、失败、无反应或超边界不显示数值、旧结果或守恒账。`verified` 是模型内部核验，不是实验测量或教师审核；`estimated` 保持独立徽标与中等可信度，pH 的 ±0.1 是验收容差、不是仪器误差；估算不虚构未给出的定量容差。模型不输出 mol/L，观察区不把 mol/kg 水当作物质的量浓度；缺测项不显示为 0。守恒审计直接取阶段 2 结果，不复制公式。
+- 现有界面接线与边界同步：试剂库/数据中心接入 `stage2Registry`，展示 15 种试剂（含 NH₄Cl、BaCl₂）、11 个常数、24 个物种、12 条来源、19 项引导与 4 条模型边界；守恒审计页单列“当前实验台”的实时状态与账目。`v1-equilibrium-0.7.0` v1.0.0 的 `supportedGuides` 为 `acid-base`、`gas`、`precipitation`；`copper` 因缺 Cu(OH)₂(s) 为 `outside-model`，`dilution` 为 `no-reaction`，引导步骤完成只核对操作，不代表模型已核验。仍保留六组定性现象与自由实验流程；加热只记录目标温度、不模拟传热或速率，25 °C 之外重新计算显示 `outside-model` 且不显示旧值。实验台按 `1.00 mL 液体 ≈ 1.00 g 水` 折算水量，忽略溶质质量、密度和混合体积变化，作为假设披露。本轮未新增反应规则、常数、模型边界或温度外推。
+- `web/src/storage.ts` 的命名 `Snapshot` 增加可选 `calculation`（结果与模型/边界/数据版本，不含数值读数）；保存成功仅在 `phase === 'ready'` 写入保存时的模型结果/状态，不把计算结果当作恢复依据。自动草稿仍只保存 `Experiment`；恢复命名存档、旧存档或刷新草稿时一律用当前模型重算，篡改的快照字段不进入界面，损坏的计算快照被拒绝，损坏的存档不被静默覆盖。界面帮助与保存提示同步更新。
+- 新增 `web/tests/storage.test.mjs`（4 项）并纳入 `npm test`；新增 `web/scripts/verify-stage3.mjs`（**381 项** Playwright/Chrome E2E，`verify:stage3`）：真实 Worker 的初始/无反应/已核验（pH 7.00、5 个量、守恒、依据与安全）/估算（独立徽标、CaCO₃ 估算量与假设/限制，不附加缺省容差）/三溶质与 50 °C 超边界并丢弃旧读数/撤销重做搅拌/存档与旧档及篡改快照恢复/数据中心实时账目/延迟 2500 ms 的 pending 门控与旧响应/Worker 脚本失败错误态/390×844 移动端/无外部请求与 console 错误。证据见 `docs/evidence/stage3-verification.json`、`stage3-verify-2026-12-19.log` 与 `stage3-*.png`（含估算、已核验、pending、失败与移动端屏摄）。
+- 更新 `verify-chemistry.mjs`、`verify-data.mjs`、`verify-data-ui.mjs` 对库存、引导与边界的断言。最终验证：`npm test` **62/62**、`test:chemistry` 9/9、`test:data` 28/28、`verify:chemistry` **118/118**、`verify:data` **123/123**、`verify:data-ui` **142 项通过**、`verify:feasibility` **88 项通过**、`verify:stage3` **381 项通过**、`build` 通过、`lint` 0 error / 103 warning（新增 1 条 `src/useBenchCalculation.ts:83` 的 `react(set-state-in-effect)`）、`format:check` 通过。阶段 0 的未关闭风险（浏览器仍用 npm 预编译 WASM、`phreeqc.dat` 第三方汇编权、教师/专业复核与真实实验标定）未被本轮关闭；两项估算与来源缺口仍未关闭。
+- 更新 [README](README.md)、[计算模型说明](docs/CALCULATION_MODEL.md)、[数据模型说明](docs/DATA_MODEL.md)、[PHREEQC 可行性报告](docs/PHREEQC_FEASIBILITY.md) 与 [开发状态](开发状态.md)；本轮只完成阶段 3，未开始阶段 4。版本标签 [v0.8.0](https://github.com/shark-syh/HTML-chemical-experiment/tree/v0.8.0) 指向本次提交，上版为 [02e21b9](https://github.com/shark-syh/HTML-chemical-experiment/commit/02e21b9769a7a5d5707b53a7bd4997485976a607)。
+
 ## [0.7.0] - 2026-12-18
 
 ### 阶段 2 反应规则与可复现计算

@@ -1,0 +1,328 @@
+/* 阶段 3：定量计算面板、模型状态、守恒账目与可复核诊断。 */
+.calc-panel {
+  display: grid;
+  gap: 9px;
+  padding-block: 16px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.calc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.calc-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1c2d37;
+}
+.calc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #c9d6dc;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #516572;
+  background: #f4f7f9;
+  white-space: nowrap;
+}
+.calc-badge.status-verified,
+.calc-badge.pass {
+  color: #0c6552;
+  background: #e7f5ef;
+  border-color: #b3dbce;
+}
+.calc-badge.status-estimated {
+  color: #815400;
+  background: #fff5dd;
+  border-color: #e8cf96;
+}
+.calc-badge.status-no-reaction {
+  color: #425a6b;
+  background: #eef3f6;
+  border-color: #cbd9e2;
+}
+.calc-badge.status-outside-model {
+  color: #8a4210;
+  background: #fdf1e5;
+  border-color: #edc6a0;
+}
+.calc-badge.status-error,
+.calc-badge.status-invalid-input,
+.calc-badge.fail {
+  color: #8a2b20;
+  background: #fdf0ee;
+  border-color: #efbdb6;
+}
+.calc-badge.status-idle,
+.calc-badge.status-pending {
+  color: #5c6d78;
+  background: #f4f7f9;
+  border-color: #d6e0e5;
+}
+.calc-summary {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1c2d37;
+  overflow-wrap: anywhere;
+}
+.calc-state-note,
+.calc-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.calc-model {
+  margin: 0;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: #f4f7f9;
+  color: #526773;
+  font: 11px/1.7 var(--num);
+  overflow-wrap: anywhere;
+}
+.calc-model code {
+  font: inherit;
+  color: #334c59;
+}
+.calc-conditions {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.calc-conditions > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+}
+.calc-conditions dt {
+  color: var(--dim);
+}
+.calc-conditions dd {
+  margin: 0;
+  color: #354a56;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.calc-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.calc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.calc-table caption {
+  padding-bottom: 4px;
+  text-align: left;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 500;
+}
+.calc-table th,
+.calc-table td {
+  padding: 5px 4px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.calc-table thead th {
+  color: var(--dim);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.calc-table tbody th {
+  color: #354a56;
+  font-weight: 500;
+}
+.calc-quantities td:nth-child(2) {
+  color: #1c2d37;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.calc-quantities td:nth-child(3) {
+  color: #526773;
+  white-space: nowrap;
+}
+.calc-details,
+.calc-conservation,
+.calc-safety {
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+  min-width: 0;
+}
+.calc-details > summary,
+.calc-conservation > summary,
+.calc-safety > summary {
+  cursor: pointer;
+  color: #3f5663;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.calc-conservation > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  list-style: none;
+}
+.calc-conservation > summary::-webkit-details-marker {
+  display: none;
+}
+.calc-conservation > summary > span:last-child::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 5px;
+  color: #8297a3;
+  transition: transform 0.15s ease;
+}
+.calc-conservation[open] > summary > span:last-child::before {
+  transform: rotate(90deg);
+}
+.calc-details > *:not(summary),
+.calc-conservation > *:not(summary),
+.calc-safety > *:not(summary) {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+.calc-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #475d6a;
+  overflow-wrap: anywhere;
+}
+.calc-list ul {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 3px;
+}
+.calc-list p {
+  margin: 0;
+}
+.calc-list a {
+  color: #0b6f67;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.calc-list a svg {
+  width: 11px;
+  height: 11px;
+  margin-left: 3px;
+  vertical-align: -1px;
+}
+.calc-reasons {
+  color: #7a3e10;
+}
+.calc-safety > summary {
+  color: #6b4f17;
+}
+.calc-safety .calc-list strong {
+  color: #3a2f16;
+}
+.calc-diagnostics {
+  margin: 6px 0 0;
+  padding: 8px;
+  max-height: 220px;
+  overflow: auto;
+  border-radius: 6px;
+  background: #f4f7f9;
+  color: #3e5460;
+  font: 10.5px/1.6 var(--num);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.calc-error {
+  display: grid;
+  gap: 4px;
+  padding: 9px 10px;
+  border: 1px solid #efbdb6;
+  border-radius: 8px;
+  background: #fdf3f1;
+  color: #7d2d22;
+}
+.calc-error strong {
+  font-size: 12.5px;
+}
+.calc-error p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6e3d35;
+  overflow-wrap: anywhere;
+}
+.reading-metric {
+  align-items: flex-start;
+}
+.reading-metric .metric-value {
+  font-size: 20px;
+  white-space: nowrap;
+}
+.reading-metric .metric-note {
+  max-width: 62%;
+  margin-left: auto;
+  color: #6b7e88;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: right;
+  font-variant-numeric: normal;
+}
+.dc-live-audit {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid #cfe0df;
+  border-radius: 10px;
+  background: #f6fbfa;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.dc-live-audit h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #17333a;
+}
+.dc-live-audit p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #405a63;
+  overflow-wrap: anywhere;
+}
+.dc-live-audit caption {
+  padding-bottom: 4px;
+  text-align: left;
+  color: #566d75;
+  font-size: 12px;
+  font-weight: 500;
+}
+.dc-live-audit .dc-audit-table-wrap {
+  border: 1px solid #dce6e7;
+  border-radius: 6px;
+  background: #fff;
+  overflow-x: auto;
+}

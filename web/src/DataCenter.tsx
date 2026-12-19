@@ -14,9 +14,10 @@ import {
 import { reagent as catalogReagent } from './catalog.ts'
 import { runDataAudit, type ReagentAnalytesAudit } from './dataAudit.ts'
 import { caveatStateLabel, dataCaveats, type CaveatState } from './dataCaveats.ts'
-import { registry } from './domain/data/registry.ts'
+import { stage2Registry as registry } from './chemistry/stage2Data.ts'
+import { RESULT_STATUS_LABEL } from './benchModel.ts'
 import { formatValue } from './feasibility/format.ts'
-import type { ConstantRecord, ReagentRecord, VerificationStatus } from './domain/contracts.ts'
+import type { CalculationResult, ConstantRecord, ReagentRecord, VerificationStatus } from './domain/contracts.ts'
 import type { Citation, SourceRecord } from './domain/provenance.ts'
 import './data-center.css'
 
@@ -57,7 +58,8 @@ const SOURCE_KIND_LABEL: Record<SourceRecord['kind'], string> = {
 const BOUNDARY_LABEL: Record<string, string> = {
   'v1-qualitative-bench': 'V1 定性现象边界',
   'phase1-data-layer': '阶段 1 数据层边界',
-  'stage0-reference-models': '阶段 0 参考模型边界'
+  'stage0-reference-models': '阶段 0 参考模型边界',
+  'v1-equilibrium-0.7.0': 'V1 平衡计算边界（阶段 2 建立）'
 }
 
 const CAVEAT_ICON: Record<CaveatState, typeof CircleCheck> = {
@@ -415,9 +417,11 @@ function ConstantsPanel() {
   )
 }
 
-function AuditPanel() {
+function AuditPanel({ calculation }: { calculation: CalculationResult | null }) {
   const audit = useMemo(() => runDataAudit(registry), [])
   const phase1 = registry.boundaries.find(boundary => boundary.id === 'phase1-data-layer')
+  const liveAudit = calculation?.conservation ?? null
+  const liveAuditCount = liveAudit ? 1 : 0
   return (
     <div className="dc-panel" role="tabpanel" id="dc-panel-audit" aria-labelledby="dc-tab-audit">
       <div className="dc-section-head">
@@ -425,11 +429,13 @@ function AuditPanel() {
           <p className="dc-kicker">通用守恒审计</p>
           <h3>账目先对上，再谈化学结论。</h3>
         </div>
-        <span className="dc-soft-tag">只审计登记数据，不是平衡预测</span>
+        <span className="dc-soft-tag">登记账目 + 当前实验台结果，不是实验测量</span>
       </div>
       <p className="dc-lede">
-        本页调用数据层同一个 <code>auditConservation</code> 审计器：逐元素核对“变化前 → 变化后”的物质的量（绝对容差 1e-9
-        mol），并核对电荷 Σ n·z。下表的“通过”只说明登记账目守恒，不说明反应在给定条件下会发生或产物正确。
+        登记账目调用数据层 <code>auditConservation</code> 审计器（绝对容差 1e-9
+        mol）；当前实验台结果的账目来自定量内核返回的守恒审计（绝对容差 1e-7 mol）。两者都逐元素核对“变化前 →
+        变化后”的物质的量并核对净电荷 Σ
+        n·z。“通过”只说明对应账目守恒，不说明反应在给定条件下会发生、产物正确或已被实验测量验证。
       </p>
 
       <div className="dc-audit-metrics" data-testid="audit-summary">
@@ -452,13 +458,78 @@ function AuditPanel() {
           <strong>
             {audit.reagentAnalytesPassed} / {audit.reagentAnalytes.length}
           </strong>
-          <small>全部 13 种界面试剂的水溶液/纯溶剂记账</small>
+          <small>全部 {audit.reagentAnalytes.length} 种界面试剂的水溶液/纯溶剂记账</small>
         </div>
         <div className="dc-audit-metric caution" data-testid="audit-results">
           <span>反应 / 定量结果审计</span>
-          <strong>{audit.reactionResultsAudited}</strong>
-          <small>主实验台尚未接入阶段 2 计算，暂无结果可审计</small>
+          <strong>{audit.reactionResultsAudited + liveAuditCount}</strong>
+          <small>
+            登记反应结果 {audit.reactionResultsAudited} 条 + 当前实验台定量结果 {liveAuditCount} 条
+          </small>
         </div>
+      </div>
+
+      <div
+        className="dc-live-audit"
+        data-testid="live-calculation-audit"
+        data-has-result={liveAudit ? 'true' : 'false'}
+      >
+        <h4>当前实验台结果的守恒审计</h4>
+        {!calculation ? (
+          <p>当前草稿没有可展示的定量结果；本页不显示旧读数、估算值或空白占位。</p>
+        ) : !liveAudit ? (
+          <p>当前模型状态为「{RESULT_STATUS_LABEL[calculation.status]}」，没有守恒账目可审计，也不提供数值读数。</p>
+        ) : (
+          <>
+            <p data-testid="live-audit-summary">
+              模型状态「{RESULT_STATUS_LABEL[calculation.status]}」· {calculation.summary} · 边界{' '}
+              <code>
+                {calculation.model.boundaryId} v{calculation.model.boundaryVersion}
+              </code>{' '}
+              · 数据 v{calculation.model.dataVersion}
+            </p>
+            <p>
+              <span className={`dc-audit-pill ${liveAudit.passes ? 'pass' : 'fail'}`} data-testid="live-audit-badge">
+                {liveAudit.passes ? <CircleCheck aria-hidden="true" /> : <CircleAlert aria-hidden="true" />}
+                {liveAudit.passes ? '守恒审计通过' : '守恒审计未通过'}
+              </span>
+            </p>
+            <div className="dc-audit-table-wrap">
+              <table className="dc-audit-table" data-testid="live-audit-table">
+                <caption>当前实验台结果账目（mol；电荷以 mol 电荷计）</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">项目</th>
+                    <th scope="col">反应前</th>
+                    <th scope="col">反应后</th>
+                    <th scope="col">容差</th>
+                    <th scope="col">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {liveAudit.elements.map(entry => (
+                    <tr key={entry.element} data-testid={`live-audit-${entry.element}`}>
+                      <th scope="row">{entry.element}</th>
+                      <td className="dc-mono">{tidy(entry.before.value)}</td>
+                      <td className="dc-mono">{tidy(entry.after.value)}</td>
+                      <td className="dc-mono">{tidy(entry.tolerance.value)}</td>
+                      <td>{entry.passes ? '通过' : '未通过'}</td>
+                    </tr>
+                  ))}
+                  <tr data-testid="live-audit-charge">
+                    <th scope="row">净电荷</th>
+                    <td className="dc-mono">{tidy(liveAudit.charge.before.value)}</td>
+                    <td className="dc-mono">{tidy(liveAudit.charge.after.value)}</td>
+                    <td className="dc-mono">{tidy(liveAudit.charge.tolerance.value)}</td>
+                    <td>{liveAudit.charge.passes ? '通过' : '未通过'}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>{liveAudit.note}</p>
+            <p>{liveAudit.charge.note}</p>
+          </>
+        )}
       </div>
 
       {audit.registryIssues.length > 0 && (
@@ -538,18 +609,18 @@ function AuditPanel() {
           <ul>
             <li>不证明反应在给定温度、浓度、压力下会发生，也不证明平衡常数或产物选型正确。</li>
             <li>不证明结果已被教师或化学专业人员复核，也不替代真实实验标定。</li>
-            <li>不证明阶段 0 的 PHREEQC 试件已经接入主实验台：本页没有任何 pH、沉淀量或气体量预测。</li>
+            <li>不证明界面动画可用于定量推断：实验台的数值只来自当前状态经过守恒审计的 calculate() 返回值。</li>
           </ul>
         </section>
         <section className="dc-callout">
           <h4>
             <FlaskConical aria-hidden="true" />
-            阶段 2 要接入的审计
+            阶段 3 接入实验台的守恒审计
           </h4>
           <p>
-            待阶段 2
-            实现后，每个定量计算结果在展示前都必须通过同一审计器：输入物种与输出物种逐元素、逐电荷对账，并把结果标为
-            verified / estimated / outside-model / invalid-input；目前这一步显示为“0 条”。
+            每个定量计算结果在展示前都必须通过同一守恒口径的审计：输入物种与输出物种逐元素、逐电荷对账，并把结果标为
+            verified / estimated / outside-model /
+            invalid-input。审计未通过、内核失败或输入异常时，实验台只显示失败状态，不显示部分数值或旧读数。
           </p>
           <a className="dc-feas-link" href="/feasibility.html">
             查看阶段 0 的 PHREEQC 基准与错误探针
@@ -561,8 +632,9 @@ function AuditPanel() {
       {phase1 && (
         <p className="dc-footnote">
           模型边界：{phase1.stage}
-          。本版已将试剂、安全、来源与记账审计接入只读数据面板；主实验台仍只提供定性现象，定量引擎尚未接入。模型与数据边界以
-          docs/DATA_MODEL.md 与开发状态.md 为准。
+          。阶段 3 已将阶段 2 的 PHREEQC 计算通过浏览器 Worker
+          接入实验台，并在结果面板与数据中心的「守恒审计」页展示当前状态。守恒通过不等于实验测量；模型与数据边界以
+          docs/CALCULATION_MODEL.md 与开发状态.md 为准。
         </p>
       )}
     </div>
@@ -708,7 +780,13 @@ function LimitsPanel() {
   )
 }
 
-export function DataCenter({ initialReagentId }: { initialReagentId?: string }) {
+export function DataCenter({
+  initialReagentId,
+  calculation = null
+}: {
+  initialReagentId?: string
+  calculation?: CalculationResult | null
+}) {
   const [tab, setTab] = useState<DataTab>('reagents')
   const audit = useMemo(() => runDataAudit(registry), [])
   if (reagentAuditById.size === 0) {
@@ -725,11 +803,11 @@ export function DataCenter({ initialReagentId }: { initialReagentId?: string }) 
         <div className="dc-hero-copy">
           <p className="dc-kicker">
             <Database aria-hidden="true" />
-            阶段 1 数据层 · 实验台只读接入
+            阶段 3 · 数据、来源与模型结果对照
           </p>
           <h2>先看依据，再看现象。</h2>
           <p>
-            在这里可以查到每种试剂的摩尔质量、适用条件、安全提示与来源，以及每个常数的原始出处和仍存在冲突的备选值。数据来自登记表，不来自演示动画或模型猜测。
+            在这里可以查到每种试剂的摩尔质量、适用条件、安全提示与来源，每个常数的原始出处和仍存在冲突的备选值，以及当前实验台结果的状态、模型边界与守恒账目。登记数据来自登记表，不来自演示动画或模型猜测。
           </p>
         </div>
         <div className="dc-hero-stats">
@@ -755,9 +833,8 @@ export function DataCenter({ initialReagentId }: { initialReagentId?: string }) 
       <div className="dc-readonly-banner" role="note">
         <Info aria-hidden="true" />
         <p>
-          <strong>这是只读数据与守恒审计，不是定量预测。</strong> 主实验台仍只显示 25
-          °C、窄浓度范围的定性现象；本版不输出
-          pH、沉淀量或气体量。数据状态中的“已核对”只表示来源可追溯、组成与记账已核对，不代表教师复核或真实实验标定。
+          <strong>数据登记与守恒审计不是实验测量。</strong> 实验台的定量结果由当前状态下的 PHREEQC V1
+          平衡模型计算，只在已登记边界内给出读数，超出范围或未登记的组合会明确标注且不显示数值；动画仍为定性示意。数据状态中的“已核对”只表示来源可追溯、组成与记账已核对，不代表教师复核、真实实验标定或模型结果已被实验验证。
         </p>
       </div>
 
@@ -783,13 +860,13 @@ export function DataCenter({ initialReagentId }: { initialReagentId?: string }) 
       <div className="dc-body">
         {tab === 'reagents' && <ReagentPanel initialReagentId={initialReagentId} />}
         {tab === 'constants' && <ConstantsPanel />}
-        {tab === 'audit' && <AuditPanel />}
+        {tab === 'audit' && <AuditPanel calculation={calculation} />}
         {tab === 'sources' && <SourcesPanel />}
         {tab === 'limits' && <LimitsPanel />}
       </div>
 
       <footer className="dc-footer">
-        <span>数据登记日期：2026-12-17 · 验收修订：2026-12-18</span>
+        <span>数据登记日期：2026-12-17 · 阶段 3 接入：2026-12-19</span>
         <span>
           本页所有链接均指向外部来源；不在后台发起请求或上传数据。
           <a href="/feasibility.html">

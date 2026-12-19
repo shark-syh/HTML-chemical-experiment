@@ -1,0 +1,2907 @@
+{
+  "schema": "stage3-verification@1",
+  "verifiedAt": "2026-12-19T07:08:45.154Z",
+  "startedAt": "2026-12-19T07:08:12.810Z",
+  "environment": {
+    "browserVersion": "159.0.8154.58",
+    "browserExecutable": "chrome.exe",
+    "browserDriver": "playwright-core 1.49.1",
+    "node": "v26.7.0",
+    "platform": "win32 x64",
+    "previewBaseUrl": "http://127.0.0.1:4175",
+    "viewportDesktop": "1440x1000",
+    "viewportMobile": "390x844",
+    "pendingWorkerDelayMs": 2500,
+    "evidenceDir": "docs/evidence"
+  },
+  "counts": {
+    "checks": 381,
+    "desktopStages": 24,
+    "screenshots": 8
+  },
+  "snapshots": [
+    {
+      "label": "initial",
+      "at": "2026-12-19T07:08:14.253Z",
+      "phase": "idle",
+      "status": "等待加入溶质"
+    },
+    {
+      "label": "hcl-no-reaction",
+      "at": "2026-12-19T07:08:15.317Z",
+      "phase": "ready",
+      "status": "未登记反应 no-reaction"
+    },
+    {
+      "label": "hcl-measure-ph",
+      "at": "2026-12-19T07:08:15.518Z",
+      "phase": "ready",
+      "status": "未登记反应 no-reaction"
+    },
+    {
+      "label": "verified",
+      "at": "2026-12-19T07:08:16.071Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "after-save-verified",
+      "at": "2026-12-19T07:08:16.730Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "data-audit-verified",
+      "at": "2026-12-19T07:08:17.232Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "data-audit-closed",
+      "at": "2026-12-19T07:08:17.633Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "measure-molarity",
+      "at": "2026-12-19T07:08:17.785Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "measure-ph-restored",
+      "at": "2026-12-19T07:08:17.862Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "outside-three-solutes",
+      "at": "2026-12-19T07:08:18.131Z",
+      "phase": "ready",
+      "status": "超出模型范围 outside-model"
+    },
+    {
+      "label": "data-audit-outside",
+      "at": "2026-12-19T07:08:18.707Z",
+      "phase": "ready",
+      "status": "超出模型范围 outside-model"
+    },
+    {
+      "label": "undo-nacl",
+      "at": "2026-12-19T07:08:18.920Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "redo-nacl",
+      "at": "2026-12-19T07:08:19.046Z",
+      "phase": "ready",
+      "status": "超出模型范围 outside-model"
+    },
+    {
+      "label": "undo-nacl-again",
+      "at": "2026-12-19T07:08:19.164Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "stir",
+      "at": "2026-12-19T07:08:19.365Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "heat-50",
+      "at": "2026-12-19T07:08:19.635Z",
+      "phase": "ready",
+      "status": "超出模型范围 outside-model"
+    },
+    {
+      "label": "heat-back-25",
+      "at": "2026-12-19T07:08:19.776Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "reload-draft",
+      "at": "2026-12-19T07:08:20.824Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "before-restore-tampered",
+      "at": "2026-12-19T07:08:21.084Z",
+      "phase": "ready",
+      "status": "超出模型范围 outside-model"
+    },
+    {
+      "label": "restore-tampered-recomputed",
+      "at": "2026-12-19T07:08:21.422Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "restore-legacy-recomputed",
+      "at": "2026-12-19T07:08:22.348Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "after-save-outside",
+      "at": "2026-12-19T07:08:22.843Z",
+      "phase": "ready",
+      "status": "超出模型范围 outside-model"
+    },
+    {
+      "label": "before-restore-outside",
+      "at": "2026-12-19T07:08:23.158Z",
+      "phase": "ready",
+      "status": "已核验 verified"
+    },
+    {
+      "label": "restore-outside-recomputed",
+      "at": "2026-12-19T07:08:23.433Z",
+      "phase": "ready",
+      "status": "超出模型范围 outside-model"
+    }
+  ],
+  "main": {
+    "steps": {
+      "initial": {
+        "phase": "idle",
+        "status": "等待加入溶质",
+        "busy": "false",
+        "summary": null,
+        "stateNote": null,
+        "model": null,
+        "conditions": null,
+        "totals": null,
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "尚无当前状态的定量结果。",
+        "readings": [
+          "累计加入100 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": null,
+        "message": "尚未加入可计算的溶质。加入已登记的溶质后，这里会给出 PHREEQC 平衡计算结果、模型状态与守恒审计。当前实验为自由实验。",
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": null,
+        "limitations": null,
+        "citations": null,
+        "citationLinks": [],
+        "diagnostics": null,
+        "safety": null,
+        "toast": "",
+        "title": "自由实验",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "hcl-no-reaction": {
+        "phase": "ready",
+        "status": "未登记反应 no-reaction",
+        "busy": "false",
+        "summary": "未观察到已登记的可观察反应（no-reaction）：HCl 在水中完全电离为 H⁺ 与 Cl⁻；单一溶质不发生沉淀、产气、颜色变化或中和等可观察反应。 本判定不给出 pH、物质的量等定量数值。",
+        "stateNote": "未登记可观察反应；该状态不提供定量读数，不能据此断言真实体系绝不反应。",
+        "model": "模型边界 v1-qualitative-bench v1.0.0 · 引擎 rule-registry · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.11 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "该组合没有登记定量规则（no-reaction 只说明未登记可观察反应），模型不报告读数。",
+        "readings": [
+          "累计加入110 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（3）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。只判断“无可观察反应”；不给出强酸溶液的 pH 或稀释计算。",
+        "limitations": "限制与不适用范围（1）本判断不覆盖与其它试剂的混合（请按组合规则或 outside-model）。",
+        "citations": "依据与来源（1）Chemistry 2e — §4.3、§14.1–14.3",
+        "citationLinks": [
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）rule: none (no-reaction) reagents: hcl kernel: not invoked（no-reaction 是已登记的定性判定，不做平衡计算）",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "加入 10 mL 盐酸",
+        "title": "自由实验",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "hcl-measure-ph": {
+        "phase": "ready",
+        "status": "未登记反应 no-reaction",
+        "busy": "false",
+        "summary": "未观察到已登记的可观察反应（no-reaction）：HCl 在水中完全电离为 H⁺ 与 Cl⁻；单一溶质不发生沉淀、产气、颜色变化或中和等可观察反应。 本判定不给出 pH、物质的量等定量数值。",
+        "stateNote": "未登记可观察反应；该状态不提供定量读数，不能据此断言真实体系绝不反应。",
+        "model": "模型边界 v1-qualitative-bench v1.0.0 · 引擎 rule-registry · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.11 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "该组合没有登记定量规则（no-reaction 只说明未登记可观察反应），模型不报告读数。",
+        "readings": [
+          "累计加入110 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（3）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。只判断“无可观察反应”；不给出强酸溶液的 pH 或稀释计算。",
+        "limitations": "限制与不适用范围（1）本判断不覆盖与其它试剂的混合（请按组合规则或 outside-model）。",
+        "citations": "依据与来源（1）Chemistry 2e — §4.3、§14.1–14.3",
+        "citationLinks": [
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）rule: none (no-reaction) reagents: hcl kernel: not invoked（no-reaction 是已登记的定性判定，不做平衡计算）",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "请求测量 pH",
+        "title": "自由实验",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "verified": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=7 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "加入 10 mL 氢氧化钠",
+        "title": "自由实验",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "after-save-verified": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=7 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "实验与保存时的计算状态已保存到本机",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "data-audit-verified": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=7 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "阶段3验收：中和",
+        "dialogOpen": true,
+        "dialogTitle": "数据与来源",
+        "dataCenter": {
+          "open": true,
+          "activeTab": "audit",
+          "stats": {
+            "reagents": "15",
+            "constants": "11",
+            "sources": "12",
+            "issues": "0"
+          },
+          "liveHasResult": "true",
+          "liveText": "当前实验台结果的守恒审计模型状态「已核验 verified」· 已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。 · 边界 v1-equilibrium-0.7.0 v1.0.0 · 数据 v0.7.0守恒审计通过当前实验台结果账目（mol；电荷以 mol 电荷计）项目反应前反应后容差判定Na0.0010.0011e-7通过Cl0.0010.0011e-7通过净电荷0-1.5476e-141e-7通过原子与电荷守恒审计通过（绝对容差 1e-7 mol）以基本电荷计的物质的量 Σ n_i·z_i，单位 mol；z_i 为每个化学式单位的净电荷",
+          "liveSummary": "模型状态「已核验 verified」· 已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。 · 边界 v1-equilibrium-0.7.0 v1.0.0 · 数据 v0.7.0",
+          "liveBadge": "守恒审计通过",
+          "liveRows": [
+            {
+              "id": "Na",
+              "text": "Na0.0010.0011e-7通过",
+              "verdict": "通过"
+            },
+            {
+              "id": "Cl",
+              "text": "Cl0.0010.0011e-7通过",
+              "verdict": "通过"
+            },
+            {
+              "id": "charge",
+              "text": "净电荷0-1.5476e-141e-7通过",
+              "verdict": "通过"
+            }
+          ],
+          "auditResults": "反应 / 定量结果审计1登记反应结果 0 条 + 当前实验台定量结果 1 条"
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "data-audit-closed": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=7 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "measure-molarity": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "—",
+        "readingTitle": "当前定量模型输出水相物质的量 n（mol）与 pH，不输出 mol/L 浓度或溶液体积；请查看下方定量结果中的水相 n，不能把 mol/kg 水当作 mol/L。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "物质的量浓度—"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=7 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "请求测量 物质的量浓度",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "measure-ph-restored": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=7 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "请求测量 pH",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "outside-three-solutes": {
+        "phase": "ready",
+        "status": "超出模型范围 outside-model",
+        "busy": "false",
+        "summary": "超出模型范围（outside-model）：溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 本结果不给出定量数值，也不能据此断言“不反应”。",
+        "stateNote": "当前条件或试剂组合超出本版模型边界；不给出数值，也不做外推估算。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.13 kg分析组分输入Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "当前条件或组合超出本版定量模型边界，不报告读数、不估算外推。",
+        "readings": [
+          "累计加入130 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": "溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（4）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。本结果只说明输入不在本版模型覆盖范围内，不包含任何定量数值或“不反应”结论。未调用 PHREEQC 平衡内核给出数值。",
+        "limitations": "限制与不适用范围（3）溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1Chemistry 2e — Chemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix JDIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compounds — IUPAC DIDAC E16, BaSO₄ exampleCODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constant — NIST CODATA 2022, molar gas constant",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface",
+          "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+          "https://physics.nist.gov/cgi-bin/cuu/Value?r"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）outside-model: 1 项 溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 kernel: not invoked",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氯化钠（NaCl）氯化钠是食盐的主要成分；无 ICSC 卡与 NPG 条目。ECHA 无协调分类，约 89% 业界通报为未分类；PubChem 汇总以低危险或眼刺激为主。实验室溶液仍不可饮用，也不代表“绝对安全”。避免入眼；实验后洗手。不饮用实验用水溶液，不把实验室试剂当作食品或药品。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "加入 10 mL 氯化钠",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "data-audit-outside": {
+        "phase": "ready",
+        "status": "超出模型范围 outside-model",
+        "busy": "false",
+        "summary": "超出模型范围（outside-model）：溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 本结果不给出定量数值，也不能据此断言“不反应”。",
+        "stateNote": "当前条件或试剂组合超出本版模型边界；不给出数值，也不做外推估算。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.13 kg分析组分输入Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "当前条件或组合超出本版定量模型边界，不报告读数、不估算外推。",
+        "readings": [
+          "累计加入130 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": "溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（4）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。本结果只说明输入不在本版模型覆盖范围内，不包含任何定量数值或“不反应”结论。未调用 PHREEQC 平衡内核给出数值。",
+        "limitations": "限制与不适用范围（3）溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1Chemistry 2e — Chemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix JDIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compounds — IUPAC DIDAC E16, BaSO₄ exampleCODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constant — NIST CODATA 2022, molar gas constant",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface",
+          "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+          "https://physics.nist.gov/cgi-bin/cuu/Value?r"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）outside-model: 1 项 溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 kernel: not invoked",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氯化钠（NaCl）氯化钠是食盐的主要成分；无 ICSC 卡与 NPG 条目。ECHA 无协调分类，约 89% 业界通报为未分类；PubChem 汇总以低危险或眼刺激为主。实验室溶液仍不可饮用，也不代表“绝对安全”。避免入眼；实验后洗手。不饮用实验用水溶液，不把实验室试剂当作食品或药品。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "阶段3验收：中和",
+        "dialogOpen": true,
+        "dialogTitle": "数据与来源",
+        "dataCenter": {
+          "open": true,
+          "activeTab": "audit",
+          "stats": {
+            "reagents": "15",
+            "constants": "11",
+            "sources": "12",
+            "issues": "0"
+          },
+          "liveHasResult": "false",
+          "liveText": "当前实验台结果的守恒审计当前模型状态为「超出模型范围 outside-model」，没有守恒账目可审计，也不提供数值读数。",
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": "反应 / 定量结果审计0登记反应结果 0 条 + 当前实验台定量结果 0 条"
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "undo-nacl": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=2.4 kernel diagnostic: worker runsOnInstance=2/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "已撤销上一步",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "redo-nacl": {
+        "phase": "ready",
+        "status": "超出模型范围 outside-model",
+        "busy": "false",
+        "summary": "超出模型范围（outside-model）：溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 本结果不给出定量数值，也不能据此断言“不反应”。",
+        "stateNote": "当前条件或试剂组合超出本版模型边界；不给出数值，也不做外推估算。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.13 kg分析组分输入Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "当前条件或组合超出本版定量模型边界，不报告读数、不估算外推。",
+        "readings": [
+          "累计加入130 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": "溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（4）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。本结果只说明输入不在本版模型覆盖范围内，不包含任何定量数值或“不反应”结论。未调用 PHREEQC 平衡内核给出数值。",
+        "limitations": "限制与不适用范围（3）溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1Chemistry 2e — Chemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix JDIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compounds — IUPAC DIDAC E16, BaSO₄ exampleCODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constant — NIST CODATA 2022, molar gas constant",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface",
+          "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+          "https://physics.nist.gov/cgi-bin/cuu/Value?r"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）outside-model: 1 项 溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 kernel: not invoked",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氯化钠（NaCl）氯化钠是食盐的主要成分；无 ICSC 卡与 NPG 条目。ECHA 无协调分类，约 89% 业界通报为未分类；PubChem 汇总以低危险或眼刺激为主。实验室溶液仍不可饮用，也不代表“绝对安全”。避免入眼；实验后洗手。不饮用实验用水溶液，不把实验室试剂当作食品或药品。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "已重做上一步",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "undo-nacl-again": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=2 kernel diagnostic: worker runsOnInstance=3/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "已撤销上一步",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "stir": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=2 kernel diagnostic: worker runsOnInstance=3/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "搅拌溶液",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "heat-50": {
+        "phase": "ready",
+        "status": "超出模型范围 outside-model",
+        "busy": "false",
+        "summary": "超出模型范围（outside-model）：温度 323.15 K 不在本版模型范围：只支持 25 °C（298.15 K），不做温度外推或温度相关数据插值。 本结果不给出定量数值，也不能据此断言“不反应”。",
+        "stateNote": "当前条件或试剂组合超出本版模型边界；不给出数值，也不做外推估算。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度323.1 K（50 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "当前条件或组合超出本版定量模型边界，不报告读数、不估算外推。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度50 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": "温度 323.15 K 不在本版模型范围：只支持 25 °C（298.15 K），不做温度外推或温度相关数据插值。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（4）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。本结果只说明输入不在本版模型覆盖范围内，不包含任何定量数值或“不反应”结论。未调用 PHREEQC 平衡内核给出数值。",
+        "limitations": "限制与不适用范围（3）温度 323.15 K 不在本版模型范围：只支持 25 °C（298.15 K），不做温度外推或温度相关数据插值。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1Chemistry 2e — Chemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix JDIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compounds — IUPAC DIDAC E16, BaSO₄ exampleCODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constant — NIST CODATA 2022, molar gas constant",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface",
+          "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+          "https://physics.nist.gov/cgi-bin/cuu/Value?r"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）outside-model: 1 项 温度 323.15 K 不在本版模型范围：只支持 25 °C（298.15 K），不做温度外推或温度相关数据插值。 kernel: not invoked",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "设定目标温度 50 °C",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "heat-back-25": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=1.8 kernel diagnostic: worker runsOnInstance=4/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "设定目标温度 25 °C",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "reload-draft": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=6.9 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "before-restore-tampered": {
+        "phase": "ready",
+        "status": "超出模型范围 outside-model",
+        "busy": "false",
+        "summary": "超出模型范围（outside-model）：溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 本结果不给出定量数值，也不能据此断言“不反应”。",
+        "stateNote": "当前条件或试剂组合超出本版模型边界；不给出数值，也不做外推估算。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.13 kg分析组分输入Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "当前条件或组合超出本版定量模型边界，不报告读数、不估算外推。",
+        "readings": [
+          "累计加入130 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": "溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（4）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。本结果只说明输入不在本版模型覆盖范围内，不包含任何定量数值或“不反应”结论。未调用 PHREEQC 平衡内核给出数值。",
+        "limitations": "限制与不适用范围（3）溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1Chemistry 2e — Chemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix JDIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compounds — IUPAC DIDAC E16, BaSO₄ exampleCODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constant — NIST CODATA 2022, molar gas constant",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface",
+          "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+          "https://physics.nist.gov/cgi-bin/cuu/Value?r"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）outside-model: 1 项 溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 kernel: not invoked",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氯化钠（NaCl）氯化钠是食盐的主要成分；无 ICSC 卡与 NPG 条目。ECHA 无协调分类，约 89% 业界通报为未分类；PubChem 汇总以低危险或眼刺激为主。实验室溶液仍不可饮用，也不代表“绝对安全”。避免入眼；实验后洗手。不饮用实验用水溶液，不把实验室试剂当作食品或药品。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "加入 10 mL 氯化钠",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "restore-tampered-recomputed": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=2 kernel diagnostic: worker runsOnInstance=2/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "阶段3验收：中和",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "restore-legacy-recomputed": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=0.6 kernel diagnostic: worker runsOnInstance=3/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "阶段3验收：旧存档",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "after-save-outside": {
+        "phase": "ready",
+        "status": "超出模型范围 outside-model",
+        "busy": "false",
+        "summary": "超出模型范围（outside-model）：溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 本结果不给出定量数值，也不能据此断言“不反应”。",
+        "stateNote": "当前条件或试剂组合超出本版模型边界；不给出数值，也不做外推估算。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.13 kg分析组分输入Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "当前条件或组合超出本版定量模型边界，不报告读数、不估算外推。",
+        "readings": [
+          "累计加入130 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": "溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（4）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。本结果只说明输入不在本版模型覆盖范围内，不包含任何定量数值或“不反应”结论。未调用 PHREEQC 平衡内核给出数值。",
+        "limitations": "限制与不适用范围（3）溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1Chemistry 2e — Chemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix JDIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compounds — IUPAC DIDAC E16, BaSO₄ exampleCODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constant — NIST CODATA 2022, molar gas constant",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface",
+          "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+          "https://physics.nist.gov/cgi-bin/cuu/Value?r"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）outside-model: 1 项 溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 kernel: not invoked",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氯化钠（NaCl）氯化钠是食盐的主要成分；无 ICSC 卡与 NPG 条目。ECHA 无协调分类，约 89% 业界通报为未分类；PubChem 汇总以低危险或眼刺激为主。实验室溶液仍不可饮用，也不代表“绝对安全”。避免入眼；实验后洗手。不饮用实验用水溶液，不把实验室试剂当作食品或药品。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "实验与保存时的计算状态已保存到本机",
+        "title": "阶段3验收：超出边界",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "before-restore-outside": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=0.7 kernel diagnostic: worker runsOnInstance=4/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "已撤销上一步",
+        "title": "阶段3验收：超出边界",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      },
+      "restore-outside-recomputed": {
+        "phase": "ready",
+        "status": "超出模型范围 outside-model",
+        "busy": "false",
+        "summary": "超出模型范围（outside-model）：溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 本结果不给出定量数值，也不能据此断言“不反应”。",
+        "stateNote": "当前条件或试剂组合超出本版模型边界；不给出数值，也不做外推估算。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：无（非定量状态）",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.13 kg分析组分输入Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.002 mol；H+(aq) 0.001 mol；Na+(aq) 0.002 mol；OH-(aq) 0.001 mol",
+        "quantities": [],
+        "hasQuantitiesTable": false,
+        "conservationBadge": null,
+        "hasConservation": false,
+        "conservationRows": [],
+        "reading": "—",
+        "readingTitle": "当前条件或组合超出本版定量模型边界，不报告读数、不估算外推。",
+        "readings": [
+          "累计加入130 mL",
+          "设定温度25 °C",
+          "pH 值—"
+        ],
+        "outsideReasons": "溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "message": null,
+        "error": null,
+        "bases": null,
+        "uncertainties": null,
+        "assumptions": "假设（4）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。本结果只说明输入不在本版模型覆盖范围内，不包含任何定量数值或“不反应”结论。未调用 PHREEQC 平衡内核给出数值。",
+        "limitations": "限制与不适用范围（3）溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。模型边界 v1-equilibrium-0.7.0 v1.0.0：只覆盖规则表登记的 9 条定量反应以及明确的 no-reaction 判定；未登记的组合一律返回 outside-model。本版只支持 25 °C（298.15 K）、1 bar、水量 0.01–5 kg、溶质不超过 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水；不做温度/压力外推。",
+        "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1Chemistry 2e — Chemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix JDIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compounds — IUPAC DIDAC E16, BaSO₄ exampleCODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constant — NIST CODATA 2022, molar gas constant",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface",
+          "https://list.iupac.org/didac/Didac%20Eng/Didac02/Content/E16.htm",
+          "https://physics.nist.gov/cgi-bin/cuu/Value?r"
+        ],
+        "diagnostics": "计算输入/输出诊断（3 行，可复核）outside-model: 1 项 溶质种类 3 种超过本版上限 2 种（同一试剂多次加入先合并）。 kernel: not invoked",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氯化钠（NaCl）氯化钠是食盐的主要成分；无 ICSC 卡与 NPG 条目。ECHA 无协调分类，约 89% 业界通报为未分类；PubChem 汇总以低危险或眼刺激为主。实验室溶液仍不可饮用，也不代表“绝对安全”。避免入眼；实验后洗手。不饮用实验用水溶液，不把实验室试剂当作食品或药品。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "阶段3验收：超出边界",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      }
+    },
+    "screenshots": [
+      "docs/evidence/stage3-verified-desktop.png",
+      "docs/evidence/stage3-data-audit-desktop.png",
+      "docs/evidence/stage3-outside-model.png",
+      "docs/evidence/stage3-notebook-desktop.png"
+    ],
+    "reloadRecomputed": {
+      "phaseBefore": "ready",
+      "summaryBefore": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+      "summaryAfter": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+      "sameSummary": true,
+      "sameQuantities": true
+    },
+    "notebookListAfterLegacy": [
+      "阶段3验收：旧存档2026/12/19 15:08:19 · 4 条记录",
+      "阶段3验收：中和2026/12/19 15:08:16 · 4 条记录保存时：已核验 verified · 模型 v1-equilibrium-0.7.0 v1.0.0 · 数据 v0.7.0"
+    ],
+    "diagnostics": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requests": [
+        "http://127.0.0.1:4175/",
+        "http://127.0.0.1:4175/assets/main-CWxNL7XG.js",
+        "http://127.0.0.1:4175/assets/format-DcLr7crK.js",
+        "http://127.0.0.1:4175/assets/main-xVxB9RGM.css",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/assets/chemistryWorker-BsYswenG.js",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "http://127.0.0.1:4175/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.wasm",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.dat",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.js",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2",
+        "http://127.0.0.1:4175/",
+        "http://127.0.0.1:4175/assets/main-CWxNL7XG.js",
+        "http://127.0.0.1:4175/assets/format-DcLr7crK.js",
+        "http://127.0.0.1:4175/assets/main-xVxB9RGM.css",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "http://127.0.0.1:4175/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "http://127.0.0.1:4175/assets/chemistryWorker-BsYswenG.js",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.wasm",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.dat",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.js",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2"
+      ],
+      "failedRequests": [],
+      "dialogs": []
+    },
+    "externalRequests": []
+  },
+  "idleSave": {
+    "toast": "实验已保存到本机（当前无定量结果）",
+    "snapshotKeys": [
+      "experiment",
+      "at"
+    ],
+    "listItem": "阶段3验收：空草稿2026/12/19 15:08:24 · 1 条记录"
+  },
+  "estimated": {
+    "state": {
+      "phase": "ready",
+      "status": "估算 estimated",
+      "busy": "false",
+      "summary": "估算（estimated，中等可信度）：估算：Ca²⁺ 与 CO₃²⁻ 生成 CaCO₃(s)（内核 Calcite 相）；给出估算的 CaCO₃ 沉淀量、溶解钙总量、溶解无机碳总量与 pH。 25 °C、1 bar 平衡计算结果：pH = 9.93；生成 CaCO₃(s) = 9.81e-4 mol、水相总 Ca = 1.95e-5 mol、n(CO₃²⁻) = 6.90e-6 mol、n(HCO₃⁻) = 1.18e-5 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+      "stateNote": "条件在模型边界内，但规则、数据或基准覆盖不足；请连同假设、限制与可信度一起阅读。",
+      "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：中等",
+      "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Ca2+(aq) 0.001 mol；Cl-(aq) 0.002 mol；CO3-2(aq) 0.001 mol；Na+(aq) 0.002 mol",
+      "totals": "Ca2+(aq) 0.001 mol；Cl-(aq) 0.002 mol；CO3-2(aq) 0.001 mol；Na+(aq) 0.002 mol",
+      "quantities": [
+        {
+          "id": "ph",
+          "text": "pH9.93估算"
+        },
+        {
+          "id": "calcium-carbonate-solid",
+          "text": "生成 n(CaCO₃(s))9.81e-4 mol估算"
+        },
+        {
+          "id": "calcium-aq",
+          "text": "水相总 n(Ca)1.95e-5 mol估算"
+        },
+        {
+          "id": "carbonate-aq",
+          "text": "水相 n(CO₃²⁻)6.90e-6 mol估算"
+        },
+        {
+          "id": "bicarbonate-aq",
+          "text": "水相 n(HCO₃⁻)1.18e-5 mol估算"
+        },
+        {
+          "id": "co2-aq",
+          "text": "水相 n(CO₂(aq))2.72e-9 mol估算"
+        },
+        {
+          "id": "hydroxide-aq",
+          "text": "水相 n(OH⁻)1.19e-5 mol估算"
+        },
+        {
+          "id": "hydrogen-aq",
+          "text": "水相 n(H⁺)1.56e-11 mol估算"
+        }
+      ],
+      "hasQuantitiesTable": true,
+      "conservationBadge": "守恒审计通过",
+      "hasConservation": true,
+      "conservationRows": [
+        {
+          "id": "C",
+          "text": "C0.0011.00e-31.00e-7通过",
+          "verdict": "通过"
+        },
+        {
+          "id": "Na",
+          "text": "Na0.0020.0021.00e-7通过",
+          "verdict": "通过"
+        },
+        {
+          "id": "Cl",
+          "text": "Cl0.0020.0021.00e-7通过",
+          "verdict": "通过"
+        },
+        {
+          "id": "Ca",
+          "text": "Ca0.0011.00e-31.00e-7通过",
+          "verdict": "通过"
+        },
+        {
+          "id": "charge",
+          "text": "净电荷02.32e-161.00e-7通过",
+          "verdict": "通过"
+        }
+      ],
+      "reading": "9.93",
+      "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+      "readings": [
+        "累计加入120 mL",
+        "设定温度25 °C",
+        "pH 值9.93"
+      ],
+      "outsideReasons": null,
+      "message": null,
+      "error": null,
+      "bases": "各项数值的依据pH：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）生成 n(CaCO₃(s))：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；平衡固相 CaCO₃(s)（PHREEQC 相名 Calcite）= SELECTED_OUTPUT 的 Calcite 列；EQUILIBRIUM_PHASES 初始 0 mol、只允许生成水相总 n(Ca)：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；水相总钙 = SELECTED_OUTPUT 的 Ca(mol/kgw) 列 × mass_H2O 列（含游离 Ca²⁺ 与内核已含的络合物）水相 n(CO₃²⁻)：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；水相 n(CO₃²⁻) = SELECTED_OUTPUT 的 m_CO3-2(mol/kgw) 列 × mass_H2O 列水相 n(HCO₃⁻)：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；水相 n(HCO₃⁻) = SELECTED_OUTPUT 的 m_HCO3-(mol/kgw) 列 × mass_H2O 列水相 n(CO₂(aq))：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；水相 n(CO₂(aq)) = SELECTED_OUTPUT 的 m_CO2(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列水相 n(H⁺)：估算（规则 precipitation-cacl2-na2co3；medium 可信度）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算，规则数据/基准覆盖不足；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列",
+      "uncertainties": "不确定度说明（8 项）pH：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。生成 n(CaCO₃(s))：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。水相总 n(Ca)：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。水相 n(CO₃²⁻)：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。水相 n(HCO₃⁻)：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。水相 n(CO₂(aq))：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。水相 n(OH⁻)：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。水相 n(H⁺)：未给定量不确定度：估算值：数据/基准覆盖不足，未给定量不确定度；须连同假设、限制与可信度一起使用。",
+      "assumptions": "假设（7）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。CaCO₃(s) 以 phreeqc.dat 的 Calcite 相建模，初始 0 mol、只允许生成；Na₂CO₃ 按 2 Na⁺ + CO₃²⁻、CaCl₂ 按 Ca²⁺ + 2 Cl⁻ 记账。因 Calcite 的平衡常数与 OpenStax Appendix J 的 Ksp(CaCO₃) = 8.7×10⁻⁹ 不一致（内核数据库为第三方汇编，未以本规则做直接基准），本结果只作估算。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。估算等级说明：规则 precipitation-cacl2-na2co3 的数据/基准覆盖不足（见规则 assumptions 与 docs/DATA_SOURCES.md 的常数差异说明），因此整体证据类型标为 estimated，可信度 medium。",
+      "limitations": "限制与不适用范围（7）估算：沉淀量与 pH 依赖 phreeqc.dat 的 Calcite 常数（对应 Ksp 约 3.3×10⁻⁹ 量级，而 OpenStax 表值 8.7×10⁻⁹），可能显著偏离教材口径；不得标为 verified，也不得当作实验测量值。真实体系还涉及 CaCO₃ 多晶型（方解石/文石/球霰石）、过饱和与动力学；本模型只给出单一固相热力学平衡的估算值。只覆盖 CaCl₂ 与 Na₂CO₃；Na₂CO₃ 水解与 Ca²⁺ 水解的耦合已由内核包含，但未单独核验。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。估算结果不得当作已核验基准；使用或展示时必须同时给出假设、适用范围与可信度。",
+      "citations": "依据与来源（4）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §4.3 Classifying Chemical Reactions；§15.1 Precipitation and Dissolution；Appendix JChemistry 2e — §15.1；Appendix J（Ksp(CaCO₃) = 8.7×10⁻⁹）",
+      "citationLinks": [
+        "https://www.usgs.gov/software/phreeqc-version-3",
+        "https://www.usgs.gov/software/phreeqc-version-3",
+        "https://openstax.org/books/chemistry-2e/pages/preface",
+        "https://openstax.org/books/chemistry-2e/pages/preface"
+      ],
+      "diagnostics": "计算输入/输出诊断（38 行，可复核）kernel: ok=true kernel diagnostic: worker components=4 kernel diagnostic: worker selectedRows=3 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=14.8 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.016666666667 Ca 0.008333333333 Cl 0.016666666667 C(4) 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) EQUILIBRIUM_PHASES 1 Calcite 0 0 END rule: precipitation-cacl2-na2co3 (estimated) mass_H2O/kg: 0.12000127995648625 charge(eq): 1.9349874756961413e-15 conservation: pass; max |Δelement| = 4.00e-14 mol; tolerance = 1e-7 mol",
+      "safety": "安全提示（虚拟实验）氯化钙（CaCl₂）ICSC 1184 为无水氯化钙（UN GHS）：造成严重皮肤灼伤和眼损伤、可能引起呼吸道刺激、吞食可能有害；ECHA CLP 协调分类仅为 Eye Irrit. 2（H319），两套口径并存。本实验台使用 0.001–1 mol/L 水溶液；称量、配制仍需护目镜并防粉尘，溶解可能放热。称量防粉尘入眼，戴护目镜；配制时缓慢加入水中并搅拌。避免误食；实验后洗手。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。碳酸钠（Na₂CO₃）碳酸钠（纯碱）水溶液呈碱性；ICSC 1135 的 GHS 分类为严重眼刺激（Eye Irrit. 2），无职业接触限值。粉尘或溶液可刺激眼和皮肤，误食可致胃肠道刺激；与酸混合放出二氧化碳，须防喷溅。称量时防粉尘，戴护目镜；溅入眼用大量清水冲洗。与酸混合会放出二氧化碳，注意通风并防止喷溅。实验后洗手。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+      "toast": "加入 10 mL 碳酸钠",
+      "title": "自由实验",
+      "dialogOpen": false,
+      "dialogTitle": null,
+      "dataCenter": {
+        "open": false,
+        "activeTab": null,
+        "stats": {
+          "reagents": null,
+          "constants": null,
+          "sources": null,
+          "issues": null
+        },
+        "liveHasResult": null,
+        "liveText": null,
+        "liveSummary": null,
+        "liveBadge": null,
+        "liveRows": [],
+        "auditResults": null
+      },
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "screenshot": "docs/evidence/stage3-estimated-desktop.png"
+  },
+  "pending": {
+    "delayMs": 2500,
+    "traces": {
+      "addNaCl": {
+        "samples": 7,
+        "afterVolumeChanged": 5
+      },
+      "undoNaCl": {
+        "samples": 4,
+        "afterVolumeChanged": 3
+      }
+    },
+    "pendingScreenshot": "docs/evidence/stage3-pending.png",
+    "diagnostics": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requests": [
+        "http://127.0.0.1:4175/",
+        "http://127.0.0.1:4175/assets/main-CWxNL7XG.js",
+        "http://127.0.0.1:4175/assets/format-DcLr7crK.js",
+        "http://127.0.0.1:4175/assets/main-xVxB9RGM.css",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "http://127.0.0.1:4175/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "http://127.0.0.1:4175/assets/chemistryWorker-BsYswenG.js",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.wasm",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.dat",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.js",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2"
+      ],
+      "failedRequests": [],
+      "dialogs": []
+    }
+  },
+  "workerFailure": {
+    "firstError": "计算未完成，未输出定量结果计算 Worker 加载失败或意外中止。守恒审计未通过、内核失败或输入异常都会阻止数值输出；界面不会用估算值、旧读数或动画替代失败的模型结果。",
+    "screenshot": "docs/evidence/stage3-error-state.png",
+    "expectedWorkerFailures": [
+      {
+        "url": "http://127.0.0.1:4175/assets/chemistryWorker-BsYswenG.js",
+        "failure": "net::ERR_ABORTED"
+      }
+    ],
+    "unexpectedConsoleErrors": [],
+    "diagnostics": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requests": [
+        "http://127.0.0.1:4175/",
+        "http://127.0.0.1:4175/assets/main-CWxNL7XG.js",
+        "http://127.0.0.1:4175/assets/format-DcLr7crK.js",
+        "http://127.0.0.1:4175/assets/main-xVxB9RGM.css",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "http://127.0.0.1:4175/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "http://127.0.0.1:4175/assets/chemistryWorker-BsYswenG.js",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2"
+      ],
+      "failedRequests": [
+        {
+          "url": "http://127.0.0.1:4175/assets/chemistryWorker-BsYswenG.js",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "dialogs": []
+    }
+  },
+  "mobile": {
+    "steps": {
+      "initial": {
+        "phase": "idle",
+        "status": "等待加入溶质",
+        "scrollWidth": 390,
+        "innerWidth": 390
+      },
+      "verified": {
+        "phase": "ready",
+        "status": "已核验 verified",
+        "busy": "false",
+        "summary": "已核验（verified）：强酸强碱中和：生成 NaCl 与水；给出中和生成的水、剩余 H⁺ 与剩余 OH⁻、以及平衡 pH。 25 °C、1 bar 平衡计算结果：pH = 7.00；两种反应物投料等物质的量（按 1:1 恰好完全中和）；水相 n(H⁺) = 1.32e-8 mol、n(OH⁻) = 1.32e-8 mol。守恒审计通过（骨架元素与净电荷，绝对容差 1e-7 mol）。",
+        "stateNote": "条件在模型边界内，有已审核的规则/数据覆盖，守恒审计通过；这是模型计算值，不是实验测量。",
+        "model": "模型边界 v1-equilibrium-0.7.0 v1.0.0 · 引擎 phreeqc-wasm 3.8.6-17100 · 数据 v0.7.0 · 可信度：高",
+        "conditions": "温度298.1 K（25 °C）压力1 bar模型水质量0.12 kg分析组分输入Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "totals": "Cl-(aq) 0.001 mol；H+(aq) 0.001 mol；Na+(aq) 0.001 mol；OH-(aq) 0.001 mol",
+        "quantities": [
+          {
+            "id": "ph",
+            "text": "pH7.00已计算"
+          },
+          {
+            "id": "excess-strong-acid",
+            "text": "过量强酸（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "excess-strong-base",
+            "text": "过量强碱（按投料计量）0 mol已计算"
+          },
+          {
+            "id": "h-plus-aq",
+            "text": "水相 n(H⁺)1.32e-8 mol已计算"
+          },
+          {
+            "id": "oh-minus-aq",
+            "text": "水相 n(OH⁻)1.32e-8 mol已计算"
+          }
+        ],
+        "hasQuantitiesTable": true,
+        "conservationBadge": "守恒审计通过",
+        "hasConservation": true,
+        "conservationRows": [
+          {
+            "id": "Na",
+            "text": "Na0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "Cl",
+            "text": "Cl0.0010.0011.00e-7通过",
+            "verdict": "通过"
+          },
+          {
+            "id": "charge",
+            "text": "净电荷0-1.55e-141.00e-7通过",
+            "verdict": "通过"
+          }
+        ],
+        "reading": "7.00 ± 0.1",
+        "readingTitle": "来自当前状态的 PHREEQC 平衡计算；容差是验收对照口径，不是实验测量误差。",
+        "readings": [
+          "累计加入120 mL",
+          "设定温度25 °C",
+          "pH 值7.00 ± 0.1"
+        ],
+        "outsideReasons": null,
+        "message": null,
+        "error": null,
+        "bases": "各项数值的依据pH：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；pH = −log₁₀ a(H⁺)，直接读取 SELECTED_OUTPUT 的 pH 列（Davies 活度系数）；不确定度以与阶段 0 参考模型/基准的验收容差（绝对 0.10 pH）表示，不是实验测量误差过量强酸（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(HCl) − n(NaOH))；强酸强碱按 1:1 中和，不来自内核列过量强碱（按投料计量）：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；按投料物质的量计算：max(0, n(NaOH) − n(HCl))；不来自内核列水相 n(H⁺)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(H⁺) = SELECTED_OUTPUT 的 m_H+(mol/kgw) 列 × mass_H2O 列水相 n(OH⁻)：PHREEQC 3.8.6-17100 / phreeqc.dat 平衡计算（规则 neutralization-hcl-naoh；25 °C、1 bar）；水相 n(OH⁻) = SELECTED_OUTPUT 的 m_OH-(mol/kgw) 列 × mass_H2O 列",
+        "uncertainties": "不确定度说明（5 项）pH：容差 ± 0.1（与参考模型/基准的验收对照口径，不是实验测量误差）过量强酸（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。过量强碱（按投料计量）：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(H⁺)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。水相 n(OH⁻)：未给定量不确定度：模型计算值，非实验测量；与基准对照的相对 5% 验收容差只用于验收，不作为实验不确定度。",
+        "assumptions": "假设（8）实验台按 1.00 mL 液体 ≈ 1.00 g 水把加入体积折算成水的质量；忽略溶质质量、溶液密度差异与混合体积变化。这是接入模型时的估算假设，不是实验测量。实验台只把已列入定量规则表的溶质组合送入 PHREEQC；水（H₂O）只计入水量。温度不是 25 °C、只含未登记溶质等情形会由 calculate() 返回 outside-model，不输出数值。强酸与强碱按 1:1 物质的量反应生成水；生成的盐按完全电离的旁观离子处理，不计混合热、体积收缩与蒸发。溶液初始按 pH 7（电荷平衡）建立；反应后 pH 由内核求解（质量作用定律 + Davies 活度系数）。H⁺ 与 OH⁻ 的净反应按 H⁺ + OH⁻ → H₂O 计；中和生成的水量由限量试剂按化学计量给出（不区分水的同位素/溶剂交换）。HCl 视为完全电离的强酸；NaOH 视为完全电离的强碱。守恒审计口径：before 为加入的试剂（按化学式，仅骨架元素、净电荷为 0）；after 为水相元素总量（内核 totals 列 × 实际水质量）+ 生成的固相 + 气相 CO₂；after 侧电荷取内核电荷平衡残差 charge(eq) × 实际水质量；H、O 不列入审计。模型上下文：边界 v1-equilibrium-0.7.0 v1.0.0；数据版本 0.7.0；内核 phreeqc-wasm 3.8.6-17100（phreeqc.dat）。",
+        "limitations": "限制与不适用范围（5）不覆盖 H₂SO₄、弱酸（乙酸）或弱碱参与的中和；不覆盖加入指示剂/变色范围或滴定操作。本规则不给出“水的浓度”或实际水质量的变化；中和生成的水量与 1 kg 溶剂相比通常可忽略，仅作计量输出。本结果是 25 °C、1 bar 下 PHREEQC 平衡模型的计算值，不是实验测量真值；不包含动力学、速率或时间进程。适用于模型边界 v1-equilibrium-0.7.0 声明的稀溶液范围（Davies 活度系数）；超出边界时本服务不给出定量数值。阶段 3 起本服务已接入实验台定量面板，仅覆盖模型边界登记的组合与引导终点；界面动画、颜色、气泡仍是定性示意，不得据此推断结果。",
+        "citations": "依据与来源（3）PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — IPhreeqc 3.8.6-17100 + phreeqc.dat（v3.8.6）；25 °C 平衡求解与 Davies 活度系数PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建 — phreeqc.dat 的 SOLUTION_SPECIES / PHASES 平衡常数（25 °C）Chemistry 2e — §14.1 Autoionization of Water（25 °C 时 Kw = 1.0×10⁻¹⁴）",
+        "citationLinks": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://openstax.org/books/chemistry-2e/pages/preface"
+        ],
+        "diagnostics": "计算输入/输出诊断（34 行，可复核）kernel: ok=true kernel diagnostic: worker components=2 kernel diagnostic: worker selectedRows=2 kernel diagnostic: worker selectedColumns=38 kernel diagnostic: worker runReturnCode=0 kernel diagnostic: worker runMs=7.9 kernel diagnostic: worker runsOnInstance=1/10 PHREEQC input: SOLUTION 1 temp 25 pH 7 charge units mol/kgw -water 0.12 -pressure 0.986923266716 Na 0.008333333333 Cl 0.008333333333 SELECTED_OUTPUT 1 -file selected.out -simulation false -state true -pH true -water true -charge_balance true -percent_error true -totals C S(6) N(-3) Na Cl Ca K Cu Ba -molalities H+ OH- CO2 HCO3- CO3-2 NH4+ NH3 HSO4- SO4-2 -equilibrium_phases Barite Calcite -saturation_indices Barite Calcite -gases CO2(g) END rule: neutralization-hcl-naoh (verified) mass_H2O/kg: 0.12 charge(eq): -1.289669165190798e-13 conservation: pass; max |Δelement| = 6.30e-13 mol; tolerance = 1e-7 mol",
+        "safety": "安全提示（虚拟实验）盐酸（HCl）盐酸是氯化氢的水溶液。ICSC 0163 是氯化氢气体卡（UN 1050）：气体具强腐蚀性，可致严重皮肤灼伤、眼损伤并刺激呼吸道；水溶液信息见该卡脚注（UN 1789）与 NPG 0332。本实验台仅使用 0.001–1 mol/L 稀溶液；1 mol/L（约 3.6%）低于 CLP 腐蚀/刺激分类阈值，但仍应避免入眼、入口和吸入酸雾。避免“入口”“入眼”或直接接触皮肤；真实操作须戴护目镜与手套。配制或稀释时把酸缓慢加入水中并搅拌，切勿把水倒入浓酸。避免吸入酸雾；溅及皮肤或眼立即用大量清水冲洗。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。氢氧化钠（NaOH）强碱，腐蚀性强；ICSC 0360 与 ECHA CLP 均显示可致严重皮肤灼伤和眼损伤，并可能刺激呼吸道、吞食有害。本实验台仅使用 0.001–1 mol/L 的水溶液，1 mol/L（约 4%）仍属 CLP Skin Corr. 1B。称量时防粉尘，戴护目镜与防化手套。溶解或稀释时缓慢加入水中并搅拌（放热）。溅及皮肤或眼立即用大量清水冲洗并就医。安全信息核对日期：2026-12-18。仅适用于虚拟实验的安全提示，不替代真实实验室的风险评估。完整安全摘要、引用与核对范围见「数据与来源」；本页不保存任何真实实验数据。",
+        "toast": "",
+        "title": "自由实验",
+        "dialogOpen": false,
+        "dialogTitle": null,
+        "dataCenter": {
+          "open": false,
+          "activeTab": null,
+          "stats": {
+            "reagents": null,
+            "constants": null,
+            "sources": null,
+            "issues": null
+          },
+          "liveHasResult": null,
+          "liveText": null,
+          "liveSummary": null,
+          "liveBadge": null,
+          "liveRows": [],
+          "auditResults": null
+        },
+        "scrollWidth": 390,
+        "innerWidth": 390
+      }
+    },
+    "calculationPanelBox": {
+      "x": 0,
+      "y": 106.546875,
+      "width": 390,
+      "height": 1122.921875
+    },
+    "screenshot": "docs/evidence/stage3-mobile-verified.png",
+    "conservationBox": {
+      "x": 16,
+      "y": 601.140625,
+      "width": 358,
+      "height": 242.390625
+    },
+    "screenshotConservation": "docs/evidence/stage3-mobile-conservation.png",
+    "diagnostics": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requests": [
+        "http://127.0.0.1:4175/",
+        "http://127.0.0.1:4175/assets/main-CWxNL7XG.js",
+        "http://127.0.0.1:4175/assets/format-DcLr7crK.js",
+        "http://127.0.0.1:4175/assets/main-xVxB9RGM.css",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "http://127.0.0.1:4175/assets/chemistryWorker-BsYswenG.js",
+        "http://127.0.0.1:4175/flask.svg",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.wasm",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.dat",
+        "http://127.0.0.1:4175/third_party/phreeqc/phreeqc.js",
+        "http://127.0.0.1:4175/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "http://127.0.0.1:4175/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2"
+      ],
+      "failedRequests": [],
+      "dialogs": []
+    }
+  },
+  "screenshots": [
+    "docs/evidence/stage3-verified-desktop.png",
+    "docs/evidence/stage3-data-audit-desktop.png",
+    "docs/evidence/stage3-outside-model.png",
+    "docs/evidence/stage3-notebook-desktop.png",
+    "docs/evidence/stage3-estimated-desktop.png",
+    "docs/evidence/stage3-error-state.png",
+    "docs/evidence/stage3-mobile-verified.png",
+    "docs/evidence/stage3-mobile-conservation.png"
+  ],
+  "checks": [
+    "初始：无溶质时状态为 idle「等待加入溶质」",
+    "初始：不显示任何定量结果或守恒账目",
+    "初始：观察区读数为 — 并说明尚无当前状态结果",
+    "初始：预置 100 mL 水",
+    "单独 HCl：计算阶段为 ready",
+    "单独 HCl：状态标为「未登记反应 no-reaction」",
+    "单独 HCl：不显示定量结果表或任何数值",
+    "单独 HCl：不显示守恒账目",
+    "单独 HCl：指标读数为 —",
+    "单独 HCl：不显示估计算法的数值依据或不确定度",
+    "单独 HCl：摘要说明未登记可观察反应",
+    "单独 HCl：读数标题说明 no-reaction 不报告读数",
+    "加入 HCl：累计体积 110 mL",
+    "单独 HCl：不把无反应当作 0 或中性 pH 输出",
+    "单独 HCl：加入后即显示所用盐酸的虚拟实验安全提示",
+    "测量请求后单独 HCl 仍为 no-reaction，读数仍为 —",
+    "测量 pH 在 no-reaction 时说明没有登记定量规则而非输出估算值",
+    "HCl + NaOH：计算阶段为 ready",
+    "HCl + NaOH：状态标为「已核验 verified」",
+    "HCl + NaOH：摘要说明已核验强酸强碱中和",
+    "HCl + NaOH：摘要注明守恒审计通过",
+    "HCl + NaOH：定量结果输出 5 个量",
+    "HCl + NaOH：5 个量均标为已计算",
+    "HCl + NaOH：pH 定量值四舍五入为 7.00",
+    "HCl + NaOH：观察区 pH 读数为 7.00 ± 0.1",
+    "HCl + NaOH：读数标题说明容差不是实验测量误差",
+    "HCl + NaOH：守恒徽标显示通过",
+    "HCl + NaOH：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "HCl + NaOH：每条守恒账目判定通过",
+    "HCl + NaOH：展示模型边界、版本、引擎、数据版本与可信度",
+    "HCl + NaOH：定量条件记录 25 °C、1 bar 与模型水质量",
+    "HCl + NaOH：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "HCl + NaOH：各项数值的依据包含 pH 依据与投料计量依据",
+    "HCl + NaOH：不确定度说明区分验收容差与实验误差",
+    "HCl + NaOH：引用来源均有外部链接",
+    "HCl + NaOH：引用面板列出定量模型来源",
+    "HCl + NaOH：假设包含体积折算为水的质量",
+    "HCl + NaOH：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "HCl + NaOH：诊断含 Worker 实例运行计数与内核输出",
+    "HCl + NaOH：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "加入 NaOH：累计体积 120 mL",
+    "桌面已验证状态无横向溢出",
+    "自动草稿只保存 Experiment，不保存 calculation",
+    "自动草稿原文不含定量结果 quantities",
+    "保存已验证实验：提示计算状态一并保存",
+    "保存后「我的实验」新增 1 条命名记录",
+    "保存快照携带 status=verified 的计算结果",
+    "保存快照携带模型边界 v1-equilibrium-0.7.0",
+    "保存快照携带 5 个量与通过的守恒审计",
+    "保存快照的实验含 4 条记录（预置 100 mL 水 + 加入 HCl、测量 pH、加入 NaOH）",
+    "命名保存后自动草稿仍不携带计算结果",
+    "数据中心概览为 15 试剂、11 常数、12 来源、0 个结构问题",
+    "已验证时守恒审计页标记存在实时结果",
+    "实时账目说明模型状态与边界",
+    "数据中心的实时守恒徽标显示通过",
+    "数据中心的实时账目逐项通过",
+    "数据中心的实时账目项目与实验台面板一致",
+    "登记审计计数把当前实验台结果单列为 1 条",
+    "关闭数据中心后实验台状态与结果保持不变",
+    "已核验状态下测量物质的量浓度：读数显示 —，保留已核验计算",
+    "物质的量浓度缺读数时说明模型不输出 mol/L，不把 mol/kg 水当作 mol/L",
+    "测量物质的量浓度不改变已核验的 pH 定量结果",
+    "切回 pH 后观察区读数恢复为 7.00 ± 0.1",
+    "三种溶质：计算阶段为 ready",
+    "三种溶质：状态标为「超出模型范围 outside-model」",
+    "三种溶质：不显示定量结果表或任何数值",
+    "三种溶质：不显示守恒账目",
+    "三种溶质：指标读数为 —",
+    "三种溶质：不显示估计算法的数值依据或不确定度",
+    "三种溶质：摘要说明 3 种超过本版上限 2 种",
+    "三种溶质：列出溶质种类的越界理由",
+    "三种溶质：列出模型边界原文",
+    "三种溶质：读数说明超出边界不报告也不外推",
+    "加入 NaCl：累计体积 130 mL",
+    "超出模型范围时审计页标记没有实时账目",
+    "超出模型范围时审计页明确没有守恒账目、不提供数值",
+    "超出模型范围时审计页不显示守恒徽标或账目行",
+    "超出模型范围时实验台实时审计计数为 0",
+    "撤销加入 NaCl 后重新为已核验",
+    "撤销后定量结果表恢复 5 个量",
+    "撤销提示「已撤销上一步」",
+    "重做 NaCl：计算阶段为 ready",
+    "重做 NaCl：状态标为「超出模型范围 outside-model」",
+    "重做 NaCl：不显示定量结果表或任何数值",
+    "重做 NaCl：不显示守恒账目",
+    "重做 NaCl：指标读数为 —",
+    "重做 NaCl：不显示估计算法的数值依据或不确定度",
+    "撤销 NaCl 后：计算阶段为 ready",
+    "撤销 NaCl 后：状态标为「已核验 verified」",
+    "撤销 NaCl 后：摘要说明已核验强酸强碱中和",
+    "撤销 NaCl 后：摘要注明守恒审计通过",
+    "撤销 NaCl 后：定量结果输出 5 个量",
+    "撤销 NaCl 后：5 个量均标为已计算",
+    "撤销 NaCl 后：pH 定量值四舍五入为 7.00",
+    "撤销 NaCl 后：观察区 pH 读数为 7.00 ± 0.1",
+    "撤销 NaCl 后：读数标题说明容差不是实验测量误差",
+    "撤销 NaCl 后：守恒徽标显示通过",
+    "撤销 NaCl 后：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "撤销 NaCl 后：每条守恒账目判定通过",
+    "撤销 NaCl 后：展示模型边界、版本、引擎、数据版本与可信度",
+    "撤销 NaCl 后：定量条件记录 25 °C、1 bar 与模型水质量",
+    "撤销 NaCl 后：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "撤销 NaCl 后：各项数值的依据包含 pH 依据与投料计量依据",
+    "撤销 NaCl 后：不确定度说明区分验收容差与实验误差",
+    "撤销 NaCl 后：引用来源均有外部链接",
+    "撤销 NaCl 后：引用面板列出定量模型来源",
+    "撤销 NaCl 后：假设包含体积折算为水的质量",
+    "撤销 NaCl 后：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "撤销 NaCl 后：诊断含 Worker 实例运行计数与内核输出",
+    "撤销 NaCl 后：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "搅拌后当前已核验结果与读数保持不变",
+    "搅拌不增加或删除定量结果",
+    "加热 50 °C：计算阶段为 ready",
+    "加热 50 °C：状态标为「超出模型范围 outside-model」",
+    "加热 50 °C：不显示定量结果表或任何数值",
+    "加热 50 °C：不显示守恒账目",
+    "加热 50 °C：指标读数为 —",
+    "加热 50 °C：不显示估计算法的数值依据或不确定度",
+    "加热 50 °C：摘要说明只支持 25 °C、不做温度外推",
+    "加热 50 °C：越界理由说明不做温度外推或插值",
+    "加热 50 °C：结果条件记录实际温度 323.1 K（50 °C）与压力",
+    "加热 50 °C：读数为 — 且不估算外推",
+    "加热不改变累计体积（仍为 120 mL）",
+    "加热 50 °C：不显示定量数值或守恒账目",
+    "设回 25 °C：计算阶段为 ready",
+    "设回 25 °C：状态标为「已核验 verified」",
+    "设回 25 °C：摘要说明已核验强酸强碱中和",
+    "设回 25 °C：摘要注明守恒审计通过",
+    "设回 25 °C：定量结果输出 5 个量",
+    "设回 25 °C：5 个量均标为已计算",
+    "设回 25 °C：pH 定量值四舍五入为 7.00",
+    "设回 25 °C：观察区 pH 读数为 7.00 ± 0.1",
+    "设回 25 °C：读数标题说明容差不是实验测量误差",
+    "设回 25 °C：守恒徽标显示通过",
+    "设回 25 °C：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "设回 25 °C：每条守恒账目判定通过",
+    "设回 25 °C：展示模型边界、版本、引擎、数据版本与可信度",
+    "设回 25 °C：定量条件记录 25 °C、1 bar 与模型水质量",
+    "设回 25 °C：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "设回 25 °C：各项数值的依据包含 pH 依据与投料计量依据",
+    "设回 25 °C：不确定度说明区分验收容差与实验误差",
+    "设回 25 °C：引用来源均有外部链接",
+    "设回 25 °C：引用面板列出定量模型来源",
+    "设回 25 °C：假设包含体积折算为水的质量",
+    "设回 25 °C：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "设回 25 °C：诊断含 Worker 实例运行计数与内核输出",
+    "设回 25 °C：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "设回 25 °C：条件记录 298.1 K（25 °C）并重新给出定量结果",
+    "设回 25 °C：不再显示越界理由",
+    "设回 25 °C：读数恢复 7.00 ± 0.1",
+    "刷新前自动草稿不携带 calculation 字段",
+    "刷新前自动草稿保存标题与全部操作记录",
+    "刷新草稿后：计算阶段为 ready",
+    "刷新草稿后：状态标为「已核验 verified」",
+    "刷新草稿后：摘要说明已核验强酸强碱中和",
+    "刷新草稿后：摘要注明守恒审计通过",
+    "刷新草稿后：定量结果输出 5 个量",
+    "刷新草稿后：5 个量均标为已计算",
+    "刷新草稿后：pH 定量值四舍五入为 7.00",
+    "刷新草稿后：观察区 pH 读数为 7.00 ± 0.1",
+    "刷新草稿后：读数标题说明容差不是实验测量误差",
+    "刷新草稿后：守恒徽标显示通过",
+    "刷新草稿后：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "刷新草稿后：每条守恒账目判定通过",
+    "刷新草稿后：展示模型边界、版本、引擎、数据版本与可信度",
+    "刷新草稿后：定量条件记录 25 °C、1 bar 与模型水质量",
+    "刷新草稿后：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "刷新草稿后：各项数值的依据包含 pH 依据与投料计量依据",
+    "刷新草稿后：不确定度说明区分验收容差与实验误差",
+    "刷新草稿后：引用来源均有外部链接",
+    "刷新草稿后：引用面板列出定量模型来源",
+    "刷新草稿后：假设包含体积折算为水的质量",
+    "刷新草稿后：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "刷新草稿后：诊断含 Worker 实例运行计数与内核输出",
+    "刷新草稿后：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "刷新后来自草稿的标题保持为「阶段3验收：中和」",
+    "刷新后按草稿重新计算得到同样的 120 mL 与已核验结果",
+    "刷新重算的摘要与 5 个定量值与刷新前完全一致",
+    "恢复篡改快照前先把当前状态改为 outside-model，确保恢复会重新计算",
+    "恢复被篡改快照后：计算阶段为 ready",
+    "恢复被篡改快照后：状态标为「已核验 verified」",
+    "恢复被篡改快照后：摘要说明已核验强酸强碱中和",
+    "恢复被篡改快照后：摘要注明守恒审计通过",
+    "恢复被篡改快照后：定量结果输出 5 个量",
+    "恢复被篡改快照后：5 个量均标为已计算",
+    "恢复被篡改快照后：pH 定量值四舍五入为 7.00",
+    "恢复被篡改快照后：观察区 pH 读数为 7.00 ± 0.1",
+    "恢复被篡改快照后：读数标题说明容差不是实验测量误差",
+    "恢复被篡改快照后：守恒徽标显示通过",
+    "恢复被篡改快照后：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "恢复被篡改快照后：每条守恒账目判定通过",
+    "恢复被篡改快照后：展示模型边界、版本、引擎、数据版本与可信度",
+    "恢复被篡改快照后：定量条件记录 25 °C、1 bar 与模型水质量",
+    "恢复被篡改快照后：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "恢复被篡改快照后：各项数值的依据包含 pH 依据与投料计量依据",
+    "恢复被篡改快照后：不确定度说明区分验收容差与实验误差",
+    "恢复被篡改快照后：引用来源均有外部链接",
+    "恢复被篡改快照后：引用面板列出定量模型来源",
+    "恢复被篡改快照后：假设包含体积折算为水的质量",
+    "恢复被篡改快照后：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "恢复被篡改快照后：诊断含 Worker 实例运行计数与内核输出",
+    "恢复被篡改快照后：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "被篡改快照的伪造摘要与 13.37 没有进入界面",
+    "恢复的是保存时的实验（中和标题、120 mL）",
+    "恢复后按当前模型重算，读数显示 7.000，而非快照中的篡改值",
+    "（负向对照）本机快照中的篡改字段未被程序悄悄清理，只在实际计算时被忽略",
+    "手动加入旧存档后「我的实验」显示 2 条记录",
+    "旧存档（无 calculation）的列表项不显示保存时状态行",
+    "恢复旧存档后：计算阶段为 ready",
+    "恢复旧存档后：状态标为「已核验 verified」",
+    "恢复旧存档后：摘要说明已核验强酸强碱中和",
+    "恢复旧存档后：摘要注明守恒审计通过",
+    "恢复旧存档后：定量结果输出 5 个量",
+    "恢复旧存档后：5 个量均标为已计算",
+    "恢复旧存档后：pH 定量值四舍五入为 7.00",
+    "恢复旧存档后：观察区 pH 读数为 7.00 ± 0.1",
+    "恢复旧存档后：读数标题说明容差不是实验测量误差",
+    "恢复旧存档后：守恒徽标显示通过",
+    "恢复旧存档后：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "恢复旧存档后：每条守恒账目判定通过",
+    "恢复旧存档后：展示模型边界、版本、引擎、数据版本与可信度",
+    "恢复旧存档后：定量条件记录 25 °C、1 bar 与模型水质量",
+    "恢复旧存档后：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "恢复旧存档后：各项数值的依据包含 pH 依据与投料计量依据",
+    "恢复旧存档后：不确定度说明区分验收容差与实验误差",
+    "恢复旧存档后：引用来源均有外部链接",
+    "恢复旧存档后：引用面板列出定量模型来源",
+    "恢复旧存档后：假设包含体积折算为水的质量",
+    "恢复旧存档后：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "恢复旧存档后：诊断含 Worker 实例运行计数与内核输出",
+    "恢复旧存档后：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "旧存档标题恢复为「阶段3验收：旧存档」",
+    "旧存档恢复后落盘的草稿不凭空写回 calculation 字段",
+    "旧存档恢复后草稿仍只含实验记录",
+    "保存 outside-model 状态后新增第 3 条记录",
+    "非定量保存的快照只记录 outside-model 状态",
+    "非定量快照没有可用的定量数值或守恒账目可注入",
+    "保存 outside-model 后：计算阶段为 ready",
+    "保存 outside-model 后：状态标为「超出模型范围 outside-model」",
+    "保存 outside-model 后：不显示定量结果表或任何数值",
+    "保存 outside-model 后：不显示守恒账目",
+    "保存 outside-model 后：指标读数为 —",
+    "保存 outside-model 后：不显示估计算法的数值依据或不确定度",
+    "非定量快照在实验列表中标出保存时的状态与模型版本",
+    "恢复非定量快照前撤销 NaCl，当前状态回到已核验",
+    "恢复超出边界快照后：计算阶段为 ready",
+    "恢复超出边界快照后：状态标为「超出模型范围 outside-model」",
+    "恢复超出边界快照后：不显示定量结果表或任何数值",
+    "恢复超出边界快照后：不显示守恒账目",
+    "恢复超出边界快照后：指标读数为 —",
+    "恢复超出边界快照后：不显示估计算法的数值依据或不确定度",
+    "恢复后标题为「阶段3验收：超出边界」",
+    "恢复后按当前模型重新得到 3 种溶质的越界判定",
+    "桌面主流程没有外部网络请求",
+    "桌面主流程无 console.error 或 pageerror",
+    "桌面主流程无失败请求",
+    "桌面主流程没有意外的原生 dialog",
+    "空闲上下文初始为 idle",
+    "空草稿保存提示没有当前定量结果",
+    "空草稿仍可保存为命名实验",
+    "无定量结果快照不写 calculation 字段",
+    "无定量结果快照原文没有 quantities 或 conservation",
+    "无定量结果记录在列表中不显示保存时状态行",
+    "无定量结果保存流程无报错或失败请求",
+    "估算：计算阶段为 ready",
+    "估算：状态标为「估算 estimated」，不标为已核验",
+    "估算：状态徽标使用独立的估算样式",
+    "估算：摘要以「估算（estimated…）」开头并说明依赖的内核物相",
+    "估算：状态说明要求和假设、限制与可信度一起阅读",
+    "估算：模型条目标为中等可信度",
+    "估算：沉淀量行标为估算并带单位",
+    "估算：同时显示溶解钙、pH 等定量项",
+    "估算：观察区按当前指标给出两位小数的估算 pH，且不虚构未给定量容差",
+    "估算：守恒审计通过徽标仍独立显示",
+    "估算：给出元素与电荷守恒账目行",
+    "估算：不确定度说明明确未给定量不确定度",
+    "估算：假设可查看，包含 Calcite 数据不一致与实验台体积折算假设",
+    "估算：限制说明禁止标为 verified，并披露晶型/动力学局限",
+    "估算：各项数值可展开查看依据",
+    "估算：诊断显示结果来自真实浏览器 Worker",
+    "估算流程无 console.error、pageerror 或失败请求",
+    "估算流程没有外部网络请求",
+    "延迟 Worker 的上下文初始仍为 idle（尚未请求）",
+    "发出计算后立即进入 pending（aria-busy=true）",
+    "pending 时不显示旧摘要、任意量或守恒账目",
+    "pending 时读数为 — 且面板说明不显示旧结果",
+    "从 no-reaction 切换到计算时 pending 立即隐藏旧状态信息与读数",
+    "延迟 Worker 计算完成后显示完整的已核验结果",
+    "延迟上下文中诊断仍来自真实 Worker",
+    "DOM 轨迹捕捉到加入 NaCl 后累计体积变为 130 mL 的渲染",
+    "DOM 轨迹显示：130 mL 首次出现的渲染已是 pending，而非旧 ready 状态",
+    "DOM 轨迹中体积已为 130 mL 的任何采样都没有旧读数 7.00 或旧的已验证状态",
+    "DOM 轨迹包含 pending 且没有旧摘要的中间态",
+    "DOM 轨迹中体积已为 130 mL 的任何采样都没有旧定量结果表",
+    "DOM 轨迹包含 pending 且读数为 — 的中间态",
+    "延迟上下文加入 NaCl 后：计算阶段为 ready",
+    "延迟上下文加入 NaCl 后：状态标为「超出模型范围 outside-model」",
+    "延迟上下文加入 NaCl 后：不显示定量结果表或任何数值",
+    "延迟上下文加入 NaCl 后：不显示守恒账目",
+    "延迟上下文加入 NaCl 后：指标读数为 —",
+    "延迟上下文加入 NaCl 后：不显示估计算法的数值依据或不确定度",
+    "撤销 NaCl 后 120 mL 首次出现的渲染为 pending",
+    "撤销后 pending 状态从不夹带新的 7.00 读数",
+    "撤销过程中 pending 阶段从未显示旧摘要",
+    "延迟上下文撤销后：计算阶段为 ready",
+    "延迟上下文撤销后：状态标为「已核验 verified」",
+    "延迟上下文撤销后：摘要说明已核验强酸强碱中和",
+    "延迟上下文撤销后：摘要注明守恒审计通过",
+    "延迟上下文撤销后：定量结果输出 5 个量",
+    "延迟上下文撤销后：5 个量均标为已计算",
+    "延迟上下文撤销后：pH 定量值四舍五入为 7.00",
+    "延迟上下文撤销后：观察区 pH 读数为 7.00 ± 0.1",
+    "延迟上下文撤销后：读数标题说明容差不是实验测量误差",
+    "延迟上下文撤销后：守恒徽标显示通过",
+    "延迟上下文撤销后：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "延迟上下文撤销后：每条守恒账目判定通过",
+    "延迟上下文撤销后：展示模型边界、版本、引擎、数据版本与可信度",
+    "延迟上下文撤销后：定量条件记录 25 °C、1 bar 与模型水质量",
+    "延迟上下文撤销后：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "延迟上下文撤销后：各项数值的依据包含 pH 依据与投料计量依据",
+    "延迟上下文撤销后：不确定度说明区分验收容差与实验误差",
+    "延迟上下文撤销后：引用来源均有外部链接",
+    "延迟上下文撤销后：引用面板列出定量模型来源",
+    "延迟上下文撤销后：假设包含体积折算为水的质量",
+    "延迟上下文撤销后：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "延迟上下文撤销后：诊断含 Worker 实例运行计数与内核输出",
+    "延迟上下文撤销后：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "延迟 Worker 流程无 console.error 或 pageerror",
+    "延迟 Worker 流程无失败请求",
+    "Worker 脚本被阻断但尚无请求时保持 idle，不伪造错误",
+    "Worker 加载失败后进入 error「计算失败」",
+    "错误面板说明计算未完成、未输出定量结果并指出 Worker 加载失败",
+    "error 状态不显示摘要、定量结果或守恒账目",
+    "error 状态读数显示 —，不保留旧读数",
+    "error 状态不输出部分 Ready 内容（含安全/依据等）",
+    "Worker 失败后再次加入 NaOH 仍为 error，不一直 pending",
+    "失败后的后续操作仍不显示任何数值或旧读数",
+    "后续请求复用记住的 Worker 故障信息，不会无限等待",
+    "error 状态的数据中心审计页没有实时账目或通过徽标",
+    "error 状态的数据中心明确当前草稿没有可展示的定量结果",
+    "确实拦截到了 chemistryWorker 脚本请求（负向故障注入生效）",
+    "除被注入的 chemistryWorker 脚本外没有其它失败请求",
+    "Worker 加载失败没有未捕获 pageerror",
+    "Worker 加载失败没有意外的 console.error",
+    "手机初始为 idle",
+    "手机初始无横向溢出",
+    "手机单独 HCl：计算阶段为 ready",
+    "手机单独 HCl：状态标为「未登记反应 no-reaction」",
+    "手机单独 HCl：不显示定量结果表或任何数值",
+    "手机单独 HCl：不显示守恒账目",
+    "手机单独 HCl：指标读数为 —",
+    "手机单独 HCl：不显示估计算法的数值依据或不确定度",
+    "手机 HCl + NaOH：计算阶段为 ready",
+    "手机 HCl + NaOH：状态标为「已核验 verified」",
+    "手机 HCl + NaOH：摘要说明已核验强酸强碱中和",
+    "手机 HCl + NaOH：摘要注明守恒审计通过",
+    "手机 HCl + NaOH：定量结果输出 5 个量",
+    "手机 HCl + NaOH：5 个量均标为已计算",
+    "手机 HCl + NaOH：pH 定量值四舍五入为 7.00",
+    "手机 HCl + NaOH：观察区 pH 读数为 7.00 ± 0.1",
+    "手机 HCl + NaOH：读数标题说明容差不是实验测量误差",
+    "手机 HCl + NaOH：守恒徽标显示通过",
+    "手机 HCl + NaOH：守恒账目逐项列出加入试剂涉及的 Na、Cl 与净电荷",
+    "手机 HCl + NaOH：每条守恒账目判定通过",
+    "手机 HCl + NaOH：展示模型边界、版本、引擎、数据版本与可信度",
+    "手机 HCl + NaOH：定量条件记录 25 °C、1 bar 与模型水质量",
+    "手机 HCl + NaOH：分析组分输入列出 H⁺、Na⁺、Cl⁻ 的物质的量",
+    "手机 HCl + NaOH：各项数值的依据包含 pH 依据与投料计量依据",
+    "手机 HCl + NaOH：不确定度说明区分验收容差与实验误差",
+    "手机 HCl + NaOH：引用来源均有外部链接",
+    "手机 HCl + NaOH：引用面板列出定量模型来源",
+    "手机 HCl + NaOH：假设包含体积折算为水的质量",
+    "手机 HCl + NaOH：限制与不适用范围可查看并注明不是实验测量真值、不含动力学",
+    "手机 HCl + NaOH：诊断含 Worker 实例运行计数与内核输出",
+    "手机 HCl + NaOH：安全提示列出已用溶质、核对日期与虚拟实验限定",
+    "手机已验证状态无页面横向溢出",
+    "手机上的计算面板完整落在视口宽度内",
+    "手机上的守恒账目完整落在视口宽度内",
+    "手机流程没有外部网络请求",
+    "手机流程无 console.error 或 pageerror",
+    "手机流程无失败请求"
+  ],
+  "result": "passed"
+}

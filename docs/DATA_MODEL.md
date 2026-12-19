@@ -1,4 +1,4 @@
-# 阶段 1 数据模型、验证与边界说明（v0.6.0；第 1–6 节为阶段 1 原始记录，最新状态见第 7 节）
+# 阶段 1 数据模型、验证与边界说明（v0.6.0；第 1–6 节为阶段 1 原始记录，后续状态见第 7–9 节）
 
 第 1–6 节记录**阶段 1「项目骨架与化学数据层」**的原始交付：类型检查、格式化、数据契约、来源与许可登记、已核验的少量试剂/物种/常数、三组基准的离线登记、课程引导清单与模型边界声明，配可复现的校验和测试；当时没有改动界面或接入定量计算。v0.6.0 已把数据层以只读「数据与来源」接入主实验台（见第 7 节），但仍**没有把任何定量计算接入学生实验台**，`lab.ts`/`phenomena.ts` 的定性规则、五项引导与本地存档继续保留。
 
@@ -154,3 +154,14 @@ data/registry.ts                        汇总为 DomainRegistry
 - **模型边界**：25 °C / 1 bar、水 0.01–5 kg、溶质 ≤ 2 种、总质量摩尔浓度 ≤ 0.5 mol/kg 水、非沉淀规则分析离子强度 ≤ 0.5 mol/kg 水、沉淀反应物 ≤ 0.1 mol/kg 水、顶空 1.000 L（CO₂）。超出这些条件、未登记组合以及数据库不含的体系（AgCl、Cu(OH)₂、乙酸盐、Fe、Na₂SO₄ 等）返回 `outside-model`，不调用内核，也不能被读成“不反应”。完整清单与 9 条规则见 [CALCULATION_MODEL](CALCULATION_MODEL.md)。
 - **验证**（均在本轮最终代码上）：`test:chemistry` 9/9、`npm test` 58/58、`verify:chemistry` 118/118、`verify:data` 123/123、`tsc -b` 通过、`build` 通过、`lint` 0 error / 102 warning、`format:check` 通过；证据在 `docs/evidence/stage2-*`。本轮未跑 `verify:data-ui` 与 `verify:feasibility`（界面、试件与第三方资产未改），不声称已重新验证界面。
 - **仍未接入界面**：主实验台不显示 pH、物种浓度、沉淀量或气体量，`v1-equilibrium-0.7.0` 的 `supportedGuides` 为空；把计算接入实验台、引导、操作记录与存档属于阶段 3，本轮未开始。
+
+## 9. v0.8.0 阶段 3：数据层接入实验台与库存同步
+
+本节记录 2026-12-19 的 **阶段 3「二维实验台与教学流程」**。§7/§8 中“主实验台不显示数值”“界面未接入阶段 2”“`supportedGuides` 为空”等表述是 v0.6.0/v0.7.0 的历史状态；v0.8.0 起以本节为准。模型、规则、常数与守恒公式的细节见 [计算模型说明](CALCULATION_MODEL.md) §13。
+
+- **界面库存改用 `stage2Registry`**：`web/src/catalog.ts` 改为从阶段 2 组合注册表读取试剂、常数、物种、来源与边界，`DataCenter.tsx` 同样使用它。当前展示 **15 种试剂**（NH₄Cl、BaCl₂ 及阶段 1 的 13 种）、**11 个常数**、**24 个物种/化学式与 13 行基础试剂记账**、**12 条来源**（新增 `usgs-phreeqc-3`）、**19 项引导**、**4 条模型边界**。`src/domain/data/registry.ts` 的阶段 1 基表保持原样，便于回归对照；界面、试剂库、`verify-data-ui` 与 `stage2Registry` 对齐。NH₄Cl/BaCl₂ 的安全摘要、范围、来源与引用沿用阶段 2 已登记记录，本轮未新增未审核的物质数据。
+- **定量边界与引导**：`v1-equilibrium-0.7.0` @ 1.0.0 的 `supportedGuides` 由空设为 `acid-base`、`gas`、`precipitation`（仅此三类可出模型结果）。`copper` 因 `phreeqc.dat` 缺 Cu(OH)₂(s) 返回 `outside-model`；`dilution` 返回 `no-reaction`；引导步骤完成由操作记录判定，**不等于模型已核验**。六组定性现象继续只作示意，不能从颜色、气泡、搅拌或动画反推数值或速率。模型仍只支持 25 °C / 1 bar、平衡终态、9 条定量规则（7 `verified`、2 `estimated`）、10 个单溶质与 12 对惰性混合的 `no-reaction`；未新增规则、常数、模型边界或温度外推。
+- **守恒审计页**：`dataAudit.ts` 继续直接调用域层 `validateRegistry` / `checkMassAndChargeBalance` / `auditConservation`，不复制公式。静态基础登记计数不变；守恒页另单列「当前实验台定量结果」的实时状态、结果守恒账与差异，不混入静态登记的通过/问题计数。当前状态为 `no-reaction`/`outside-model`/`invalid-input` 或计算中/失败时，实时审计不给数值或守恒账，避免把“没有账”冒充“通过”。
+- **存档与数据契约**：`storage.ts` 的命名存档 `Snapshot` 新增可选 `calculation`（保存时的阶段 2 结果以及模型、边界版本、数据版本）；自动草稿仍仅 `Experiment`。保存时的结果只用于列示保存状态/版本，恢复和刷新后一律由当前模型据恢复的试验记录重算，不当作结果依据，也不写回读数。旧存档可读；损坏或不匹配计算快照被拒绝/忽略；读取损坏存档不静默覆盖。详见 `CALCULATION_MODEL.md` §13。
+- **v0.8.0 验证**：`npm test` 62/62（含新增 `storage.test.mjs` 4 项）、`verify:data` 123/123、`verify:chemistry` 118/118、`verify:data-ui` **142 项通过**（桌面 1440×1000 + 移动 390×844；15 试剂/11 常数/12 来源/4 边界/守恒页实时账目/关闭后状态保持/无外部请求与 console 错误）、`verify:feasibility` 88/88、`verify:stage3` **381 项通过**（真实浏览器 Worker）、`build` 通过、`lint` 0 error / 103 warning、`format:check` 通过。证据：`docs/evidence/stage3-verification.json`、`stage3-verify-2026-12-19.log`、`stage3-*.png`；数据界面证据更新于 `docs/evidence/stage1-data-ui-verification.json`、`stage1-data-*.png` 等。阶段 0 试件与第三方资产未替换。
+- **仍未关闭**：§7/§8 的来源与许可缺口、两项估算规则、BaSO₄/Ka₂ 主值冲突、阶段 0 的浏览器预编译 WASM/`phreeqc.dat` 汇编权/教师复核与真实实验标定均仍在；本轮没有新增教师复核或实验标定。模型只覆盖 25 °C / 1 bar、平衡终态；实验台以 1.00 mL≈1.00 g 水折算水量，属于界面接入假设而非数据层测量，忽略溶质质量、密度与混合体积变化。未测 Firefox/Safari/真实移动设备，未做完整可访问性/性能审计。**阶段 4 未开始，等待本地验收。**

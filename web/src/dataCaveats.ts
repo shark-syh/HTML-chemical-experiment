@@ -19,7 +19,7 @@ export interface DataCaveat {
 export const caveatStateLabel: Record<CaveatState, string> = {
   handled: '本版已处理',
   disclosed: '已披露并保留证据',
-  open: '未关闭（阶段 2 前需关闭或显式接受）',
+  open: '未关闭（持续披露，等待复核或显式接受）',
   'not-done': '尚未开展'
 }
 
@@ -30,7 +30,7 @@ export const dataCaveats: readonly DataCaveat[] = [
     title: '官方源码重建与原生对照已通过；浏览器仍加载 npm 预编译件',
     state: 'open',
     detail:
-      '本版已用官方 v3.8.6 源码（commit 47ce8e0）经 Emscripten 7.0.5 重建 Node CLI WASM，三组基准与原生 3.8.6 全部通过容差，证据见 docs/evidence/native-cross-validation/ 与 docs/evidence/wasm-rebuild/。但重建件是 NODERAWFS CLI 模块，浏览器试件仍加载 npm phreeqc@0.1.0-alpha.1 预编译的 3.8.6-17100 包；尚未用官方源码产物替换浏览器包。替换需另做 IPhreeqc C API 浏览器模块适配，阶段 2 前仍需关闭或显式接受。'
+      '本版已用官方 v3.8.6 源码（commit 47ce8e0）经 Emscripten 7.0.5 重建 Node CLI WASM，三组基准与原生 3.8.6 全部通过容差，证据见 docs/evidence/native-cross-validation/ 与 docs/evidence/wasm-rebuild/。但重建件是 NODERAWFS CLI 模块，阶段 3 浏览器 Worker 仍加载 npm phreeqc@0.1.0-alpha.1 预编译的 3.8.6-17100 包；尚未用官方源码产物替换浏览器包。替换需另做 IPhreeqc C API 浏览器模块适配，该限制仍未关闭。'
   },
   {
     id: 'phreeqc-database-rights',
@@ -38,7 +38,7 @@ export const dataCaveats: readonly DataCaveat[] = [
     title: 'phreeqc.dat 的第三方汇编权利未逐项清权',
     state: 'open',
     detail:
-      '已保留 USGS 官方 v3.8.6 数据库原文、NOTICE 与哈希；数据库含 NIST、SCD、LLNL、Blount 等第三方文献汇编值，USGS 版权页本次抓取也受 bot 限制。未逐项取得上游授权、未做法律清权，不声称已完成；阶段 2 接入前仍需关闭或显式接受。'
+      '已保留 USGS 官方 v3.8.6 数据库原文、NOTICE 与哈希；数据库含 NIST、SCD、LLNL、Blount 等第三方文献汇编值，USGS 版权页本次抓取也受 bot 限制。未逐项取得上游授权、未做法律清权，不声称已完成；浏览器 Worker 使用同一数据库运行，该限制持续披露、仍未关闭。'
   },
   {
     id: 'teacher-review',
@@ -46,7 +46,7 @@ export const dataCaveats: readonly DataCaveat[] = [
     title: '未经教师或专业人员复核',
     state: 'open',
     detail:
-      '2026-12-18 的核对只覆盖来源可追溯、安全原始卡片直接核对、组成与记账的脚本校验；没有教师或专业人员复核教学适用性，也不是真实实验标定。阶段 2 前仍需外部复核或由项目负责人明确接受。'
+      '2026-12-18 的核对只覆盖来源可追溯、安全原始卡片直接核对、组成与记账的脚本校验；没有教师或专业人员复核教学适用性，也不是真实实验标定。阶段 3 的计算结果仍不声称经外部复核，该限制仍未关闭。'
   },
   {
     id: 'openstax-license',
@@ -107,18 +107,18 @@ export const dataCaveats: readonly DataCaveat[] = [
   {
     id: 'data-ui',
     area: '产品 · 数据接入',
-    title: '主实验台已接入只读的试剂安全、来源与守恒审计面板',
+    title: '主实验台已接入只读的试剂安全、来源与当前结果守恒审计面板',
     state: 'handled',
     detail:
-      '本版新增「数据与来源」面板，可从顶部导航或观察区「查看数据与依据」打开：13 种试剂的摩尔质量、条件、安全提示、引用与核对范围，11 个常数及备选冲突，11 个来源与许可，以及基于通用 auditConservation 的 13 行元素/电荷记账审计。面板不改变反应规则，也不输出定量结果。'
+      '「数据与来源」面板可从顶部导航或观察区「查看数据与来源」打开：15 种试剂的摩尔质量、条件、安全提示、引用与核对范围，11 个常数及备选冲突，12 个来源与许可，以及 15 行试剂元素/电荷记账审计；「守恒审计」页还显示当前实验台定量结果的状态、模型边界与元素/电荷账目。面板不改变反应规则，也不读取动画代替计算。'
   },
   {
     id: 'quantitative',
     area: '产品 · 定量结果',
-    title: '主实验台尚未接入阶段 2 定量计算',
-    state: 'open',
+    title: '阶段 3 已将定量计算接入实验台，仍只覆盖登记的 V1 平衡模型边界',
+    state: 'handled',
     detail:
-      '阶段 2 的 PHREEQC 引擎接入、单位换算、反应规则、结果状态与误差显示尚未实现。本版只接入只读数据、安全/来源与记账审计；主实验台观察区的 pH、物种浓度、沉淀量与气体量仍显示“—”，不产生任何定量预测。'
+      '实验台通过浏览器模块 Worker 调用 PHREEQC 3 与已审核的反应规则，计算由纯函数从当前加液、目标温度与压力生成；结果显示已核验、估算、未登记反应、超出模型范围或计算失败，并附假设、限制、可信度、来源与守恒审计。只支持 25 °C、1 bar 与登记范围；非 25 °C 不加热求解，未登记组合不猜测，失败时不显示旧读数。物质的量浓度不是当前模型输出量，选择该指标时说明没有对应读数，不显示 0。核验不等于真实实验测量。'
   },
   {
     id: 'temperature-range',
@@ -126,7 +126,7 @@ export const dataCaveats: readonly DataCaveat[] = [
     title: '未登记温度依赖与其他浓度/压力区间',
     state: 'disclosed',
     detail:
-      '试剂与常数只登记 25 °C（298.15 K）、1 bar 参考点；浓度只登记 0.001–1 mol/L。没有 ΔH°、Van’t Hoff、活度系数、高压或非水体系数据；加热工具不产生定量结果，不把 25 °C 的常数外推到其他条件。'
+      '试剂与常数只登记 25 °C（298.15 K）、1 bar 参考点；浓度只登记 0.001–1 mol/L。没有 ΔH°、Van’t Hoff、活度系数、高压或非水体系数据；加热工具只记录目标温度，实验台在目标温度不是 25 °C 时标为超出模型范围且不输出数值，不把 25 °C 的常数外推到其他条件，也不给速率。'
   },
   {
     id: 'real-lab',
@@ -139,10 +139,10 @@ export const dataCaveats: readonly DataCaveat[] = [
   {
     id: 'browser-e2e',
     area: '验证 · 浏览器',
-    title: '主实验台数据面板与阶段 0 已重跑浏览器自动化（限 Chromium）',
+    title: '主实验台数据面板、阶段 3 定量流程与阶段 0 已重跑浏览器自动化（限 Chromium）',
     state: 'handled',
     detail:
-      '本版新增 verify:data-ui 界面 E2E：覆盖顶部导航/观察区两个入口、13 种试剂详情、11 个常数与冲突、13 行审计、11 个来源、16 条未决、关闭后的状态保持、无外部请求与移动端 390 px 布局；并重跑 verify:feasibility 的 88 项。仅实测本机 Chromium 159 无头浏览器，未覆盖 Firefox/Safari、真实触摸设备、读屏器与真实实验。'
+      'verify:data-ui 界面 E2E 覆盖顶部导航/观察区两个入口、15 种试剂详情、11 个常数与冲突、15 行审计、12 个来源、16 条未决、当前结果守恒账目、关闭后的状态保持、无外部请求与移动端 390 px 布局。阶段 3 新增 verify:stage3 浏览器 E2E：真实 WASM 下的已核验、估算、未登记反应、超出模型范围、输入失败、不显示旧读数、保存恢复与移动端布局；并重跑 verify:feasibility 的 88 项。仅实测本机 Chromium 159 无头浏览器，未覆盖 Firefox/Safari、真实触摸设备、读屏器与真实实验。'
   },
   {
     id: 'format-scope',

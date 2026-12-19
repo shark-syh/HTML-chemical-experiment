@@ -855,11 +855,13 @@ check(
   liveGuideReagents.join(', ')
 )
 const catalogAligned =
-  JSON.stringify(catalogReagents.map(item => [item.id, item.name])) ===
-  JSON.stringify(registry.reagents.map(item => [item.id, item.name]))
+  JSON.stringify(catalogReagents.slice(0, registry.reagents.length).map(item => [item.id, item.name])) ===
+    JSON.stringify(registry.reagents.map(item => [item.id, item.name])) &&
+  JSON.stringify(catalogReagents.slice(registry.reagents.length).map(item => item.id)) ===
+    JSON.stringify(['nh4cl', 'bacl2'])
 check(
   'reagent-catalog-aligned',
-  '13 个试剂记录的 id、名称与顺序与现有试剂库 web/src/catalog.ts 一一对应',
+  '基础 13 个试剂的 id、名称与顺序仍与 web/src/catalog.ts 前缀一致；阶段 3 只追加 nh4cl、bacl2',
   catalogAligned,
   `${registry.reagents.length} 个试剂；catalog ${catalogReagents.length} 个`
 )

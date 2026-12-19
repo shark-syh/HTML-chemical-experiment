@@ -1,7 +1,7 @@
 {
   "schema": "stage1-data-ui-verification@1",
-  "verifiedAt": "2026-12-18T05:39:00.602Z",
-  "startedAt": "2026-12-18T05:38:33.645Z",
+  "verifiedAt": "2026-12-19T07:09:00.193Z",
+  "startedAt": "2026-12-19T07:08:47.765Z",
   "environment": {
     "browserVersion": "159.0.8154.58",
     "browserExecutable": "chrome.exe",
@@ -15,10 +15,10 @@
     "evidenceDir": "docs/evidence"
   },
   "counts": {
-    "reagentDetails": 13,
+    "reagentDetails": 15,
     "constantCards": 11,
-    "auditRows": 13,
-    "sourceCards": 11,
+    "auditRows": 15,
+    "sourceCards": 12,
     "caveats": 16
   },
   "desktop": {
@@ -32,16 +32,16 @@
       ],
       "navDataVisible": true,
       "entryVisible": true,
-      "shelfCount": 13
+      "shelfCount": 15
     },
     "openedFromLab": {
       "dialogOpen": 1,
       "dataCenterVisible": true,
       "activeTab": "reagents",
       "detailId": "cuso4",
-      "statReagents": "13",
+      "statReagents": "15",
       "statConstants": "11",
-      "statSources": "11",
+      "statSources": "12",
       "statIssues": "0",
       "readingValues": [
         "累计加入100 mL",
@@ -66,7 +66,9 @@
       "hac",
       "nahco3",
       "kcl",
-      "agno3"
+      "agno3",
+      "nh4cl",
+      "bacl2"
     ],
     "reagentDetails": [
       {
@@ -224,6 +226,30 @@
         "auditPass": "true",
         "auditText": "记账审计：1 mol AgNO₃ → 分析组分元素与电荷守恒通过AgNO₃ → Ag⁺ + NO₃⁻N 1→1 · O 3→3 · Ag 1→1 · 电荷 0→0只核对元素与电荷账目（绝对容差 1e-9 mol 当量），不判断反应能否发生、平衡位置或教学适用性。",
         "footnote": "摩尔质量169.874 g·mol⁻¹默认浓度0.1 mol/L登记浓度范围0.001 mol/L–1 mol/L适用温度25 °C（298.15 K）适用压力1 bar分析组分（记账）Ag⁺ + NO₃⁻"
+      },
+      {
+        "id": "nh4cl",
+        "name": "氯化铵 NH₄Cl",
+        "summary": "氯化铵（NH₄Cl）为白色结晶或粉末。PubChem GHS 汇总列有吞咽有害（H302，类别 4）与严重眼刺激（H319，类别 2A）警示；粉尘可刺激眼、皮肤和呼吸道。与强碱共热会放出刺激性氨气，须在通风处操作。以上描述的是纯物质/粉尘的危害要点，不等于 0.001–1 mol/L 水溶液具有同等分类，也不保证安全。",
+        "safetyTag": "教学改写，非原始卡片逐字转录",
+        "safetyText": "虚拟实验安全提示教学改写，非原始卡片逐字转录氯化铵（NH₄Cl）为白色结晶或粉末。PubChem GHS 汇总列有吞咽有害（H302，类别 4）与严重眼刺激（H319，类别 2A）警示；粉尘可刺激眼、皮肤和呼吸道。与强碱共热会放出刺激性氨气，须在通风处操作。以上描述的是纯物质/粉尘的危害要点，不等于 0.001–1 mol/L 水溶液具有同等分类，也不保证安全。避免粉尘入眼、吸入或误食；称量时戴护目镜，操作后洗手。与 NaOH、KOH 等强碱混合或共热会放出刺激性氨气，应在通风处少量操作并避免吸入。含铵废液按实验室要求收集，不直排下水；不把实验室试剂当作食品或药品。直接核对 · 2026-12-18直接核对 PubChem CID 25517 的 GHS 分类汇总（H302 吞咽有害、H319 严重眼刺激）；未直接打开 ICSC、NIOSH Pocket Guide 或 ECHA 专页复核，未查阅原始注册卷宗。仅用于屏幕中的虚拟实验与数据核对，不替代真实 SDS、现场风险评估或教师指导；不得据此在现实中混合、加热或接触试剂。PubChem Compound DatabaseCID 25517 — ammonium chloride；GHS 分类汇总（H302/H319 警示）安全信息依据",
+        "safetyCitationCount": 1,
+        "safetyReview": "直接核对 · 2026-12-18直接核对 PubChem CID 25517 的 GHS 分类汇总（H302 吞咽有害、H319 严重眼刺激）；未直接打开 ICSC、NIOSH Pocket Guide 或 ECHA 专页复核，未查阅原始注册卷宗。",
+        "auditPass": "true",
+        "auditText": "记账审计：1 mol NH₄Cl → 分析组分元素与电荷守恒通过NH₄Cl → NH₄⁺ + Cl⁻H 4→4 · N 1→1 · Cl 1→1 · 电荷 0→0只核对元素与电荷账目（绝对容差 1e-9 mol 当量），不判断反应能否发生、平衡位置或教学适用性。",
+        "footnote": "摩尔质量53.489 g·mol⁻¹默认浓度0.1 mol/L登记浓度范围0.001 mol/L–1 mol/L适用温度25 °C（298.15 K）适用压力1 bar分析组分（记账）NH₄⁺ + Cl⁻"
+      },
+      {
+        "id": "bacl2",
+        "name": "氯化钡 BaCl₂",
+        "summary": "氯化钡（BaCl₂）为白色结晶或粉末，可溶性钡盐。PubChem GHS 汇总列有吞咽有毒（H301，类别 3）、吸入有害（H332，类别 4）、严重眼刺激（H319）与皮肤刺激（H315）警示；钡离子对肌肉、心脏和神经系统有毒性，误服或吸入粉尘可造成严重后果。以上描述的是纯物质/粉尘的危害要点，不等于 0.003–0.1 mol/L 水溶液具有同等分类，也不保证安全。",
+        "safetyTag": "教学改写，非原始卡片逐字转录",
+        "safetyText": "虚拟实验安全提示教学改写，非原始卡片逐字转录氯化钡（BaCl₂）为白色结晶或粉末，可溶性钡盐。PubChem GHS 汇总列有吞咽有毒（H301，类别 3）、吸入有害（H332，类别 4）、严重眼刺激（H319）与皮肤刺激（H315）警示；钡离子对肌肉、心脏和神经系统有毒性，误服或吸入粉尘可造成严重后果。以上描述的是纯物质/粉尘的危害要点，不等于 0.003–0.1 mol/L 水溶液具有同等分类，也不保证安全。避免粉尘吸入、误食或接触皮肤和眼睛；称量与转移时戴护目镜和手套，操作后洗手。含钡溶液与沉淀（包括 BaSO₄）一律按实验室危险废物收集，严禁倒入下水道；不得把实验室试剂当作食品或药品。与硫酸或可溶性硫酸盐混合会生成 BaSO₄ 白色沉淀；本实验量下仅作现象观察，不用于真实解毒或医疗处置。直接核对 · 2026-12-18仅核对 PubChem CID 25204 的 GHS 分类汇总（ECHA C&L 通报等，所列为最高警示项）；未逐项核对 SDS 原文、浓度依赖分类或其他毒理数据。仅用于屏幕中的虚拟实验与数据核对，不替代真实 SDS、现场风险评估或教师指导；不得据此在现实中混合、加热或接触试剂。PubChem Compound DatabaseCID 25204 — barium chloride；GHS 分类汇总（H301/H332/H319 等警示）安全信息依据",
+        "safetyCitationCount": 1,
+        "safetyReview": "直接核对 · 2026-12-18仅核对 PubChem CID 25204 的 GHS 分类汇总（ECHA C&L 通报等，所列为最高警示项）；未逐项核对 SDS 原文、浓度依赖分类或其他毒理数据。",
+        "auditPass": "true",
+        "auditText": "记账审计：1 mol BaCl₂ → 分析组分元素与电荷守恒通过BaCl₂ → Ba²⁺ + 2 Cl⁻Cl 2→2 · Ba 1→1 · 电荷 0→0只核对元素与电荷账目（绝对容差 1e-9 mol 当量），不判断反应能否发生、平衡位置或教学适用性。",
+        "footnote": "摩尔质量208.23 g·mol⁻¹默认浓度0.05 mol/L登记浓度范围0.003 mol/L–0.1 mol/L适用温度25 °C（298.15 K）适用压力1 bar分析组分（记账）Ba²⁺ + 2 Cl⁻"
       }
     ],
     "constants": [
@@ -328,9 +354,9 @@
     "audit": {
       "registry": "注册表结构校验0validateRegistry 未报告问题",
       "species": "物种化学式 ↔ 登记组成24 / 24逐元素核对（离子电荷是独立声明字段）",
-      "reagents": "试剂 → 分析组分（元素 + 电荷）13 / 13全部 13 种界面试剂的水溶液/纯溶剂记账",
+      "reagents": "试剂 → 分析组分（元素 + 电荷）15 / 15全部 15 种界面试剂的水溶液/纯溶剂记账",
       "results": "0",
-      "resultsNote": "主实验台尚未接入阶段 2 计算，暂无结果可审计",
+      "resultsNote": "登记反应结果 0 条 + 当前实验台定量结果 0 条",
       "rows": [
         {
           "reagentId": "hcl",
@@ -396,9 +422,19 @@
           "reagentId": "agno3",
           "pass": "true",
           "text": "硝酸银 AgNO₃Ag⁺ + NO₃⁻N 1→1 · O 3→3 · Ag 1→1 · 电荷 0→0通过"
+        },
+        {
+          "reagentId": "nh4cl",
+          "pass": "true",
+          "text": "氯化铵 NH₄ClNH₄⁺ + Cl⁻H 4→4 · N 1→1 · Cl 1→1 · 电荷 0→0通过"
+        },
+        {
+          "reagentId": "bacl2",
+          "pass": "true",
+          "text": "氯化钡 BaCl₂Ba²⁺ + 2 Cl⁻Cl 2→2 · Ba 1→1 · 电荷 0→0通过"
         }
       ],
-      "bodyText": "通用守恒审计账目先对上，再谈化学结论。只审计登记数据，不是平衡预测本页调用数据层同一个 auditConservation 审计器：逐元素核对“变化前 → 变化后”的物质的量（绝对容差 1e-9 mol），并核对电荷 Σ n·z。下表的“通过”只说明登记账目守恒，不说明反应在给定条件下会发生或产物正确。注册表结构校验0validateRegistry 未报告问题物种化学式 ↔ 登记组成24 / 24逐元素核对（离子电荷是独立声明字段）试剂 → 分析组分（元素 + 电荷）13 / 13全部 13 种界面试剂的水溶液/纯溶剂记账反应 / 定量结果审计0主实验台尚未接入阶段 2 计算，暂无结果可审计试剂1 mol 化学式 → 分析组分元素与电荷账目（mol / mol 电荷）判定盐酸 HClH⁺ + Cl⁻H 1→1 · Cl 1→1 · 电荷 0→0通过氢氧化钠 NaOHNa⁺ + OH⁻H 1→1 · O 1→1 · Na 1→1 · 电荷 0→0通过硫酸 H₂SO₄2 H⁺ + SO₄²⁻H 2→2 · O 4→4 · S 1→1 · 电荷 0→0通过硫酸铜 CuSO₄Cu²⁺ + SO₄²⁻O 4→4 · Cu 1→1 · S 1→1 · 电荷 0→0通过氯化钠 NaClNa⁺ + Cl⁻Na 1→1 · Cl 1→1 · 电荷 0→0通过碳酸钠 Na₂CO₃2 Na⁺ + CO₃²⁻C 1→1 · O 3→3 · Na 2→2 · 电荷 0→0通过蒸馏水 H₂OH₂OH 2→2 · O 1→1 · 电荷 0→0通过氢氧化钾 KOHK⁺ + OH⁻H 1→1 · O 1→1 · K 1→1 · 电荷 0→0通过氯化钙 CaCl₂Ca²⁺ + 2 Cl⁻Cl 2→2 · Ca 1→1 · 电荷 0→0通过乙酸 CH₃COOHCH₃COOHH 4→4 · C 2→2 · O 2→2 · 电荷 0→0通过碳酸氢钠 NaHCO₃Na⁺ + HCO₃⁻H 1→1 · C 1→1 · O 3→3 · Na 1→1 · 电荷 0→0通过氯化钾 KClK⁺ + Cl⁻Cl 1→1 · K 1→1 · 电荷 0→0通过硝酸银 AgNO₃Ag⁺ + NO₃⁻N 1→1 · O 3→3 · Ag 1→1 · 电荷 0→0通过查看 24 个物种化学式核对结果水 H2O(l)氢离子 H+(aq)氢氧根离子 OH-(aq)钠离子 Na+(aq)氯离子 Cl-(aq)钾离子 K+(aq)钙离子 Ca2+(aq)铜(II)离子 Cu2+(aq)银离子 Ag+(aq)钡离子 Ba2+(aq)铵根离子 NH4+(aq)氨（溶解态） NH3(aq)硝酸根离子 NO3-(aq)硫酸根离子 SO4-2(aq)乙酸（溶解态） CH3COOH(aq)乙酸根离子 CH3COO-(aq)碳酸（溶解态） H2CO3(aq)碳酸氢根离子 HCO3-(aq)碳酸根离子 CO3-2(aq)二氧化碳（气态） CO2(g)硫酸钡 BaSO4(s)氯化银 AgCl(s)碳酸钙 CaCO3(s)氢氧化铜 Cu(OH)2(s)这些通过没有证明什么不证明反应在给定温度、浓度、压力下会发生，也不证明平衡常数或产物选型正确。不证明结果已被教师或化学专业人员复核，也不替代真实实验标定。不证明阶段 0 的 PHREEQC 试件已经接入主实验台：本页没有任何 pH、沉淀量或气体量预测。阶段 2 要接入的审计待阶段 2 实现后，每个定量计算结果在展示前都必须通过同一审计器：输入物种与输出物种逐元素、逐电荷对账，并把结果标为 verified / estimated / outside-model / invalid-input；目前这一步显示为“0 条”。查看阶段 0 的 PHREEQC 基准与错误探针模型边界：阶段 1：项目骨架与化学数据层（v0.5.0）。本版已将试剂、安全、来源与记账审计接入只读数据面板；主实验台仍只提供定性现象，定量引擎尚未接入。模型与数据边界以 docs/DATA_MODEL.md 与开发状态.md 为准。"
+      "bodyText": "通用守恒审计账目先对上，再谈化学结论。登记账目 + 当前实验台结果，不是实验测量登记账目调用数据层 auditConservation 审计器（绝对容差 1e-9 mol）；当前实验台结果的账目来自定量内核返回的守恒审计（绝对容差 1e-7 mol）。两者都逐元素核对“变化前 → 变化后”的物质的量并核对净电荷 Σ n·z。“通过”只说明对应账目守恒，不说明反应在给定条件下会发生、产物正确或已被实验测量验证。注册表结构校验0validateRegistry 未报告问题物种化学式 ↔ 登记组成24 / 24逐元素核对（离子电荷是独立声明字段）试剂 → 分析组分（元素 + 电荷）15 / 15全部 15 种界面试剂的水溶液/纯溶剂记账反应 / 定量结果审计0登记反应结果 0 条 + 当前实验台定量结果 0 条当前实验台结果的守恒审计当前草稿没有可展示的定量结果；本页不显示旧读数、估算值或空白占位。试剂1 mol 化学式 → 分析组分元素与电荷账目（mol / mol 电荷）判定盐酸 HClH⁺ + Cl⁻H 1→1 · Cl 1→1 · 电荷 0→0通过氢氧化钠 NaOHNa⁺ + OH⁻H 1→1 · O 1→1 · Na 1→1 · 电荷 0→0通过硫酸 H₂SO₄2 H⁺ + SO₄²⁻H 2→2 · O 4→4 · S 1→1 · 电荷 0→0通过硫酸铜 CuSO₄Cu²⁺ + SO₄²⁻O 4→4 · Cu 1→1 · S 1→1 · 电荷 0→0通过氯化钠 NaClNa⁺ + Cl⁻Na 1→1 · Cl 1→1 · 电荷 0→0通过碳酸钠 Na₂CO₃2 Na⁺ + CO₃²⁻C 1→1 · O 3→3 · Na 2→2 · 电荷 0→0通过蒸馏水 H₂OH₂OH 2→2 · O 1→1 · 电荷 0→0通过氢氧化钾 KOHK⁺ + OH⁻H 1→1 · O 1→1 · K 1→1 · 电荷 0→0通过氯化钙 CaCl₂Ca²⁺ + 2 Cl⁻Cl 2→2 · Ca 1→1 · 电荷 0→0通过乙酸 CH₃COOHCH₃COOHH 4→4 · C 2→2 · O 2→2 · 电荷 0→0通过碳酸氢钠 NaHCO₃Na⁺ + HCO₃⁻H 1→1 · C 1→1 · O 3→3 · Na 1→1 · 电荷 0→0通过氯化钾 KClK⁺ + Cl⁻Cl 1→1 · K 1→1 · 电荷 0→0通过硝酸银 AgNO₃Ag⁺ + NO₃⁻N 1→1 · O 3→3 · Ag 1→1 · 电荷 0→0通过氯化铵 NH₄ClNH₄⁺ + Cl⁻H 4→4 · N 1→1 · Cl 1→1 · 电荷 0→0通过氯化钡 BaCl₂Ba²⁺ + 2 Cl⁻Cl 2→2 · Ba 1→1 · 电荷 0→0通过查看 24 个物种化学式核对结果水 H2O(l)氢离子 H+(aq)氢氧根离子 OH-(aq)钠离子 Na+(aq)氯离子 Cl-(aq)钾离子 K+(aq)钙离子 Ca2+(aq)铜(II)离子 Cu2+(aq)银离子 Ag+(aq)钡离子 Ba2+(aq)铵根离子 NH4+(aq)氨（溶解态） NH3(aq)硝酸根离子 NO3-(aq)硫酸根离子 SO4-2(aq)乙酸（溶解态） CH3COOH(aq)乙酸根离子 CH3COO-(aq)碳酸（溶解态） H2CO3(aq)碳酸氢根离子 HCO3-(aq)碳酸根离子 CO3-2(aq)二氧化碳（气态） CO2(g)硫酸钡 BaSO4(s)氯化银 AgCl(s)碳酸钙 CaCO3(s)氢氧化铜 Cu(OH)2(s)这些通过没有证明什么不证明反应在给定温度、浓度、压力下会发生，也不证明平衡常数或产物选型正确。不证明结果已被教师或化学专业人员复核，也不替代真实实验标定。不证明界面动画可用于定量推断：实验台的数值只来自当前状态经过守恒审计的 calculate() 返回值。阶段 3 接入实验台的守恒审计每个定量计算结果在展示前都必须通过同一守恒口径的审计：输入物种与输出物种逐元素、逐电荷对账，并把结果标为 verified / estimated / outside-model / invalid-input。审计未通过、内核失败或输入异常时，实验台只显示失败状态，不显示部分数值或旧读数。查看阶段 0 的 PHREEQC 基准与错误探针模型边界：阶段 1：项目骨架与化学数据层（v0.5.0）。阶段 3 已将阶段 2 的 PHREEQC 计算通过浏览器 Worker 接入实验台，并在结果面板与数据中心的「守恒审计」页展示当前状态。守恒通过不等于实验测量；模型与数据边界以 docs/CALCULATION_MODEL.md 与开发状态.md 为准。"
     },
     "sources": [
       {
@@ -481,25 +517,33 @@
         "links": [
           "https://jsj.moe.gov.cn/n2/1/1/1507.shtml"
         ]
+      },
+      {
+        "id": "usgs-phreeqc-3",
+        "text": "数据库公有领域PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建U.S. Geological Survey (USGS)；JS/WASM 封装：npm phreeqc（Haohan Yang） · IPhreeqc 3.8.6-17100；phreeqc.dat（v3.8.6 标签；53,211 字节，SHA-256 59373961…CCD10）；npm phreeqc@0.1.0-alpha.1许可：USGS 公有领域（附 NOTICE.txt 使用条件）；npm 封装 MIT（Copyright (c) 2025 Haohan Yang）MIT（仅 npm 包的 JS/WASM 封装）；phreeqc.dat 为 USGS 公有领域作品阶段 2「反应规则与可复现计算」的平衡内核来源：phreeqc.dat 定义溶液物种、活度系数（Davies）与固相/气相平衡；运行后自报 3.8.6-17100。数据库不含 Ag⁺/AgCl(s)、Cu(OH)₂(s) 与乙酸盐物种，故这些已有定性观察的反应不进入本层定量规则；其 Calcite 的平衡常数与 OpenStax 登记值不一致，相关规则只标 estimated。数据库/内核只支撑规则表列出的有限反应族与条件，不是通用预测器。许可判断、署名与来源链接USGS 作品为美国公有领域并附 NOTICE.txt 使用条件（再分发须随附通知、修改须显著标注且不得暗示 USGS 背书、无担保）；npm 封装的 MIT 只覆盖封装作者代码，不替数据库或 USGS 代码重新授权。phreeqc.dat 是第三方汇编，USGS NOTICE 提醒报告内第三方版权材料须另行取得许可；本项目未逐项清权，故只把数据库当作阶段 2 平衡内核的运行数据，不当作“已核验热力学数据”。许可判断以随包原文与 docs/PHREEQC_FEASIBILITY.md 记录为准（USGS 软件页在本环境直连 405，版本与许可经 GitHub 官方仓库 / 随包文件交叉核对）。署名 / 版权声明：USGS PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat；npm phreeqc@0.1.0-alpha.1（MIT，Copyright (c) 2025 Haohan Yang）。NOTICE.txt、LICENSE.npm-phreeqc.txt 与 LICENSE.note 随 web/public/third_party/phreeqc/ 分发。打开来源查看许可文本访问日期：2026-12-18登记日期：2026-12-17",
+        "links": [
+          "https://www.usgs.gov/software/phreeqc-version-3",
+          "https://www.npmjs.com/package/phreeqc"
+        ]
       }
     ],
-    "sourceCount": 11,
+    "sourceCount": 12,
     "limits": {
       "caveats": [
         {
           "id": "wasm-provenance",
           "state": "open",
-          "text": "高优先 · 内核来源未关闭（阶段 2 前需关闭或显式接受）官方源码重建与原生对照已通过；浏览器仍加载 npm 预编译件本版已用官方 v3.8.6 源码（commit 47ce8e0）经 Emscripten 7.0.5 重建 Node CLI WASM，三组基准与原生 3.8.6 全部通过容差，证据见 docs/evidence/native-cross-validation/ 与 docs/evidence/wasm-rebuild/。但重建件是 NODERAWFS CLI 模块，浏览器试件仍加载 npm phreeqc@0.1.0-alpha.1 预编译的 3.8.6-17100 包；尚未用官方源码产物替换浏览器包。替换需另做 IPhreeqc C API 浏览器模块适配，阶段 2 前仍需关闭或显式接受。"
+          "text": "高优先 · 内核来源未关闭（持续披露，等待复核或显式接受）官方源码重建与原生对照已通过；浏览器仍加载 npm 预编译件本版已用官方 v3.8.6 源码（commit 47ce8e0）经 Emscripten 7.0.5 重建 Node CLI WASM，三组基准与原生 3.8.6 全部通过容差，证据见 docs/evidence/native-cross-validation/ 与 docs/evidence/wasm-rebuild/。但重建件是 NODERAWFS CLI 模块，阶段 3 浏览器 Worker 仍加载 npm phreeqc@0.1.0-alpha.1 预编译的 3.8.6-17100 包；尚未用官方源码产物替换浏览器包。替换需另做 IPhreeqc C API 浏览器模块适配，该限制仍未关闭。"
         },
         {
           "id": "phreeqc-database-rights",
           "state": "open",
-          "text": "高优先 · 数据权利未关闭（阶段 2 前需关闭或显式接受）phreeqc.dat 的第三方汇编权利未逐项清权已保留 USGS 官方 v3.8.6 数据库原文、NOTICE 与哈希；数据库含 NIST、SCD、LLNL、Blount 等第三方文献汇编值，USGS 版权页本次抓取也受 bot 限制。未逐项取得上游授权、未做法律清权，不声称已完成；阶段 2 接入前仍需关闭或显式接受。"
+          "text": "高优先 · 数据权利未关闭（持续披露，等待复核或显式接受）phreeqc.dat 的第三方汇编权利未逐项清权已保留 USGS 官方 v3.8.6 数据库原文、NOTICE 与哈希；数据库含 NIST、SCD、LLNL、Blount 等第三方文献汇编值，USGS 版权页本次抓取也受 bot 限制。未逐项取得上游授权、未做法律清权，不声称已完成；浏览器 Worker 使用同一数据库运行，该限制持续披露、仍未关闭。"
         },
         {
           "id": "teacher-review",
           "state": "open",
-          "text": "高优先 · 外部复核未关闭（阶段 2 前需关闭或显式接受）未经教师或专业人员复核2026-12-18 的核对只覆盖来源可追溯、安全原始卡片直接核对、组成与记账的脚本校验；没有教师或专业人员复核教学适用性，也不是真实实验标定。阶段 2 前仍需外部复核或由项目负责人明确接受。"
+          "text": "高优先 · 外部复核未关闭（持续披露，等待复核或显式接受）未经教师或专业人员复核2026-12-18 的核对只覆盖来源可追溯、安全原始卡片直接核对、组成与记账的脚本校验；没有教师或专业人员复核教学适用性，也不是真实实验标定。阶段 3 的计算结果仍不声称经外部复核，该限制仍未关闭。"
         },
         {
           "id": "openstax-license",
@@ -509,7 +553,7 @@
         {
           "id": "iupac-baso4",
           "state": "open",
-          "text": "来源 · 一手核验未关闭（阶段 2 前需关闭或显式接受）IUPAC DIDAC E16 的 BaSO₄ 一手原文仍待复核iupac.org、旧站、List、Gold Book、rsync 与南京大学镜像均返回 403/483/超时；只取得搜索索引片段（1.1×10⁻¹⁰，原文只说 room temperature），未能核对作者、年份与 25 °C 条件。当前 Ksp(BaSO₄) = 1.1×10⁻¹⁰ 与 USGS wateq4f 换算值 1.07×10⁻¹⁰ 一致，但不把 E16 称为已一手复核；仍保留 2.3×10⁻⁸ 备选。"
+          "text": "来源 · 一手核验未关闭（持续披露，等待复核或显式接受）IUPAC DIDAC E16 的 BaSO₄ 一手原文仍待复核iupac.org、旧站、List、Gold Book、rsync 与南京大学镜像均返回 403/483/超时；只取得搜索索引片段（1.1×10⁻¹⁰，原文只说 room temperature），未能核对作者、年份与 25 °C 条件。当前 Ksp(BaSO₄) = 1.1×10⁻¹⁰ 与 USGS wateq4f 换算值 1.07×10⁻¹⁰ 一致，但不把 E16 称为已一手复核；仍保留 2.3×10⁻⁸ 备选。"
         },
         {
           "id": "icsc-niosh",
@@ -519,12 +563,12 @@
         {
           "id": "echa-notifications",
           "state": "open",
-          "text": "来源 · 安全信息未关闭（阶段 2 前需关闭或显式接受）ECHA 原始通知与卷宗尚未开启13 条登记试剂已直接核对 ECHA C&L Inventory 的分类聚合页，但未打开原始 CLP 通知、卷宗或评估报告。ECHA 来源保守按 citation-only 仅引用事实；界面与文档不声称已完成原始通知审核。"
+          "text": "来源 · 安全信息未关闭（持续披露，等待复核或显式接受）ECHA 原始通知与卷宗尚未开启13 条登记试剂已直接核对 ECHA C&L Inventory 的分类聚合页，但未打开原始 CLP 通知、卷宗或评估报告。ECHA 来源保守按 citation-only 仅引用事实；界面与文档不声称已完成原始通知审核。"
         },
         {
           "id": "textbook-pages",
           "state": "open",
-          "text": "来源 · 教材实验未关闭（阶段 2 前需关闭或显式接受）教材实验页码与精确用量未公开逐项核实课标只引用官方课程文件中的实验名称与要求；教材版本、页码、精确用量与部分操作细节未从公开权威来源逐项核实，未把这些细节写成已验证数据。"
+          "text": "来源 · 教材实验未关闭（持续披露，等待复核或显式接受）教材实验页码与精确用量未公开逐项核实课标只引用官方课程文件中的实验名称与要求；教材版本、页码、精确用量与部分操作细节未从公开权威来源逐项核实，未把这些细节写成已验证数据。"
         },
         {
           "id": "baso4-conflict",
@@ -539,17 +583,17 @@
         {
           "id": "data-ui",
           "state": "handled",
-          "text": "产品 · 数据接入本版已处理主实验台已接入只读的试剂安全、来源与守恒审计面板本版新增「数据与来源」面板，可从顶部导航或观察区「查看数据与依据」打开：13 种试剂的摩尔质量、条件、安全提示、引用与核对范围，11 个常数及备选冲突，11 个来源与许可，以及基于通用 auditConservation 的 13 行元素/电荷记账审计。面板不改变反应规则，也不输出定量结果。"
+          "text": "产品 · 数据接入本版已处理主实验台已接入只读的试剂安全、来源与当前结果守恒审计面板「数据与来源」面板可从顶部导航或观察区「查看数据与来源」打开：15 种试剂的摩尔质量、条件、安全提示、引用与核对范围，11 个常数及备选冲突，12 个来源与许可，以及 15 行试剂元素/电荷记账审计；「守恒审计」页还显示当前实验台定量结果的状态、模型边界与元素/电荷账目。面板不改变反应规则，也不读取动画代替计算。"
         },
         {
           "id": "quantitative",
-          "state": "open",
-          "text": "产品 · 定量结果未关闭（阶段 2 前需关闭或显式接受）主实验台尚未接入阶段 2 定量计算阶段 2 的 PHREEQC 引擎接入、单位换算、反应规则、结果状态与误差显示尚未实现。本版只接入只读数据、安全/来源与记账审计；主实验台观察区的 pH、物种浓度、沉淀量与气体量仍显示“—”，不产生任何定量预测。"
+          "state": "handled",
+          "text": "产品 · 定量结果本版已处理阶段 3 已将定量计算接入实验台，仍只覆盖登记的 V1 平衡模型边界实验台通过浏览器模块 Worker 调用 PHREEQC 3 与已审核的反应规则，计算由纯函数从当前加液、目标温度与压力生成；结果显示已核验、估算、未登记反应、超出模型范围或计算失败，并附假设、限制、可信度、来源与守恒审计。只支持 25 °C、1 bar 与登记范围；非 25 °C 不加热求解，未登记组合不猜测，失败时不显示旧读数。物质的量浓度不是当前模型输出量，选择该指标时说明没有对应读数，不显示 0。核验不等于真实实验测量。"
         },
         {
           "id": "temperature-range",
           "state": "disclosed",
-          "text": "数据 · 条件范围已披露并保留证据未登记温度依赖与其他浓度/压力区间试剂与常数只登记 25 °C（298.15 K）、1 bar 参考点；浓度只登记 0.001–1 mol/L。没有 ΔH°、Van’t Hoff、活度系数、高压或非水体系数据；加热工具不产生定量结果，不把 25 °C 的常数外推到其他条件。"
+          "text": "数据 · 条件范围已披露并保留证据未登记温度依赖与其他浓度/压力区间试剂与常数只登记 25 °C（298.15 K）、1 bar 参考点；浓度只登记 0.001–1 mol/L。没有 ΔH°、Van’t Hoff、活度系数、高压或非水体系数据；加热工具只记录目标温度，实验台在目标温度不是 25 °C 时标为超出模型范围且不输出数值，不把 25 °C 的常数外推到其他条件，也不给速率。"
         },
         {
           "id": "real-lab",
@@ -559,7 +603,7 @@
         {
           "id": "browser-e2e",
           "state": "handled",
-          "text": "验证 · 浏览器本版已处理主实验台数据面板与阶段 0 已重跑浏览器自动化（限 Chromium）本版新增 verify:data-ui 界面 E2E：覆盖顶部导航/观察区两个入口、13 种试剂详情、11 个常数与冲突、13 行审计、11 个来源、16 条未决、关闭后的状态保持、无外部请求与移动端 390 px 布局；并重跑 verify:feasibility 的 88 项。仅实测本机 Chromium 159 无头浏览器，未覆盖 Firefox/Safari、真实触摸设备、读屏器与真实实验。"
+          "text": "验证 · 浏览器本版已处理主实验台数据面板、阶段 3 定量流程与阶段 0 已重跑浏览器自动化（限 Chromium）verify:data-ui 界面 E2E 覆盖顶部导航/观察区两个入口、15 种试剂详情、11 个常数与冲突、15 行审计、12 个来源、16 条未决、当前结果守恒账目、关闭后的状态保持、无外部请求与移动端 390 px 布局。阶段 3 新增 verify:stage3 浏览器 E2E：真实 WASM 下的已核验、估算、未登记反应、超出模型范围、输入失败、不显示旧读数、保存恢复与移动端布局；并重跑 verify:feasibility 的 88 项。仅实测本机 Chromium 159 无头浏览器，未覆盖 Firefox/Safari、真实触摸设备、读屏器与真实实验。"
         },
         {
           "id": "format-scope",
@@ -567,11 +611,12 @@
           "text": "工程 · 格式本版已处理format:check 已扩至全部源代码、测试、脚本与配置本版对 web 的 src、tests、scripts 与配置文件全量执行 Prettier 3.10.3，并把 format/format:check 的作用域扩至同一范围；仅 public/third_party、package-lock.json 与 Markdown 按 .prettierignore 排除。第三方资产未被改写。"
         }
       ],
-      "bodyText": "边界与未决还没做到的事，就写在这里。不把未完成写成已核验下列状态逐项对应验收反馈。只有证据齐备且验证通过的事项才标为“本版已处理”；其余保持“已披露”“未关闭”或“尚未开展”，等待用户明确接受或后续阶段关闭。高优先 · 内核来源未关闭（阶段 2 前需关闭或显式接受）官方源码重建与原生对照已通过；浏览器仍加载 npm 预编译件本版已用官方 v3.8.6 源码（commit 47ce8e0）经 Emscripten 7.0.5 重建 Node CLI WASM，三组基准与原生 3.8.6 全部通过容差，证据见 docs/evidence/native-cross-validation/ 与 docs/evidence/wasm-rebuild/。但重建件是 NODERAWFS CLI 模块，浏览器试件仍加载 npm phreeqc@0.1.0-alpha.1 预编译的 3.8.6-17100 包；尚未用官方源码产物替换浏览器包。替换需另做 IPhreeqc C API 浏览器模块适配，阶段 2 前仍需关闭或显式接受。高优先 · 数据权利未关闭（阶段 2 前需关闭或显式接受）phreeqc.dat 的第三方汇编权利未逐项清权已保留 USGS 官方 v3.8.6 数据库原文、NOTICE 与哈希；数据库含 NIST、SCD、LLNL、Blount 等第三方文献汇编值，USGS 版权页本次抓取也受 bot 限制。未逐项取得上游授权、未做法律清权，不声称已完成；阶段 2 接入前仍需关闭或显式接受。高优先 · 外部复核未关闭（阶段 2 前需关闭或显式接受）未经教师或专业人员复核2026-12-18 的核对只覆盖来源可追溯、安全原始卡片直接核对、组成与记账的脚本校验；没有教师或专业人员复核教学适用性，也不是真实实验标定。阶段 2 前仍需外部复核或由项目负责人明确接受。来源 · 许可已披露并保留证据OpenStax Chemistry 2e 为非商业许可，商用前须换源或取得许可当前常数主来源仍包含 CC BY-NC-SA 4.0 的 OpenStax Chemistry 2e；其版权页明确限制未经书面许可用于 LLM 训练/生成式 AI，未来商用须另行取得许可或替换来源。公开审计已给出 USGS wateq4f/minteq 替代方案与数值差异，本版未擅自更换主值。来源 · 一手核验未关闭（阶段 2 前需关闭或显式接受）IUPAC DIDAC E16 的 BaSO₄ 一手原文仍待复核iupac.org、旧站、List、Gold Book、rsync 与南京大学镜像均返回 403/483/超时；只取得搜索索引片段（1.1×10⁻¹⁰，原文只说 room temperature），未能核对作者、年份与 25 °C 条件。当前 Ksp(BaSO₄) = 1.1×10⁻¹⁰ 与 USGS wateq4f 换算值 1.07×10⁻¹⁰ 一致，但不把 E16 称为已一手复核；仍保留 2.3×10⁻⁸ 备选。来源 · 安全信息本版已处理ICSC / NIOSH 安全要点已直接核对，但不等于教师审核本版对 11 张适用 ICSC 卡经 INCHEM 镜像读取全文与 6 条 NIOSH Pocket Guide 记录做了直接核对，并核对 13 条 ECHA C&L 分类聚合；安全摘要仍为中文教学改写，不是原始卡片逐字转录。ILO 当前站点仍 403、INCHEM 版本是否最新未证；核对记录见 docs/evidence/safety-direct-audit-2026-12-18.md。来源 · 安全信息未关闭（阶段 2 前需关闭或显式接受）ECHA 原始通知与卷宗尚未开启13 条登记试剂已直接核对 ECHA C&L Inventory 的分类聚合页，但未打开原始 CLP 通知、卷宗或评估报告。ECHA 来源保守按 citation-only 仅引用事实；界面与文档不声称已完成原始通知审核。来源 · 教材实验未关闭（阶段 2 前需关闭或显式接受）教材实验页码与精确用量未公开逐项核实课标只引用官方课程文件中的实验名称与要求；教材版本、页码、精确用量与部分操作细节未从公开权威来源逐项核实，未把这些细节写成已验证数据。数据 · 冲突已披露并保留证据OpenStax 附录 J 的 BaSO₄ 2.3×10⁻⁸ 成因未明2026-12-18 复核：Chemistry 2e 及其 Atoms First 2e、Chemistry 1e 当前页的 BaSO₄ 行均为 2.3×10⁻⁸，无行列错位，与 1.1×10⁻¹⁰ 相差约 209 倍。外部手册把 2.3×10⁻⁸ 列在草酸钡，支持“串值”假设，但未获 OpenStax errata 状态证实。当前仍用 IUPAC 1.1×10⁻¹⁰（USGS wateq4f 亦给 1.07×10⁻¹⁰），2.3×10⁻⁸ 仅作备选保留。数据 · 冲突已披露并保留证据Ka₂(H₂CO₃) 同页 4.7×10⁻¹¹ 与 5.6×10⁻¹¹ 不一致现行 OpenStax 三版可见表为 4.7×10⁻¹¹，同页无障碍摘要仍为 5.6×10⁻¹¹；PSU 2018 改编页可见表为 5.6×10⁻¹¹，支持“可见表已改、摘要未同步”。USGS wateq4f/phreeqc 的 pKa₂ = 10.329 推得 4.69×10⁻¹¹，支持保留 4.7×10⁻¹¹ 主值，5.6×10⁻¹¹ 仅备选；Ka₁ 4.3×10⁻⁷ 与 USGS 表观推得 4.45×10⁻⁷ 相差 3.5%，差异记录在来源审计中，本版未改值。产品 · 数据接入本版已处理主实验台已接入只读的试剂安全、来源与守恒审计面板本版新增「数据与来源」面板，可从顶部导航或观察区「查看数据与依据」打开：13 种试剂的摩尔质量、条件、安全提示、引用与核对范围，11 个常数及备选冲突，11 个来源与许可，以及基于通用 auditConservation 的 13 行元素/电荷记账审计。面板不改变反应规则，也不输出定量结果。产品 · 定量结果未关闭（阶段 2 前需关闭或显式接受）主实验台尚未接入阶段 2 定量计算阶段 2 的 PHREEQC 引擎接入、单位换算、反应规则、结果状态与误差显示尚未实现。本版只接入只读数据、安全/来源与记账审计；主实验台观察区的 pH、物种浓度、沉淀量与气体量仍显示“—”，不产生任何定量预测。数据 · 条件范围已披露并保留证据未登记温度依赖与其他浓度/压力区间试剂与常数只登记 25 °C（298.15 K）、1 bar 参考点；浓度只登记 0.001–1 mol/L。没有 ΔH°、Van’t Hoff、活度系数、高压或非水体系数据；加热工具不产生定量结果，不把 25 °C 的常数外推到其他条件。验证 · 实验标定尚未开展未做真实实验标定所有数值来自资料、热力学数据库与模型对照，不是真实溶液测量真值；未进行温度、活度、动力学或真实收率的实验标定。真实实验需在教师指导下另行设计。验证 · 浏览器本版已处理主实验台数据面板与阶段 0 已重跑浏览器自动化（限 Chromium）本版新增 verify:data-ui 界面 E2E：覆盖顶部导航/观察区两个入口、13 种试剂详情、11 个常数与冲突、13 行审计、11 个来源、16 条未决、关闭后的状态保持、无外部请求与移动端 390 px 布局；并重跑 verify:feasibility 的 88 项。仅实测本机 Chromium 159 无头浏览器，未覆盖 Firefox/Safari、真实触摸设备、读屏器与真实实验。工程 · 格式本版已处理format:check 已扩至全部源代码、测试、脚本与配置本版对 web 的 src、tests、scripts 与配置文件全量执行 Prettier 3.10.3，并把 format/format:check 的作用域扩至同一范围；仅 public/third_party、package-lock.json 与 Markdown 按 .prettierignore 排除。第三方资产未被改写。模型边界原文（来自注册表）V1 定性现象边界V1 阶段 1 数据层（v0.5.0）；定性规则沿用 v0.3.0 的六组规则 · 定量预测：未启用范围与假设现象只由 phenomena.ts 的六组已审核定性规则给出：AgCl 白色沉淀、Cu(OH)₂ 蓝色沉淀、CaCO₃ 白色沉淀、CO₂ 产气（Na₂CO₃ 分步 / NaHCO₃ 与 HCl）、酸碱中和、CO₃²⁻ 分步质子化。规则只在 25 °C、每次加入原液浓度 0.08–0.12 mol/L 时判定；其他温度或浓度一律返回 outside-range，不给出推断。按理想混合处理：加入后立即均匀，忽略活度系数、离子强度、体积收缩与混合热；生成的 CO₂ 视为立即逸出，溶液中不考虑溶解 CO₂ 的后续平衡。只展示终态与可观察现象（颜色、沉淀、气泡、中和），不声称速率或真实时间进程。限制不给出 pH、沉淀量、气体体积、浓度等定量结果；实验台的“测量”工具只记录请求，不返回数值。仅覆盖上述六组反应；其他试剂组合不判定反应，不得据界面、动画或颜色推断未登记的反应。不覆盖 H₂SO₄、KOH、乙酸、KCl 参与的反应，也不覆盖氧化还原、络合、两性、HSO₄⁻ 二级电离、HCO₃⁻ 的两性电离和盐类水解。基准页显示的“独立理想近似”参考值不属于本边界的预测能力，见 stage0-reference-models。引用Chemistry 2eChemistry 2e, §4.3 Classifying Chemical Reactions；§14.1–14.3 Acids and Bases定性反应分类与酸碱概念依据DIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compoundsIUPAC DIDAC E16, solubility products of poorly soluble ionic compounds沉淀/溶解平衡的教学参考阶段 1 数据层边界阶段 1：项目骨架与化学数据层（v0.5.0） · 定量预测：未启用范围与假设登记范围：12 种元素（H、C、N、O、Na、Cl、K、Ca、Cu、Ag、S、Ba）、24 个物种、13 种界面试剂、11 个常数、3 个基准案例。Fe 不属于本版登记范围。试剂记录只在 25 °C（298.15 K）、1 bar 下声明适用；温度/压力范围写成点区间，表示只登记该参考条件，不是可计算范围。水溶液试剂浓度范围 0.001–1 mol/L、默认 0.1 mol/L，按体积摩尔浓度标定；不换算质量摩尔浓度，也不计溶解造成的体积变化。分析组分是元素与电荷衡算的记账形式：强电解质按化学式完全电离，弱酸（乙酸）和纯水以分子记账；H₂SO₄ 的 2H⁺ + SO₄²⁻ 仅作记账，不声称第二步完全电离。所有常数均为 25 °C（298.15 K，K₀ 仅 298.15 K）参考值；R 为精确值 8.314462618 J·mol⁻¹·K⁻¹；K₀ 为淡水、盐度 0 的文献参数化并已本机复算。限制不登记任何温度依赖（ΔH°、Van’t Hoff 等）；加热到 25 °C 以外的计算没有数据依据，不得输出“已核验”的温度修正结果。不登记活度系数、离子强度、Debye–Hückel 参数、水解/络合常数或气体逸度模型；参考值只适用于理想稀溶液近似。不登记 HSO₄⁻、CO₂(aq)、H₂CO₃ 真实分子物种；H₂CO₃* 只按 OpenStax 表观口径对应 Ka₁ = 4.3×10⁻⁷。Ksp(AgCl)、Ksp(CaCO₃)、Ksp(Cu(OH)₂) 只登记为数据；阶段 1 没有把它们接入实验台的现象或定量引擎。BaSO₄ 的 Ksp 采用 IUPAC 1.1×10⁻¹⁰，与 OpenStax Appendix J 的 2.3×10⁻⁸ 冲突已在数据中记录，不做平均。安全摘要仅为教学性改写，描述纯物质/浓品/粉尘的 GHS 要点与一般操作提示，不替代真实 SDS 与现场风险评估，也不构成“绝对安全”或“稀溶液无危害”的保证。数据尚未经化学教师或专业人员人工复核，也未做真实溶液实验测量；已核验指“来源可追溯、由脚本复算或核对”，不表示教学适用性已获外部评审。引用Standard Atomic Weights 2024 (abridged)Standard Atomic Weights 2024 — abridged元素原子量与摩尔质量来源Chemistry 2eChemistry 2e, §14.1, §14.3, Appendix H, Appendix J25 °C 弱酸/水的 Ka、Kw 与 Ksp 来源（BaSO₄ 除外）DIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compoundsIUPAC DIDAC E16, BaSO₄ exampleKsp(BaSO₄) = 1.1×10⁻¹⁰ 的来源Carbon dioxide in water and seawater: the solubility of a non-ideal gasWeiss (1974), Marine Chemistry 2(3):203–215, freshwater K₀ parameterizationCO₂ 亨利常数来源CODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constantNIST CODATA 2022, molar gas constantR 的来源阶段 0 参考模型边界阶段 0 离线参考模型（v0.4.0 交付）；阶段 1 登记为基准数据 · 定量预测：未启用范围与假设基准 A（NH₄Cl 弱酸盐水解）：0.010 mol NH₄Cl 溶于 1 kg 水，一元弱酸理想近似，Ka(NH₄⁺)=5.6×10⁻¹⁰，25 °C、1 bar，忽略活度系数、NH₃ 挥发与水的自电离。基准 B（BaSO₄ 沉淀）：0.005 mol Ba²⁺、0.005 mol SO₄²⁻ 与 0.010 mol Na⁺、0.010 mol Cl⁻ 溶于 1 kg 水；Ksp(BaSO₄)=1.1×10⁻¹⁰（IUPAC），25 °C、1 bar，按理想稀溶液近似、忽略 Ba²⁺/SO₄²⁻ 水解与活度，并取中性点 pH 7.000。基准 C（NaHCO₃ 酸化与 CO₂ 逸出）：1 kg 水含 Na⁺、HCO₃⁻、Cl⁻ 各 0.10 mol（相当于 NaHCO₃ 与 HCl 等量混合），顶部 1.000 L 定容气相初始无 CO₂；25 °C、1 bar。参考模型为理想近似（活度系数 = 1、理想气体），只计 H₂CO₃* 的 Ka₁ = 4.3×10⁻⁷，忽略 CO₃²⁻ 与 OH⁻ 对电荷平衡的贡献；K₀ 取 Weiss (1974) 淡水公式在 298.15 K 的复算值 0.034061037478270446 mol·kgw⁻¹·atm⁻¹。PHREEQC 3（phreeqc.dat）在浏览器内的 WASM 运行只有阶段 0 的可行性试件证据（基准 A/B/C 的“阶段 0 实测”列），它与参考模型相互独立，只用于模型间对照；其数据库为第三方汇编、许可未逐项清权，未进入阶段 1 已核验数据层。基准容差：pH ±0.1（绝对），物质的量 ±5%（相对），依据开发计划与阶段 0 报告。限制参考模型只覆盖基准 A/B/C 的特定输入，不是可用于任意用户操作的通用定量引擎。基准参考值不是实验测量真值；阶段 0 与 PHREEQC 的对比是模型间对照，不构成对真实溶液的定量承诺。不提供温度依赖、活度系数、动力学、速率或真实时间进程；不覆盖开放体系气体交换、蒸发与固相多晶型。当前实验台不调用 PHREEQC、不调用参考模型；基准页只把独立理想近似作为“参考”静态展示，不能据其推断实时实验数值。引用Chemistry 2eChemistry 2e, §14.1, §14.3, Appendix H, Appendix J；§4.3基准 A/B/C 的 Ka、Kw、Ksp 与反应分类依据DIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compoundsIUPAC DIDAC E16, BaSO₄ example基准 B 的 Ksp(BaSO₄) = 1.1×10⁻¹⁰ 依据Carbon dioxide in water and seawater: the solubility of a non-ideal gasWeiss (1974), Marine Chemistry 2(3):203–215, freshwater K₀ parameterization基准 C 的 CO₂ 亨利常数依据CODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constantNIST CODATA 2022, molar gas constant理想气体换算用 R 的依据",
+      "bodyText": "边界与未决还没做到的事，就写在这里。不把未完成写成已核验下列状态逐项对应验收反馈。只有证据齐备且验证通过的事项才标为“本版已处理”；其余保持“已披露”“未关闭”或“尚未开展”，等待用户明确接受或后续阶段关闭。高优先 · 内核来源未关闭（持续披露，等待复核或显式接受）官方源码重建与原生对照已通过；浏览器仍加载 npm 预编译件本版已用官方 v3.8.6 源码（commit 47ce8e0）经 Emscripten 7.0.5 重建 Node CLI WASM，三组基准与原生 3.8.6 全部通过容差，证据见 docs/evidence/native-cross-validation/ 与 docs/evidence/wasm-rebuild/。但重建件是 NODERAWFS CLI 模块，阶段 3 浏览器 Worker 仍加载 npm phreeqc@0.1.0-alpha.1 预编译的 3.8.6-17100 包；尚未用官方源码产物替换浏览器包。替换需另做 IPhreeqc C API 浏览器模块适配，该限制仍未关闭。高优先 · 数据权利未关闭（持续披露，等待复核或显式接受）phreeqc.dat 的第三方汇编权利未逐项清权已保留 USGS 官方 v3.8.6 数据库原文、NOTICE 与哈希；数据库含 NIST、SCD、LLNL、Blount 等第三方文献汇编值，USGS 版权页本次抓取也受 bot 限制。未逐项取得上游授权、未做法律清权，不声称已完成；浏览器 Worker 使用同一数据库运行，该限制持续披露、仍未关闭。高优先 · 外部复核未关闭（持续披露，等待复核或显式接受）未经教师或专业人员复核2026-12-18 的核对只覆盖来源可追溯、安全原始卡片直接核对、组成与记账的脚本校验；没有教师或专业人员复核教学适用性，也不是真实实验标定。阶段 3 的计算结果仍不声称经外部复核，该限制仍未关闭。来源 · 许可已披露并保留证据OpenStax Chemistry 2e 为非商业许可，商用前须换源或取得许可当前常数主来源仍包含 CC BY-NC-SA 4.0 的 OpenStax Chemistry 2e；其版权页明确限制未经书面许可用于 LLM 训练/生成式 AI，未来商用须另行取得许可或替换来源。公开审计已给出 USGS wateq4f/minteq 替代方案与数值差异，本版未擅自更换主值。来源 · 一手核验未关闭（持续披露，等待复核或显式接受）IUPAC DIDAC E16 的 BaSO₄ 一手原文仍待复核iupac.org、旧站、List、Gold Book、rsync 与南京大学镜像均返回 403/483/超时；只取得搜索索引片段（1.1×10⁻¹⁰，原文只说 room temperature），未能核对作者、年份与 25 °C 条件。当前 Ksp(BaSO₄) = 1.1×10⁻¹⁰ 与 USGS wateq4f 换算值 1.07×10⁻¹⁰ 一致，但不把 E16 称为已一手复核；仍保留 2.3×10⁻⁸ 备选。来源 · 安全信息本版已处理ICSC / NIOSH 安全要点已直接核对，但不等于教师审核本版对 11 张适用 ICSC 卡经 INCHEM 镜像读取全文与 6 条 NIOSH Pocket Guide 记录做了直接核对，并核对 13 条 ECHA C&L 分类聚合；安全摘要仍为中文教学改写，不是原始卡片逐字转录。ILO 当前站点仍 403、INCHEM 版本是否最新未证；核对记录见 docs/evidence/safety-direct-audit-2026-12-18.md。来源 · 安全信息未关闭（持续披露，等待复核或显式接受）ECHA 原始通知与卷宗尚未开启13 条登记试剂已直接核对 ECHA C&L Inventory 的分类聚合页，但未打开原始 CLP 通知、卷宗或评估报告。ECHA 来源保守按 citation-only 仅引用事实；界面与文档不声称已完成原始通知审核。来源 · 教材实验未关闭（持续披露，等待复核或显式接受）教材实验页码与精确用量未公开逐项核实课标只引用官方课程文件中的实验名称与要求；教材版本、页码、精确用量与部分操作细节未从公开权威来源逐项核实，未把这些细节写成已验证数据。数据 · 冲突已披露并保留证据OpenStax 附录 J 的 BaSO₄ 2.3×10⁻⁸ 成因未明2026-12-18 复核：Chemistry 2e 及其 Atoms First 2e、Chemistry 1e 当前页的 BaSO₄ 行均为 2.3×10⁻⁸，无行列错位，与 1.1×10⁻¹⁰ 相差约 209 倍。外部手册把 2.3×10⁻⁸ 列在草酸钡，支持“串值”假设，但未获 OpenStax errata 状态证实。当前仍用 IUPAC 1.1×10⁻¹⁰（USGS wateq4f 亦给 1.07×10⁻¹⁰），2.3×10⁻⁸ 仅作备选保留。数据 · 冲突已披露并保留证据Ka₂(H₂CO₃) 同页 4.7×10⁻¹¹ 与 5.6×10⁻¹¹ 不一致现行 OpenStax 三版可见表为 4.7×10⁻¹¹，同页无障碍摘要仍为 5.6×10⁻¹¹；PSU 2018 改编页可见表为 5.6×10⁻¹¹，支持“可见表已改、摘要未同步”。USGS wateq4f/phreeqc 的 pKa₂ = 10.329 推得 4.69×10⁻¹¹，支持保留 4.7×10⁻¹¹ 主值，5.6×10⁻¹¹ 仅备选；Ka₁ 4.3×10⁻⁷ 与 USGS 表观推得 4.45×10⁻⁷ 相差 3.5%，差异记录在来源审计中，本版未改值。产品 · 数据接入本版已处理主实验台已接入只读的试剂安全、来源与当前结果守恒审计面板「数据与来源」面板可从顶部导航或观察区「查看数据与来源」打开：15 种试剂的摩尔质量、条件、安全提示、引用与核对范围，11 个常数及备选冲突，12 个来源与许可，以及 15 行试剂元素/电荷记账审计；「守恒审计」页还显示当前实验台定量结果的状态、模型边界与元素/电荷账目。面板不改变反应规则，也不读取动画代替计算。产品 · 定量结果本版已处理阶段 3 已将定量计算接入实验台，仍只覆盖登记的 V1 平衡模型边界实验台通过浏览器模块 Worker 调用 PHREEQC 3 与已审核的反应规则，计算由纯函数从当前加液、目标温度与压力生成；结果显示已核验、估算、未登记反应、超出模型范围或计算失败，并附假设、限制、可信度、来源与守恒审计。只支持 25 °C、1 bar 与登记范围；非 25 °C 不加热求解，未登记组合不猜测，失败时不显示旧读数。物质的量浓度不是当前模型输出量，选择该指标时说明没有对应读数，不显示 0。核验不等于真实实验测量。数据 · 条件范围已披露并保留证据未登记温度依赖与其他浓度/压力区间试剂与常数只登记 25 °C（298.15 K）、1 bar 参考点；浓度只登记 0.001–1 mol/L。没有 ΔH°、Van’t Hoff、活度系数、高压或非水体系数据；加热工具只记录目标温度，实验台在目标温度不是 25 °C 时标为超出模型范围且不输出数值，不把 25 °C 的常数外推到其他条件，也不给速率。验证 · 实验标定尚未开展未做真实实验标定所有数值来自资料、热力学数据库与模型对照，不是真实溶液测量真值；未进行温度、活度、动力学或真实收率的实验标定。真实实验需在教师指导下另行设计。验证 · 浏览器本版已处理主实验台数据面板、阶段 3 定量流程与阶段 0 已重跑浏览器自动化（限 Chromium）verify:data-ui 界面 E2E 覆盖顶部导航/观察区两个入口、15 种试剂详情、11 个常数与冲突、15 行审计、12 个来源、16 条未决、当前结果守恒账目、关闭后的状态保持、无外部请求与移动端 390 px 布局。阶段 3 新增 verify:stage3 浏览器 E2E：真实 WASM 下的已核验、估算、未登记反应、超出模型范围、输入失败、不显示旧读数、保存恢复与移动端布局；并重跑 verify:feasibility 的 88 项。仅实测本机 Chromium 159 无头浏览器，未覆盖 Firefox/Safari、真实触摸设备、读屏器与真实实验。工程 · 格式本版已处理format:check 已扩至全部源代码、测试、脚本与配置本版对 web 的 src、tests、scripts 与配置文件全量执行 Prettier 3.10.3，并把 format/format:check 的作用域扩至同一范围；仅 public/third_party、package-lock.json 与 Markdown 按 .prettierignore 排除。第三方资产未被改写。模型边界原文（来自注册表）V1 定性现象边界V1 阶段 1 数据层（v0.5.0）；定性规则沿用 v0.3.0 的六组规则 · 定量预测：未启用范围与假设现象只由 phenomena.ts 的六组已审核定性规则给出：AgCl 白色沉淀、Cu(OH)₂ 蓝色沉淀、CaCO₃ 白色沉淀、CO₂ 产气（Na₂CO₃ 分步 / NaHCO₃ 与 HCl）、酸碱中和、CO₃²⁻ 分步质子化。规则只在 25 °C、每次加入原液浓度 0.08–0.12 mol/L 时判定；其他温度或浓度一律返回 outside-range，不给出推断。按理想混合处理：加入后立即均匀，忽略活度系数、离子强度、体积收缩与混合热；生成的 CO₂ 视为立即逸出，溶液中不考虑溶解 CO₂ 的后续平衡。只展示终态与可观察现象（颜色、沉淀、气泡、中和），不声称速率或真实时间进程。限制不给出 pH、沉淀量、气体体积、浓度等定量结果；实验台的“测量”工具只记录请求，不返回数值。仅覆盖上述六组反应；其他试剂组合不判定反应，不得据界面、动画或颜色推断未登记的反应。不覆盖 H₂SO₄、KOH、乙酸、KCl 参与的反应，也不覆盖氧化还原、络合、两性、HSO₄⁻ 二级电离、HCO₃⁻ 的两性电离和盐类水解。基准页显示的“独立理想近似”参考值不属于本边界的预测能力，见 stage0-reference-models。引用Chemistry 2eChemistry 2e, §4.3 Classifying Chemical Reactions；§14.1–14.3 Acids and Bases定性反应分类与酸碱概念依据DIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compoundsIUPAC DIDAC E16, solubility products of poorly soluble ionic compounds沉淀/溶解平衡的教学参考阶段 1 数据层边界阶段 1：项目骨架与化学数据层（v0.5.0） · 定量预测：未启用范围与假设登记范围：12 种元素（H、C、N、O、Na、Cl、K、Ca、Cu、Ag、S、Ba）、24 个物种、13 种界面试剂、11 个常数、3 个基准案例。Fe 不属于本版登记范围。试剂记录只在 25 °C（298.15 K）、1 bar 下声明适用；温度/压力范围写成点区间，表示只登记该参考条件，不是可计算范围。水溶液试剂浓度范围 0.001–1 mol/L、默认 0.1 mol/L，按体积摩尔浓度标定；不换算质量摩尔浓度，也不计溶解造成的体积变化。分析组分是元素与电荷衡算的记账形式：强电解质按化学式完全电离，弱酸（乙酸）和纯水以分子记账；H₂SO₄ 的 2H⁺ + SO₄²⁻ 仅作记账，不声称第二步完全电离。所有常数均为 25 °C（298.15 K，K₀ 仅 298.15 K）参考值；R 为精确值 8.314462618 J·mol⁻¹·K⁻¹；K₀ 为淡水、盐度 0 的文献参数化并已本机复算。限制不登记任何温度依赖（ΔH°、Van’t Hoff 等）；加热到 25 °C 以外的计算没有数据依据，不得输出“已核验”的温度修正结果。不登记活度系数、离子强度、Debye–Hückel 参数、水解/络合常数或气体逸度模型；参考值只适用于理想稀溶液近似。不登记 HSO₄⁻、CO₂(aq)、H₂CO₃ 真实分子物种；H₂CO₃* 只按 OpenStax 表观口径对应 Ka₁ = 4.3×10⁻⁷。Ksp(AgCl)、Ksp(CaCO₃)、Ksp(Cu(OH)₂) 只登记为数据；阶段 1 没有把它们接入实验台的现象或定量引擎。BaSO₄ 的 Ksp 采用 IUPAC 1.1×10⁻¹⁰，与 OpenStax Appendix J 的 2.3×10⁻⁸ 冲突已在数据中记录，不做平均。安全摘要仅为教学性改写，描述纯物质/浓品/粉尘的 GHS 要点与一般操作提示，不替代真实 SDS 与现场风险评估，也不构成“绝对安全”或“稀溶液无危害”的保证。数据尚未经化学教师或专业人员人工复核，也未做真实溶液实验测量；已核验指“来源可追溯、由脚本复算或核对”，不表示教学适用性已获外部评审。引用Standard Atomic Weights 2024 (abridged)Standard Atomic Weights 2024 — abridged元素原子量与摩尔质量来源Chemistry 2eChemistry 2e, §14.1, §14.3, Appendix H, Appendix J25 °C 弱酸/水的 Ka、Kw 与 Ksp 来源（BaSO₄ 除外）DIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compoundsIUPAC DIDAC E16, BaSO₄ exampleKsp(BaSO₄) = 1.1×10⁻¹⁰ 的来源Carbon dioxide in water and seawater: the solubility of a non-ideal gasWeiss (1974), Marine Chemistry 2(3):203–215, freshwater K₀ parameterizationCO₂ 亨利常数来源CODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constantNIST CODATA 2022, molar gas constantR 的来源阶段 0 参考模型边界阶段 0 离线参考模型（v0.4.0 交付）；阶段 1 登记为基准数据 · 定量预测：未启用范围与假设基准 A（NH₄Cl 弱酸盐水解）：0.010 mol NH₄Cl 溶于 1 kg 水，一元弱酸理想近似，Ka(NH₄⁺)=5.6×10⁻¹⁰，25 °C、1 bar，忽略活度系数、NH₃ 挥发与水的自电离。基准 B（BaSO₄ 沉淀）：0.005 mol Ba²⁺、0.005 mol SO₄²⁻ 与 0.010 mol Na⁺、0.010 mol Cl⁻ 溶于 1 kg 水；Ksp(BaSO₄)=1.1×10⁻¹⁰（IUPAC），25 °C、1 bar，按理想稀溶液近似、忽略 Ba²⁺/SO₄²⁻ 水解与活度，并取中性点 pH 7.000。基准 C（NaHCO₃ 酸化与 CO₂ 逸出）：1 kg 水含 Na⁺、HCO₃⁻、Cl⁻ 各 0.10 mol（相当于 NaHCO₃ 与 HCl 等量混合），顶部 1.000 L 定容气相初始无 CO₂；25 °C、1 bar。参考模型为理想近似（活度系数 = 1、理想气体），只计 H₂CO₃* 的 Ka₁ = 4.3×10⁻⁷，忽略 CO₃²⁻ 与 OH⁻ 对电荷平衡的贡献；K₀ 取 Weiss (1974) 淡水公式在 298.15 K 的复算值 0.034061037478270446 mol·kgw⁻¹·atm⁻¹。PHREEQC 3（phreeqc.dat）在浏览器内的 WASM 运行只有阶段 0 的可行性试件证据（基准 A/B/C 的“阶段 0 实测”列），它与参考模型相互独立，只用于模型间对照；其数据库为第三方汇编、许可未逐项清权，未进入阶段 1 已核验数据层。基准容差：pH ±0.1（绝对），物质的量 ±5%（相对），依据开发计划与阶段 0 报告。限制参考模型只覆盖基准 A/B/C 的特定输入，不是可用于任意用户操作的通用定量引擎。基准参考值不是实验测量真值；阶段 0 与 PHREEQC 的对比是模型间对照，不构成对真实溶液的定量承诺。不提供温度依赖、活度系数、动力学、速率或真实时间进程；不覆盖开放体系气体交换、蒸发与固相多晶型。当前实验台不调用 PHREEQC、不调用参考模型；基准页只把独立理想近似作为“参考”静态展示，不能据其推断实时实验数值。引用Chemistry 2eChemistry 2e, §14.1, §14.3, Appendix H, Appendix J；§4.3基准 A/B/C 的 Ka、Kw、Ksp 与反应分类依据DIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compoundsIUPAC DIDAC E16, BaSO₄ example基准 B 的 Ksp(BaSO₄) = 1.1×10⁻¹⁰ 依据Carbon dioxide in water and seawater: the solubility of a non-ideal gasWeiss (1974), Marine Chemistry 2(3):203–215, freshwater K₀ parameterization基准 C 的 CO₂ 亨利常数依据CODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constantNIST CODATA 2022, molar gas constant理想气体换算用 R 的依据V1 平衡计算边界（阶段 2 建立）阶段 2 建立（v0.7.0）；阶段 3 接入实验台与引导实验流程（v0.8.0），科学数值、假设与边界不变 · 定量预测：启用范围与假设只在 25 °C（298.15 K）、1 bar 下计算：温度和压力必须等于该参考条件，否则返回 outside-model，不做温度/压力外推。输入是“向一定质量的水中加入若干种已登记试剂，各加入指定物质的量（mol）”。试剂按分析组分（强电解质完全电离、弱酸/水按分子）折算为元素总量，用质量摩尔浓度（mol/kg 水）求解；不按体积摩尔浓度换算，不计混合体积变化、溶解热与蒸发。水质量 0.01–5 kg（省略时为 1 kg）。溶质种类不超过 2 种（同一试剂多次加入先合并）。总试剂质量摩尔浓度 ≤ 0.5 mol/kg 水。非沉淀规则：按分析组分估算的离子强度 I = 0.5·Σ(c_i·z_i²)（c_i 为各分析组分的质量摩尔浓度）须 ≤ 0.5 mol/kg 水。沉淀规则：每种反应物的质量摩尔浓度 ≤ 0.1 mol/kg 水（沉淀消耗离子，反应后离子强度显著低于投料估算值）。平衡模型：PHREEQC 3（IPhreeqc 3.8.6-17100，phreeqc.dat，npm phreeqc@0.1.0-alpha.1 的 WASM 预构建）在 25 °C 求解，溶液用 Davies 活度系数，水活度由模型计算；没有动力学、速率或时间进程。指定了平衡固相（Barite、Calcite）的规则允许在初始 0 mol 时生成该固相；产气规则（CO₂）使用 1.000 L 定容顶空（初始 CO₂(g)=0 mol）描述气相，属于模型化的封闭容器。其他固相/气体或开放体系不在本版范围。每个结果都附带原子（只审计除 H、O 以外的骨架元素）与电荷守恒审计：before 为加入的试剂（按化学式不含 H、O 的组成与净电荷），after 为水相元素总量（内核 totals 列 × 实际水质量）、生成的固相（化学计量组成）与气相 CO₂（以 C 计）；after 的电荷取内核电荷平衡残差 charge(eq) × 实际水质量（试剂均为电中性，before 净电荷为 0）。H、O 的守恒由试剂化学式、水的自偶电离与平衡方程保证，不单列账目。绝对容差 1e-7 mol（兼顾内核约 10⁻⁹ mol 量级的打印/求解舍入）；未通过审计时不得给出 verified / estimated。只有规则表（web/src/chemistry/rules.ts）中列出的试剂组合才进入定量计算；每个匹配到的组合都有显式规则与基准依据。限制只覆盖规则表登记的 9 条反应：HCl+NaOH、HCl+KOH、NH₄Cl+NaOH、HCl+Na₂CO₃、HCl+NaHCO₃、BaCl₂+H₂SO₄、NH₄Cl 水解、Na₂CO₃ 水解、CaCl₂+Na₂CO₃——以及 10 种单一溶质（hcl、naoh、koh、h2so4、cuso4、nacl、kcl、cacl2、agno3、bacl2）与 12 对惰性混合的 no-reaction 判定。未登记的试剂组合一律返回 outside-model，不能据此断言“不反应”。phreeqc.dat 不含 Ag⁺/AgCl(s)、Cu(OH)₂(s) 与乙酸盐物种：AgNO₃ 与 NaCl/KCl/HCl、CuSO₄ 与 NaOH/KOH、乙酸与 NaOH/KOH 等虽然已有定性观察或课程内容，本版仍返回 outside-model；H₂SO₄ 与 NaOH/KOH 的中和在本轮未登记规则。与 OpenStax 登记值不一致的常数只用于估算：Calcite 的平衡常数对应的 Ksp 与 OpenStax 表值 8.7×10⁻⁹ 不同（约 3.3×10⁻⁹ 量级），故 CaCl₂+Na₂CO₃ 只标 estimated；Na₂CO₃ 水解在高离子强度（I≈0.3）处没有直接基准，也只标 estimated。它们的数值、假设、限制与可信度必须随结果一起展示。核验口径：verified 表示在模型边界内、规则/数据有审核覆盖且守恒审计通过（契约定义），不等于实验测量。与阶段 0 基准同口径的规则（NH₄Cl 水解 ↔ 基准 A；NaHCO₃ + HCl ↔ 基准 C）实测值在容差内（pH 绝对差 ≤0.10，物质的量相对差 ≤5%）；Na₂CO₃ + HCl 与基准 C 终态同族（背景 NaCl 浓度不同），结果也落在基准 C 容差内；BaSO₄ 的 Barite 常数与基准 B 同源。其余 verified 规则（强酸强碱中和、NH₄Cl + NaOH、BaCl₂ + H₂SO₄）依据审核过的化学计量、酸碱平衡常数与守恒审计，不声称有同浓度直接基准，在中高离子强度下与理想近似可有超过 0.1 pH 的偏差。PHREEQC 数据库是第三方汇编、WASM 为预构建，不是对真实溶液的实验测量承诺。只做平衡终态，不给速率、时间、温度依赖，也不覆盖开放体系气体交换、蒸发、非理想高浓度、活度系数 Davies 有效范围之外的外推、络合/氧化还原副反应（除内核已含的物种外）等。NaHCO₃ 单溶质、乙酸单溶质等虽可被内核计算，但本轮没有登记对应规则，返回 outside-model；不是“无反应”。阶段 3 起已接入实验台与引导实验：仅 acid-base、gas、precipitation 三条引导的最终状态由模型边界覆盖并可显示定量结果；copper 引导因 phreeqc.dat 缺少 Cu(OH)₂(s) 物种而标为 outside-model，dilution 引导为 no-reaction 且不给数值。引导步骤完成只核对操作记录，不代表模型核验；不能从动画、颜色或界面现象推断定量结果。引用PHREEQC Version 3（IPhreeqc 3.8.6-17100）与 phreeqc.dat 数据库；npm phreeqc@0.1.0-alpha.1 WASM 预构建IPhreeqc 3.8.6-17100 与 phreeqc.dat（v3.8.6）；WASM 预构建 npm phreeqc@0.1.0-alpha.1阶段 2 平衡计算引擎与运行数据库Chemistry 2eChemistry 2e, §4.3、§14.1、§14.3、§15.1–15.2、Appendix H、Appendix J反应分类、Ka/Kw/Ksp 与基准对照依据DIDAC E16 — Heterogeneous equilibria: solubility products of poorly soluble ionic compoundsIUPAC DIDAC E16, BaSO₄ exampleBaSO₄ Ksp = 1.1×10⁻¹⁰ 的核对依据CODATA Recommended Values of the Fundamental Physical Constants: 2022 — Molar gas constantNIST CODATA 2022, molar gas constant气体物质的量换算（R）依据",
       "boundaries": [
         "v1-qualitative-bench",
         "phase1-data-layer",
-        "stage0-reference-models"
+        "stage0-reference-models",
+        "v1-equilibrium-0.7.0"
       ]
     },
     "missingCaveatIds": [],
@@ -599,9 +644,9 @@
       "dataCenterVisible": true,
       "activeTab": "reagents",
       "detailId": "cuso4",
-      "statReagents": "13",
+      "statReagents": "15",
       "statConstants": "11",
-      "statSources": "11",
+      "statSources": "12",
       "statIssues": "0",
       "readingValues": [
         "累计加入100 mL",
@@ -614,7 +659,7 @@
       "innerWidth": 1440
     },
     "network": {
-      "requestCount": 9,
+      "requestCount": 10,
       "externalRequests": []
     },
     "diagnostics": {
@@ -622,13 +667,14 @@
       "pageErrors": [],
       "requests": [
         "http://127.0.0.1:4174/",
-        "http://127.0.0.1:4174/assets/main-0tSbQtk-.js",
+        "http://127.0.0.1:4174/assets/main-CWxNL7XG.js",
         "http://127.0.0.1:4174/assets/format-DcLr7crK.js",
-        "http://127.0.0.1:4174/assets/main-CLsG0JxP.css",
+        "http://127.0.0.1:4174/assets/main-xVxB9RGM.css",
+        "http://127.0.0.1:4174/flask.svg",
+        "http://127.0.0.1:4174/assets/chemistryWorker-BsYswenG.js",
         "http://127.0.0.1:4174/flask.svg",
         "http://127.0.0.1:4174/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
         "http://127.0.0.1:4174/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
-        "http://127.0.0.1:4174/flask.svg",
         "http://127.0.0.1:4174/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2"
       ],
       "failedRequests": [],
@@ -667,9 +713,9 @@
       "dataCenterVisible": true,
       "activeTab": "reagents",
       "detailId": "hcl",
-      "statReagents": "13",
+      "statReagents": "15",
       "statConstants": "11",
-      "statSources": "11",
+      "statSources": "12",
       "statIssues": "0",
       "readingValues": [
         "累计加入100 mL",
@@ -682,7 +728,7 @@
       "innerWidth": 390
     },
     "network": {
-      "requestCount": 9,
+      "requestCount": 10,
       "externalRequests": []
     },
     "diagnostics": {
@@ -690,11 +736,12 @@
       "pageErrors": [],
       "requests": [
         "http://127.0.0.1:4174/",
-        "http://127.0.0.1:4174/assets/main-0tSbQtk-.js",
+        "http://127.0.0.1:4174/assets/main-CWxNL7XG.js",
         "http://127.0.0.1:4174/assets/format-DcLr7crK.js",
-        "http://127.0.0.1:4174/assets/main-CLsG0JxP.css",
+        "http://127.0.0.1:4174/assets/main-xVxB9RGM.css",
         "http://127.0.0.1:4174/flask.svg",
         "http://127.0.0.1:4174/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "http://127.0.0.1:4174/assets/chemistryWorker-BsYswenG.js",
         "http://127.0.0.1:4174/flask.svg",
         "http://127.0.0.1:4174/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
         "http://127.0.0.1:4174/assets/ibm-plex-sans-greek-wght-normal-CmyJS8uq.woff2"
@@ -718,65 +765,73 @@
     "初始 pH 读数仍为“—”，不因数据面板存在而出现定量值",
     "实验台标题保持不变",
     "顶部主导航新增「数据与来源」入口",
-    "货架仍显示 13 种试剂",
+    "货架显示 15 种试剂（基础 13 + 阶段 2 追加 2）",
     "观察区入口打开唯一的数据面板弹窗",
     "数据面板默认打开「试剂与安全」分区",
     "从 CuSO₄ 的入口打开时定位到 CuSO₄，而不是固定写死 HCl 或 H₂O",
     "弹窗标题为「数据与来源」",
-    "概览统计：13 试剂、11 常数、0 结构问题",
-    "试剂选择器列出预期的 13 种试剂（无 Fe 占位）",
+    "概览统计：15 试剂、11 常数、0 结构问题",
+    "试剂选择器列出预期的 15 种试剂（无 Fe 占位）",
     "试剂 hcl 详情切换正确",
-    "试剂 hcl 显示安全摘要与至少两条来源引用",
+    "试剂 hcl 显示安全摘要与对应来源引用",
     "试剂 hcl 显示安全资料直接核对日期、来源与范围",
     "试剂 hcl 的元素/电荷记账审计通过",
     "试剂 naoh 详情切换正确",
-    "试剂 naoh 显示安全摘要与至少两条来源引用",
+    "试剂 naoh 显示安全摘要与对应来源引用",
     "试剂 naoh 显示安全资料直接核对日期、来源与范围",
     "试剂 naoh 的元素/电荷记账审计通过",
     "试剂 h2so4 详情切换正确",
-    "试剂 h2so4 显示安全摘要与至少两条来源引用",
+    "试剂 h2so4 显示安全摘要与对应来源引用",
     "试剂 h2so4 显示安全资料直接核对日期、来源与范围",
     "试剂 h2so4 的元素/电荷记账审计通过",
     "试剂 cuso4 详情切换正确",
-    "试剂 cuso4 显示安全摘要与至少两条来源引用",
+    "试剂 cuso4 显示安全摘要与对应来源引用",
     "试剂 cuso4 显示安全资料直接核对日期、来源与范围",
     "试剂 cuso4 的元素/电荷记账审计通过",
     "试剂 nacl 详情切换正确",
-    "试剂 nacl 显示安全摘要与至少两条来源引用",
+    "试剂 nacl 显示安全摘要与对应来源引用",
     "试剂 nacl 显示安全资料直接核对日期、来源与范围",
     "试剂 nacl 的元素/电荷记账审计通过",
     "试剂 na2co3 详情切换正确",
-    "试剂 na2co3 显示安全摘要与至少两条来源引用",
+    "试剂 na2co3 显示安全摘要与对应来源引用",
     "试剂 na2co3 显示安全资料直接核对日期、来源与范围",
     "试剂 na2co3 的元素/电荷记账审计通过",
     "试剂 h2o 详情切换正确",
-    "试剂 h2o 显示安全摘要与至少两条来源引用",
+    "试剂 h2o 显示安全摘要与对应来源引用",
     "试剂 h2o 显示安全资料直接核对日期、来源与范围",
     "试剂 h2o 的元素/电荷记账审计通过",
     "试剂 koh 详情切换正确",
-    "试剂 koh 显示安全摘要与至少两条来源引用",
+    "试剂 koh 显示安全摘要与对应来源引用",
     "试剂 koh 显示安全资料直接核对日期、来源与范围",
     "试剂 koh 的元素/电荷记账审计通过",
     "试剂 cacl2 详情切换正确",
-    "试剂 cacl2 显示安全摘要与至少两条来源引用",
+    "试剂 cacl2 显示安全摘要与对应来源引用",
     "试剂 cacl2 显示安全资料直接核对日期、来源与范围",
     "试剂 cacl2 的元素/电荷记账审计通过",
     "试剂 hac 详情切换正确",
-    "试剂 hac 显示安全摘要与至少两条来源引用",
+    "试剂 hac 显示安全摘要与对应来源引用",
     "试剂 hac 显示安全资料直接核对日期、来源与范围",
     "试剂 hac 的元素/电荷记账审计通过",
     "试剂 nahco3 详情切换正确",
-    "试剂 nahco3 显示安全摘要与至少两条来源引用",
+    "试剂 nahco3 显示安全摘要与对应来源引用",
     "试剂 nahco3 显示安全资料直接核对日期、来源与范围",
     "试剂 nahco3 的元素/电荷记账审计通过",
     "试剂 kcl 详情切换正确",
-    "试剂 kcl 显示安全摘要与至少两条来源引用",
+    "试剂 kcl 显示安全摘要与对应来源引用",
     "试剂 kcl 显示安全资料直接核对日期、来源与范围",
     "试剂 kcl 的元素/电荷记账审计通过",
     "试剂 agno3 详情切换正确",
-    "试剂 agno3 显示安全摘要与至少两条来源引用",
+    "试剂 agno3 显示安全摘要与对应来源引用",
     "试剂 agno3 显示安全资料直接核对日期、来源与范围",
     "试剂 agno3 的元素/电荷记账审计通过",
+    "试剂 nh4cl 详情切换正确",
+    "试剂 nh4cl 显示安全摘要与对应来源引用",
+    "试剂 nh4cl 显示安全资料直接核对日期、来源与范围",
+    "试剂 nh4cl 的元素/电荷记账审计通过",
+    "试剂 bacl2 详情切换正确",
+    "试剂 bacl2 显示安全摘要与对应来源引用",
+    "试剂 bacl2 显示安全资料直接核对日期、来源与范围",
+    "试剂 bacl2 的元素/电荷记账审计通过",
     "CuSO₄ 的安全摘要确为对应试剂内容（非占位符）",
     "HCl 的安全摘要含盐酸/氯化氢口径说明",
     "假设与边界默认折叠",
@@ -788,17 +843,17 @@
     "Ka₂(H₂CO₃) 卡同时展示 4.7×10⁻¹¹ 与 5.6×10⁻¹¹ 备选",
     "仅 BaSO₄ 与 Ka₂(H₂CO₃) 两张卡带冲突备选，共 2 张",
     "BaSO₄ 卡主值引用指向 IUPAC、备选值引用指向 OpenStax，可逐项追溯",
-    "守恒审计表逐行列出来 13 种试剂",
-    "13 行试剂记账审计全部通过",
-    "审计表行顺序与 13 种试剂一致",
+    "守恒审计表逐行列出来 15 种试剂",
+    "15 行试剂记账审计全部通过",
+    "审计表行顺序与 15 种试剂一致",
     "结构校验显示 0 项问题",
     "24 / 24 个物种化学式核对通过",
-    "13 / 13 个试剂分析组分审计通过",
-    "结果审计为 0 条，且明确主实验台尚无阶段 2 计算",
+    "15 / 15 个试剂分析组分审计通过",
+    "初始无加料时结果审计为 0 条，并区分登记反应结果与当前实验台结果",
     "H₂O 的审计行展示逐元素账目 H 2→2、O 1→1",
     "展开后 24 个物种逐项显示通过",
-    "审计页保留“这些通过没有证明什么”与阶段 2 待接入说明",
-    "来源与许可页完整列出 11 个来源",
+    "审计页保留“这些通过没有证明什么”与阶段 3 接入审计说明",
+    "来源与许可页完整列出 12 个来源",
     "OpenStax 卡明确标注非商业许可 CC BY-NC-SA 4.0",
     "OpenStax 许可文本链接指向 CC BY-NC-SA 4.0 原文",
     "所有来源链接都是显式 https 外链，不以隐藏请求加载",
